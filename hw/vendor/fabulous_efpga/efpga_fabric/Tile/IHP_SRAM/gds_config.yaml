@@ -1,0 +1,5 @@
+DIE_AREA: [0, 0, 250, 490]
+FABULOUS_IO_PIN_ORDER_CFG: dir::../../io_pin_order.yaml
+
+pdk::gf180mcuD:
+  DIE_AREA: [0, 0, 320, 640]

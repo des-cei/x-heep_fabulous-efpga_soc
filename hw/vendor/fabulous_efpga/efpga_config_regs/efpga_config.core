@@ -1,0 +1,28 @@
+CAPI=2:
+
+name: "ceimm_upm:ip:efpga_config"
+
+filesets:
+  rtl:
+    depend:
+    - lowrisc:ip:tlul
+    - pulp-platform.org::register_interface
+    files:
+    - rtl/efpga_config_reg_pkg.sv
+    - rtl/efpga_config_reg_top.sv
+    - rtl/efpga_config.sv
+    file_type: systemVerilogSource
+
+  files_verilator_waiver:
+    depend:
+    - openhwgroup.org:ip:verilator_waiver
+    files:
+    - efpga_config.vlt
+    file_type: vlt
+
+targets:
+  default: &default_target
+    filesets:
+    - rtl
+    - "tool_verilator ? (files_verilator_waiver)"
+    # TODO: add something for asic and gl synthesis ?????

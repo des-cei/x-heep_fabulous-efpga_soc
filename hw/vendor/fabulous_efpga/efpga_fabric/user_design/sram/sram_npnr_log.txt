@@ -1,0 +1,101 @@
+Info: Detected FABulous 2.0 format project.
+Info: Reading BELs file: /.FABulous/bel.v2.txt
+Info: Reading PIPs file: /.FABulous/pips.txt
+
+Info: No PCF file specified, skipping constraints application.
+Info: Checksum: 0xba307b64
+
+Info: Device utilisation:
+Info: 	         FABULOUS_LC:      36/   1008     3%
+Info: 	IO_1_bidirectional_frame_config_pass:      28/     28   100%
+Info: 	        RegFile_32x4:       0/     14     0%
+Info: 	              MULADD:       0/      7     0%
+Info: 	        Global_Clock:       1/      1   100%
+Info: 	       FABULOUS_MUX2:       0/    504     0%
+Info: 	       FABULOUS_MUX4:       0/    252     0%
+Info: 	       FABULOUS_MUX8:       0/    126     0%
+Info: 	       Config_access:       0/     28     0%
+Info: 	    IHP_SRAM_1024x32:       4/      7    57%
+Info: 	      OBI_PERIPHERAL:       0/      1     0%
+Info: 	         CVXIF_ISSUE:       0/      1     0%
+Info: 	     CVXIF_REGISTER2:       0/      1     0%
+Info: 	 CVXIF_COMMIT_RESULT:       0/      1     0%
+
+Info: Placed 28 cells based on constraints.
+Info: Creating initial analytic placement for 42 cells, random placement wirelen = 1633.
+Info:     at initial placer iter 0, wirelen = 152
+Info:     at initial placer iter 1, wirelen = 152
+Info:     at initial placer iter 2, wirelen = 152
+Info:     at initial placer iter 3, wirelen = 152
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type _CONST1_DRV: wirelen solved = 152, spread = 152, legal = 152; time = 0.00s
+Info:     at iteration #1, type IHP_SRAM_1024x32: wirelen solved = 182, spread = 622, legal = 1818; time = 0.00s
+Info:     at iteration #1, type _CONST0_DRV: wirelen solved = 1818, spread = 1818, legal = 1818; time = 0.00s
+Info:     at iteration #1, type FABULOUS_LC: wirelen solved = 1222, spread = 1258, legal = 1258; time = 0.00s
+Info:     at iteration #1, type ALL: wirelen solved = 142, spread = 741, legal = 1627; time = 0.00s
+Info:     at iteration #2, type _CONST1_DRV: wirelen solved = 1627, spread = 1627, legal = 1627; time = 0.00s
+Info:     at iteration #2, type IHP_SRAM_1024x32: wirelen solved = 315, spread = 699, legal = 1429; time = 0.00s
+Info:     at iteration #2, type _CONST0_DRV: wirelen solved = 1429, spread = 1429, legal = 1429; time = 0.00s
+Info:     at iteration #2, type FABULOUS_LC: wirelen solved = 936, spread = 957, legal = 957; time = 0.00s
+Info:     at iteration #2, type ALL: wirelen solved = 142, spread = 763, legal = 1529; time = 0.00s
+Info:     at iteration #3, type _CONST1_DRV: wirelen solved = 1529, spread = 1529, legal = 1529; time = 0.00s
+Info:     at iteration #3, type IHP_SRAM_1024x32: wirelen solved = 355, spread = 755, legal = 1575; time = 0.00s
+Info:     at iteration #3, type _CONST0_DRV: wirelen solved = 1575, spread = 1575, legal = 1575; time = 0.00s
+Info:     at iteration #3, type FABULOUS_LC: wirelen solved = 1108, spread = 1116, legal = 1116; time = 0.00s
+Info:     at iteration #3, type ALL: wirelen solved = 146, spread = 783, legal = 1479; time = 0.00s
+Info:     at iteration #4, type _CONST1_DRV: wirelen solved = 1479, spread = 1479, legal = 1479; time = 0.00s
+Info:     at iteration #4, type IHP_SRAM_1024x32: wirelen solved = 393, spread = 773, legal = 1721; time = 0.00s
+Info:     at iteration #4, type _CONST0_DRV: wirelen solved = 1721, spread = 1721, legal = 1721; time = 0.00s
+Info:     at iteration #4, type FABULOUS_LC: wirelen solved = 1137, spread = 1148, legal = 1148; time = 0.00s
+Info:     at iteration #4, type ALL: wirelen solved = 146, spread = 783, legal = 1583; time = 0.00s
+Info:     at iteration #5, type _CONST1_DRV: wirelen solved = 1583, spread = 1583, legal = 1583; time = 0.00s
+Info:     at iteration #5, type IHP_SRAM_1024x32: wirelen solved = 393, spread = 773, legal = 1477; time = 0.00s
+Info:     at iteration #5, type _CONST0_DRV: wirelen solved = 1477, spread = 1477, legal = 1477; time = 0.00s
+Info:     at iteration #5, type FABULOUS_LC: wirelen solved = 1054, spread = 1052, legal = 1052; time = 0.00s
+Info:     at iteration #5, type ALL: wirelen solved = 169, spread = 779, legal = 1627; time = 0.00s
+Info:     at iteration #6, type _CONST1_DRV: wirelen solved = 1627, spread = 1627, legal = 1627; time = 0.00s
+Info:     at iteration #6, type IHP_SRAM_1024x32: wirelen solved = 391, spread = 771, legal = 1687; time = 0.00s
+Info:     at iteration #6, type _CONST0_DRV: wirelen solved = 1687, spread = 1687, legal = 1687; time = 0.00s
+Info:     at iteration #6, type FABULOUS_LC: wirelen solved = 1263, spread = 1256, legal = 1256; time = 0.00s
+Info:     at iteration #6, type ALL: wirelen solved = 175, spread = 785, legal = 1515; time = 0.00s
+Info:     at iteration #7, type _CONST1_DRV: wirelen solved = 1515, spread = 1515, legal = 1515; time = 0.00s
+Info:     at iteration #7, type IHP_SRAM_1024x32: wirelen solved = 393, spread = 771, legal = 1663; time = 0.00s
+Info:     at iteration #7, type _CONST0_DRV: wirelen solved = 1663, spread = 1663, legal = 1663; time = 0.00s
+Info:     at iteration #7, type FABULOUS_LC: wirelen solved = 1202, spread = 1191, legal = 1191; time = 0.00s
+Info:     at iteration #7, type ALL: wirelen solved = 179, spread = 779, legal = 1741; time = 0.00s
+Info:     at iteration #8, type _CONST1_DRV: wirelen solved = 1741, spread = 1741, legal = 1741; time = 0.00s
+Info:     at iteration #8, type IHP_SRAM_1024x32: wirelen solved = 391, spread = 771, legal = 1523; time = 0.00s
+Info:     at iteration #8, type _CONST0_DRV: wirelen solved = 1523, spread = 1523, legal = 1523; time = 0.00s
+Info:     at iteration #8, type FABULOUS_LC: wirelen solved = 1130, spread = 1197, legal = 1211; time = 0.00s
+Info:     at iteration #8, type ALL: wirelen solved = 160, spread = 608, legal = 1591; time = 0.00s
+Info: HeAP Placer Time: 0.01s
+Info:   of which solving equations: 0.01s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 0, wirelen = 1479
+Info:   at iteration #5: temp = 0.000000, timing cost = 0, wirelen = 937
+Info:   at iteration #10: temp = 0.000000, timing cost = 0, wirelen = 929
+Info:   at iteration #15: temp = 0.000000, timing cost = 0, wirelen = 927
+Info:   at iteration #15: temp = 0.000000, timing cost = 0, wirelen = 927 
+Info: SA placement time 0.01s
+
+Info: No Fmax available; no interior timing paths found in design.
+Info: Checksum: 0x3c8fa8d5
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 472 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      543        456 |  543   456 |        99|       0.34       0.34|
+Info:       2000 |     1307        692 |  764   236 |        31|       0.36       0.70|
+Info:       2571 |     1740        831 |  433   139 |         0|       0.21       0.91|
+Info: Routing complete.
+Info: Router1 time 0.91s
+Info: Checksum: 0xf8a1d282
+
+Info: No Fmax available; no interior timing paths found in design.
+
+Info: Program finished normally.

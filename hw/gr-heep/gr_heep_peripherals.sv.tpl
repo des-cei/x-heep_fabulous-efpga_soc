@@ -14,16 +14,49 @@
 // Date: 08/11/2024
 // Description: Template for the GR-heep peripherals module
 
+<%!
+    from pads.pin import Input, Output, Inout
+%>
+
 <%
     gr_heep = xheep.get_extension("gr-heep")
     xif = xheep.xif()
     cpu = xheep.cpu()
+    peripheral_ios_nbr = sum(pin.module == wanted_module for pin in xheep.get_padring().get_connected_pins())
+    peripheral_ios_nbr_input = 0
+    peripheral_ios_nbr_output = 0
+    peripheral_ios_nbr_output_enable = 0
+    for pin in xheep.get_padring().get_connected_pins():
+      if pin.module == "gr_heep_peripherals":
+        if isinstance(pin, (Input, Inout)):
+          peripheral_ios_nbr_input += 1
+        endif
+        if isinstance(pin, (Output, Inout)):
+          peripheral_ios_nbr_output += 1
+        endif
+        if isinstance(pin, Inout):
+          peripheral_ios_nbr_output_enable += 1
+        endif
+      endif
+    endfor
 %>
 
 module gr_heep_peripherals (
     input logic clk_i,
     input logic rst_ni${'' if ((gr_heep["xbar_nmasters"] + gr_heep["xbar_nslaves"] + gr_heep["periph_nslaves"] + gr_heep["ext_interrupts"] == 0) and (xif is None)) else ','}
-    
+    % for pin in xheep.get_padring().get_connected_pins():
+      % if pin.module == "gr_heep_peripherals":
+        % if isinstance(pin, (Input, Inout)):
+          input logic ${pin.rtl_name()}i,
+        % endif
+        % if isinstance(pin, (Output, Inout)):
+          output logic ${pin.rtl_name()}o,
+        % endif
+        % if isinstance(pin, Inout):
+          output logic ${pin.rtl_name()}oe_o,
+        % endif
+      % endif
+    % endfor
     % if (gr_heep["xbar_nmasters"] > 0):
         // External peripherals master ports
         output obi_pkg::obi_req_t  [gr_heep_pkg::ExtXbarNMasterRnd-1:0] gr_heep_master_req_o,
@@ -53,6 +86,40 @@ module gr_heep_peripherals (
         if_xif.coproc_result            xif_result_if
     % endif
 );
+
+  % if (peripheral_ios_nbr_input + peripheral_ios_nbr_output > 0):
+    % if (peripheral_ios_nbr_input > 0):
+      logic [${peripheral_ios_nbr_input}-1:0]  peripheral_ios_in;
+    % endif
+    % if (peripheral_ios_nbr_output > 0):
+      logic [${peripheral_ios_nbr_output}-1:0] peripheral_ios_out;
+    % endif
+    % if (peripheral_ios_nbr_output_enable > 0):
+      logic [${peripheral_ios_nbr_output_enable}-1:0] peripheral_ios_out_enable;
+    % endif
+
+    ## FIXME: To fix, for now assigned by hand
+    ## <% 
+    ##     in_idx = [0]
+    ##     out_idx = [0]
+    ## %>
+    ## % for pin in xheep.get_padring().get_connected_pins():
+    ##   % if pin.module == "gr_heep_peripherals":
+    ##     % if isinstance(pin, (Input, Inout)):
+    ##       assign peripheral_ios_nbr_input[${in_idx[0]}] = ${pin.rtl_name()}i;
+    ##       <% in_idx[0] += 1 %>
+    ##     % endif
+    ##     % if isinstance(pin, (Output, Inout)):
+    ##       assign ${pin.rtl_name()}o = peripheral_ios_out[${out_idx[0]}];
+    ##       <% out_idx[0] += 1 %>
+    ##     % endif
+    ##     % if isinstance(pin, Inout):
+    ##       assign ${pin.rtl_name()}oe_o = peripheral_ios_out[${out_idx[0]}];
+    ##       <% out_idx[0] += 1 %>
+    ##     % endif
+    ##   % endif
+    ## % endfor
+  % endif
 
   % if (xif and cpu.name == "cv32e20" ):
 
@@ -226,4 +293,77 @@ module gr_heep_peripherals (
     // );
   % endif
 
+  assign peripheral_ios_in = {efpga_gpio_27_i, efpga_gpio_26_i, efpga_gpio_25_i, efpga_gpio_24_i, efpga_gpio_23_i,
+                              efpga_gpio_22_i, efpga_gpio_21_i, efpga_gpio_20_i, efpga_gpio_19_i, efpga_gpio_18_i,
+                              efpga_gpio_17_i, efpga_gpio_16_i, efpga_gpio_15_i, efpga_gpio_14_i, efpga_gpio_13_i,
+                              efpga_gpio_12_i, efpga_gpio_11_i, efpga_gpio_10_i, efpga_gpio_9_i,  efpga_gpio_8_i,
+                              efpga_gpio_7_i,  efpga_gpio_6_i,  efpga_gpio_5_i,  efpga_gpio_4_i,  efpga_gpio_3_i,
+                              efpga_gpio_2_i,  efpga_gpio_1_i,  efpga_gpio_0_i};
+
+  assign {efpga_gpio_27_o, efpga_gpio_26_o, efpga_gpio_25_o, efpga_gpio_24_o, efpga_gpio_23_o,
+          efpga_gpio_22_o, efpga_gpio_21_o, efpga_gpio_20_o, efpga_gpio_19_o, efpga_gpio_18_o,
+          efpga_gpio_17_o, efpga_gpio_16_o, efpga_gpio_15_o, efpga_gpio_14_o, efpga_gpio_13_o,
+          efpga_gpio_12_o, efpga_gpio_11_o, efpga_gpio_10_o, efpga_gpio_9_o,  efpga_gpio_8_o,
+          efpga_gpio_7_o,  efpga_gpio_6_o,  efpga_gpio_5_o,  efpga_gpio_4_o,  efpga_gpio_3_o,
+          efpga_gpio_2_o,  efpga_gpio_1_o,  efpga_gpio_0_o} = peripheral_ios_out;
+
+  assign {efpga_gpio_27_oe_o, efpga_gpio_26_oe_o, efpga_gpio_25_oe_o, efpga_gpio_24_oe_o, efpga_gpio_23_oe_o,
+          efpga_gpio_22_oe_o, efpga_gpio_21_oe_o, efpga_gpio_20_oe_o, efpga_gpio_19_oe_o, efpga_gpio_18_oe_o,
+          efpga_gpio_17_oe_o, efpga_gpio_16_oe_o, efpga_gpio_15_oe_o, efpga_gpio_14_oe_o, efpga_gpio_13_oe_o,
+          efpga_gpio_12_oe_o, efpga_gpio_11_oe_o, efpga_gpio_10_oe_o, efpga_gpio_9_oe_o,  efpga_gpio_8_oe_o,
+          efpga_gpio_7_oe_o,  efpga_gpio_6_oe_o,  efpga_gpio_5_oe_o,  efpga_gpio_4_oe_o,  efpga_gpio_3_oe_o,
+          efpga_gpio_2_oe_o,  efpga_gpio_1_oe_o,  efpga_gpio_0_oe_o} = ~peripheral_ios_out_enable; // T pin is ~oe
+
+  fabulous_efpga #(
+      // OBI interface
+      .obi_req_t       (obi_pkg::obi_req_t),
+      .obi_resp_t      (obi_pkg::obi_resp_t),
+      // Register Interface (configuration registers)
+      .reg_req_t       (reg_pkg::reg_req_t),
+      .reg_rsp_t       (reg_pkg::reg_rsp_t),
+      // CVXIF Interface
+      .X_NUM_RS        (cve2_pkg::X_NUM_RS),
+      .X_RFR_WIDTH     (cve2_pkg::X_RFR_WIDTH),
+      .readregflags_t  (cve2_pkg::readregflags_t),
+      .writeregflags_t (cve2_pkg::writeregflags_t),
+      .id_t            (cve2_pkg::id_t),
+      .hartid_t        (cve2_pkg::hartid_t),
+      .x_issue_req_t   (cve2_pkg::x_issue_req_t),
+      .x_issue_resp_t  (cve2_pkg::x_issue_resp_t),
+      .x_register_t    (cve2_pkg::x_register_t),
+      .x_commit_t      (cve2_pkg::x_commit_t),
+      .x_result_t      (cve2_pkg::x_result_t)
+  ) fabulous_efpga_inst (
+      .clk_i,
+      .rst_ni(rst_ni),
+      // CV-X-IF
+      .x_issue_valid_i    (cve2_x_issue_valid),
+      .x_issue_ready_o    (cve2_x_issue_ready),
+      .x_issue_req_i      (cve2_x_issue_req),
+      .x_issue_resp_o     (cve2_x_issue_resp),
+      .x_register_i       (cve2_x_register),
+      .x_register_valid_i (cve2_x_register_valid),
+      .x_register_ready_o (),
+      .x_commit_valid_i   (cve2_x_commit_valid),
+      .x_commit_i         (cve2_x_commit),
+      .x_result_valid_o   (cve2_x_result_valid),
+      .x_result_ready_i   (cve2_x_result_ready),
+      .x_result_o         (cve2_x_result),
+      // OBI
+      .obi_req_i          (gr_heep_slave_req_i[gr_heep_pkg::FabulousEfpgaIdx]),
+      .obi_rsp_o          (gr_heep_slave_resp_o[gr_heep_pkg::FabulousEfpgaIdx]),
+      // Register interface
+      .reg_req_i          (gr_heep_peripheral_req[gr_heep_pkg::FabulousEfpgaConfigPeriphIdx]),
+      .reg_rsp_o          (gr_heep_peripheral_rsp[gr_heep_pkg::FabulousEfpgaConfigPeriphIdx]),
+      // eFPGA IO Pins
+      .I_top              (peripheral_ios_out),
+      .O_top              (peripheral_ios_in),
+      .T_top              (peripheral_ios_out_enable),
+      // eFPGA JTAG Pins
+      .tck_i              (),
+      .tms_i              (),
+      .tdi_i              (),
+      .tdo_o              (),
+      .trst_ni            ()
+  );
 endmodule

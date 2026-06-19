@@ -13,6 +13,7 @@ filesets:
     - x-heep::packages
     - x-heep:ip:pad_control
     - openhwgroup.org:systems:core-v-mini-mcu
+    - ceimm_upm:ip:fabulous_efpga
     files:
     - hw/gr-heep/gr_heep_pkg.sv
     - hw/gr-heep/gr_heep_xbar.sv
@@ -239,15 +240,43 @@ targets:
           - '--cc'
           - '--trace'
           - '--trace-fst'
-          - '--trace-structs'
-          - '--trace-params'
-          - '--trace-max-array 1024'
+          # - '--trace-structs'
+          # - '--trace-params'
+          # - '--trace-max-array 1024'
           - '--x-assign unique'
           - '--x-initial unique'
           - '--exe tb_top.cpp'
           - '-CFLAGS "-Wall -fpermissive"'
           - '-LDFLAGS "-pthread -lutil -lelf"'
           - "-Wall"
+
+          - "-Wno-SPECIFYIGN"
+          - "-Wno-UNOPTFLAT"
+          - "-Wno-DECLFILENAME"
+          - "-Wno-TIMESCALEMOD"
+          - "-Wno-WIDTHEXPAND"
+          - "-Wno-WIDTHTRUNC"
+          - "-Wno-UNUSEDSIGNAL"
+          - "-Wno-UNDRIVEN"
+          - "-Wno-UNUSEDPARAM"
+          - "-Wno-UNOPTTHREADS"
+
+          # - "--hierarchical"
+          - "-O1"
+          # - "--threads 8"
+          # - "--threads-dpi all"                 # WARNING: MUST BE THREAD SAFE
+          # - "--threads-max-mtasks 100"
+          # - "--hierarchical-threads 8"
+          # - "-j 8"
+          # - "--build-jobs 8"
+          # - "--verilate-jobs 8"
+          # - '-MAKEFLAGS "-j8"'
+          # - "--output-groups 8"
+          # - "--output-split 20000"
+          # - "--output-split-cfuncs 20000"
+          # - "--output-split-ctrace 20000"
+          # - "-V"
+
       modelsim:
         vlog_options:
         - -override_timescale 1ns/1ps
@@ -260,6 +289,10 @@ targets:
         - -sv_lib ../../../hw/vendor/x-heep/hw/vendor/lowrisc/opentitan/hw/dv/dpi/uartdpi/uartdpi
         - -sv_lib ../../../hw/vendor/x-heep/hw/vendor/pulp_platform/pulpissimo/rtl/tb/remote_bitbang/librbs
         - -voptargs=+acc=npr
+      icarus:
+        iverilog_options:
+        - -g2012
+        - -DICARUS
 
   pynq-z2:
     <<: *default_target

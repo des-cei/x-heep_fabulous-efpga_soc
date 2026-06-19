@@ -154,6 +154,18 @@ module tb_top #(
 
   end : reset_gen
 
+  reg [2047:0] bitstream_hex_arg;  // 256 bytes for characters
+  initial begin : bitstream_in_sram
+    if ($value$plusargs("bitstream_hex=%s", bitstream_hex_arg)) begin
+      $readmemh(bitstream_hex_arg,
+                testharness_i.gr_heep_i.core_v_mini_mcu_i.memory_subsystem_i.ram1_i.tc_ram_i.sram);
+      $display("Read bitstream hex from %s", bitstream_hex_arg);
+    end else begin
+      $display("Error: No bitstream provided as $plusargs bitstream_hex.");
+      $fatal;
+    end
+  end : bitstream_in_sram
+
   // set timing format
   initial begin : timing_format
     $timeformat(-9, 0, "ns", 9);

@@ -1,0 +1,380 @@
+X0Y0:
+  EAST: []
+  NORTH:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_N1BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_N2BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_N2BEGb\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_N4BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_S1END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_S2MID\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_S2END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_S4END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_UserCLKo
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_FrameStrobe_O\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  SOUTH: []
+  WEST:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_E1END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_E2MID\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_E2END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_EE4END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_E6END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_W1BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_W2BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_W2BEGb\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_WW4BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_W6BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y0_FrameData\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+X0Y1:
+  EAST:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - DOUT_SRAM0
+    - DOUT_SRAM1
+    - DOUT_SRAM2
+    - DOUT_SRAM3
+    - DOUT_SRAM4
+    - DOUT_SRAM5
+    - DOUT_SRAM6
+    - DOUT_SRAM7
+    - DOUT_SRAM8
+    - DOUT_SRAM9
+    - DOUT_SRAM10
+    - DOUT_SRAM11
+    - DOUT_SRAM12
+    - DOUT_SRAM13
+    - DOUT_SRAM14
+    - DOUT_SRAM15
+    - DOUT_SRAM16
+    - DOUT_SRAM17
+    - DOUT_SRAM18
+    - DOUT_SRAM19
+    - DOUT_SRAM20
+    - DOUT_SRAM21
+    - DOUT_SRAM22
+    - DOUT_SRAM23
+    - DOUT_SRAM24
+    - DOUT_SRAM25
+    - DOUT_SRAM26
+    - DOUT_SRAM27
+    - DOUT_SRAM28
+    - DOUT_SRAM29
+    - DOUT_SRAM30
+    - DOUT_SRAM31
+    - CONFIGURED_top
+    - ADDR_SRAM0
+    - ADDR_SRAM1
+    - ADDR_SRAM2
+    - ADDR_SRAM3
+    - ADDR_SRAM4
+    - ADDR_SRAM5
+    - ADDR_SRAM6
+    - ADDR_SRAM7
+    - ADDR_SRAM8
+    - ADDR_SRAM9
+    - DIN_SRAM0
+    - DIN_SRAM1
+    - DIN_SRAM2
+    - DIN_SRAM3
+    - DIN_SRAM4
+    - DIN_SRAM5
+    - DIN_SRAM6
+    - DIN_SRAM7
+    - DIN_SRAM8
+    - DIN_SRAM9
+    - DIN_SRAM10
+    - DIN_SRAM11
+    - DIN_SRAM12
+    - DIN_SRAM13
+    - DIN_SRAM14
+    - DIN_SRAM15
+    - DIN_SRAM16
+    - DIN_SRAM17
+    - DIN_SRAM18
+    - DIN_SRAM19
+    - DIN_SRAM20
+    - DIN_SRAM21
+    - DIN_SRAM22
+    - DIN_SRAM23
+    - DIN_SRAM24
+    - DIN_SRAM25
+    - DIN_SRAM26
+    - DIN_SRAM27
+    - DIN_SRAM28
+    - DIN_SRAM29
+    - DIN_SRAM30
+    - DIN_SRAM31
+    - BM_SRAM0
+    - BM_SRAM1
+    - BM_SRAM2
+    - BM_SRAM3
+    - BM_SRAM4
+    - BM_SRAM5
+    - BM_SRAM6
+    - BM_SRAM7
+    - BM_SRAM8
+    - BM_SRAM9
+    - BM_SRAM10
+    - BM_SRAM11
+    - BM_SRAM12
+    - BM_SRAM13
+    - BM_SRAM14
+    - BM_SRAM15
+    - BM_SRAM16
+    - BM_SRAM17
+    - BM_SRAM18
+    - BM_SRAM19
+    - BM_SRAM20
+    - BM_SRAM21
+    - BM_SRAM22
+    - BM_SRAM23
+    - BM_SRAM24
+    - BM_SRAM25
+    - BM_SRAM26
+    - BM_SRAM27
+    - BM_SRAM28
+    - BM_SRAM29
+    - BM_SRAM30
+    - BM_SRAM31
+    - WEN_SRAM
+    - MEN_SRAM
+    - REN_SRAM
+    - CLK_SRAM
+    - TIE_HIGH_SRAM
+    - TIE_LOW_SRAM
+    reverse_result: false
+    sort_mode: bus_major
+  NORTH: []
+  SOUTH:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_N1END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_N2MID\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_N2END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_N4END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_S1BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_S2BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_S2BEGb\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_S4BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_UserCLK
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_FrameStrobe\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  WEST:
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_E1END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_E2MID\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_E2END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_EE4END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_E6END\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_W1BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_W2BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_W2BEGb\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_WW4BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_W6BEG\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major
+  - max_distance: null
+    min_distance: null
+    pins:
+    - Tile_X0Y1_FrameData\[\d+\]
+    reverse_result: false
+    sort_mode: bus_major

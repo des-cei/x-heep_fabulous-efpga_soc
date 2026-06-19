@@ -81,6 +81,7 @@ module testharness #(
   wire [1:0] spi2_cs;
   wire [3:0] spi2_sd;
   wire exit_value;
+  wire [27:0] efpga_gpio;
 
   logic [EXT_DOMAINS_RND-1:0] external_subsystem_powergate_switch_ack_n[SWITCH_ACK_LATENCY:0];
   logic [EXT_DOMAINS_RND-1:0] cpu_subsystem_powergate_switch_ack_n[SWITCH_ACK_LATENCY:0];
@@ -161,7 +162,35 @@ module testharness #(
       .spi2_sd_2_io(spi2_sd[2]),
       .spi2_sd_3_io(spi2_sd[3]),
       .i2c_scl_io(i2c_scl),
-      .i2c_sda_io(i2c_sda)
+      .i2c_sda_io(i2c_sda),
+      .efpga_gpio_0_io(efpga_gpio[0]),
+      .efpga_gpio_1_io(efpga_gpio[1]),
+      .efpga_gpio_2_io(efpga_gpio[2]),
+      .efpga_gpio_3_io(efpga_gpio[3]),
+      .efpga_gpio_4_io(efpga_gpio[4]),
+      .efpga_gpio_5_io(efpga_gpio[5]),
+      .efpga_gpio_6_io(efpga_gpio[6]),
+      .efpga_gpio_7_io(efpga_gpio[7]),
+      .efpga_gpio_8_io(efpga_gpio[8]),
+      .efpga_gpio_9_io(efpga_gpio[9]),
+      .efpga_gpio_10_io(efpga_gpio[10]),
+      .efpga_gpio_11_io(efpga_gpio[11]),
+      .efpga_gpio_12_io(efpga_gpio[12]),
+      .efpga_gpio_13_io(efpga_gpio[13]),
+      .efpga_gpio_14_io(efpga_gpio[14]),
+      .efpga_gpio_15_io(efpga_gpio[15]),
+      .efpga_gpio_16_io(efpga_gpio[16]),
+      .efpga_gpio_17_io(efpga_gpio[17]),
+      .efpga_gpio_18_io(efpga_gpio[18]),
+      .efpga_gpio_19_io(efpga_gpio[19]),
+      .efpga_gpio_20_io(efpga_gpio[20]),
+      .efpga_gpio_21_io(efpga_gpio[21]),
+      .efpga_gpio_22_io(efpga_gpio[22]),
+      .efpga_gpio_23_io(efpga_gpio[23]),
+      .efpga_gpio_24_io(efpga_gpio[24]),
+      .efpga_gpio_25_io(efpga_gpio[25]),
+      .efpga_gpio_26_io(efpga_gpio[26]),
+      .efpga_gpio_27_io(efpga_gpio[27])
   );
 
   assign exit_value_o[31:0] = gr_heep_i.exit_value[31:0];

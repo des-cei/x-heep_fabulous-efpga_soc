@@ -46,26 +46,26 @@ def config():
     system = XHeep(BusType.NtoM)
 
     # Set cv32e40px CPU
-    system.set_cpu(CPU("cv32e40px"))
+    system.set_cpu(CPU("cv32e20"))
 
-    # system.set_xif(
-    #     CvXIf(
-    #         x_num_rs=2,
-    #         x_id_width=4,
-    #         x_mem_width=32,
-    #         x_rfr_width=32,
-    #         x_rfw_width=32,
-    #         x_misa=0x0,
-    #         x_ecs_xs=0x0,
-    #     )
-    # )
+    system.set_xif(
+        CvXIf(
+            x_num_rs=3,
+            x_id_width=4,
+            x_mem_width=32,
+            x_rfr_width=32,
+            x_rfw_width=32,
+            x_misa=0x0,
+            x_ecs_xs=0x0,
+        )
+    )
 
     # Memory subsystem
     # - 2 x 32kiB firmware and data
     # - 2 x 16kiB interleaved banks
     memory_ss = MemorySS()
-    memory_ss.add_ram_banks([32] * 6)
-    memory_ss.add_ram_banks_il(4, 16, "data_interleaved")
+    memory_ss.add_ram_banks([32] * 4)
+    # memory_ss.add_ram_banks_il(4, 16, "data_interleaved")
     # Linker script sections
     memory_ss.add_linker_section(LinkerSection.by_size("code", 0, 0x00018000))
     memory_ss.add_linker_section(LinkerSection("data", 0x00018000, None))
@@ -131,10 +131,10 @@ def gr_heep_config():
 
     # External slaves memory map
     ext_xbar_slaves = {
-        #     "slave_0": {
-        #         "offset":    0x00000000,
-        #         "length":    0x00010000,
-        #     },
+            "fabulous_efpga": {
+                "offset":    0x00000000,
+                "length":    0x00010000,
+            },
         #     "slave_1": {
         #         "offset":    0x00010000,
         #         "length":    0x00010000,
@@ -143,10 +143,10 @@ def gr_heep_config():
 
     # External peripherals
     ext_periph = {
-        #     "peripheral_0": {
-        #         "offset": 0x00000000,
-        #         "length": 0x00001000,
-        #     },
+            "fabulous_efpga_config": {
+                "offset": 0x00000000,
+                "length": 0x00001000,
+            },
         #     "peripheral_1": {
         #         "offset": 0x00001000,
         #         "length": 0x00001000,

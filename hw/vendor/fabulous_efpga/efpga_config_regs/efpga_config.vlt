@@ -1,0 +1,2 @@
+`verilator_config
+lint_off -rule DECLFILENAME -file "*/alu_lab2_reg_top.sv"

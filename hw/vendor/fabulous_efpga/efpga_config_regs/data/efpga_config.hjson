@@ -1,0 +1,46 @@
+{
+    name:          "efpga_config",
+    clock_primary: "clk_i",
+    bus_interfaces: [
+        { protocol: "reg_iface", direction: "device" }
+    ],
+    regwidth: "32",
+
+    registers: [
+        { name: "CFG_WORD",
+          desc: "Bitstream word for the configuration of the eFPGA.",
+          swaccess: "rw", hwaccess: "hro",
+          hwqe: "true",
+          fields: [
+            {
+                bits: "31:0", name: "CFG_WORD",
+                desc: "32-bit config word value."
+            }
+          ]
+        },
+
+        { name: "STATUS",
+          desc: "Status register.",
+          swaccess: "rw", hwaccess: "hrw",
+          fields: [
+            {
+                bits: "0", name: "DONE",
+                desc: "Operation complete. W1C.",
+                swaccess: "rw1c", resval: 0
+            },
+            {
+                bits: "1", name: "CFG_SYNC",
+                desc: "Config FSM currently synced.",
+                swaccess: "ro", resval: 0
+            },
+            {
+                bits: "31:2",
+                name: "RESERVED",
+                desc: "Reserved.",
+                swaccess: "ro",
+                resval: 0
+            }
+          ]
+        },
+    ]
+}

@@ -1,0 +1,132 @@
+CAPI=2:
+
+name: "ceimm_upm:ip:fabulous_efpga_fabric"
+
+filesets:
+  rtl_jtag:
+    files:
+    - Fabric/jtag_pkg.sv
+    - Fabric/boundary_scan_reg.sv
+    - Fabric/data_regs.sv
+    - Fabric/instr_reg_dec.sv
+    - Fabric/tap_controller.sv
+    - Fabric/eFPGA_jtag.sv
+    file_type: systemVerilogSource
+  rtl_fabric:
+    files:
+    - Fabric/models_pack.v
+    - Fabric/ConfigFSM.v
+    - Fabric/eFPGA_Config.v
+    - Fabric/eFPGA.v
+    - Fabric/Frame_Data_Reg.v
+    - Fabric/Frame_Select.v
+    - Fabric/RM_IHPSG13_1P_1024x32_c2_bm_bist.v
+    - Fabric/RM_IHPSG13_1P_core_behavioral_bm_bist.v
+    - Fabric/eFPGA_top.v
+    file_type: verilogSource
+  rtl_tiles:
+    files:
+    - Tile/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top.v
+    - Tile/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top_ConfigMem.v
+    - Tile/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top_switch_matrix.v
+    - Tile/IHP_SRAM/IHP_SRAM.v
+    - Tile/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot_switch_matrix.v
+    - Tile/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot_ConfigMem.v
+    - Tile/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_1024x32.v
+    - Tile/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot.v
+    - Tile/S_term_DSP/S_term_DSP_switch_matrix.v
+    - Tile/S_term_DSP/S_term_DSP.v
+    - Tile/N_term_DSP/N_term_DSP.v
+    - Tile/N_term_DSP/N_term_DSP_switch_matrix.v
+    - Tile/DSP/DSP_top/DSP_top_ConfigMem.v
+    - Tile/DSP/DSP_top/DSP_top_switch_matrix.v
+    - Tile/DSP/DSP_top/DSP_top.v
+    - Tile/DSP/DSP.v
+    - Tile/DSP/DSP_bot/DSP_bot_ConfigMem.v
+    - Tile/DSP/DSP_bot/MULADD.v
+    - Tile/DSP/DSP_bot/DSP_bot_switch_matrix.v
+    - Tile/DSP/DSP_bot/DSP_bot.v
+    - Tile/S_term_single/S_term_single.v
+    - Tile/S_term_single/S_term_single_switch_matrix.v
+    - Tile/RegFile/RegFile_32x4.v
+    - Tile/RegFile/RegFile_switch_matrix.v
+    - Tile/RegFile/RegFile.v
+    - Tile/RegFile/RegFile_ConfigMem.v
+    - Tile/N_term_single2/N_term_single2_switch_matrix.v
+    - Tile/N_term_single2/N_term_single2.v
+    - Tile/LUT4AB/LUT4c_frame_config_dffesr.v
+    - Tile/LUT4AB/LUT4AB_switch_matrix.v
+    - Tile/LUT4AB/LUT4AB_ConfigMem.v
+    - Tile/LUT4AB/MUX8LUT_frame_config_mux.v
+    - Tile/LUT4AB/LUT4AB.v
+    - Tile/N_term_single/N_term_single.v
+    - Tile/N_term_single/N_term_single_switch_matrix.v
+    - Tile/S_term_single2/S_term_single2_switch_matrix.v
+    - Tile/S_term_single2/S_term_single2.v
+    - Tile/N_term_IHP_SRAM/N_term_IHP_SRAM_ConfigMem.v
+    - Tile/N_term_IHP_SRAM/N_term_IHP_SRAM_switch_matrix.v
+    - Tile/N_term_IHP_SRAM/N_term_IHP_SRAM.v
+    - Tile/S_term_IHP_SRAM/S_term_IHP_SRAM_ConfigMem.v
+    - Tile/S_term_IHP_SRAM/S_term_IHP_SRAM.v
+    - Tile/S_term_IHP_SRAM/S_term_IHP_SRAM_switch_matrix.v
+    - Tile/W_IO/W_IO_ConfigMem.v
+    - Tile/W_IO/W_IO.v
+    - Tile/W_IO/W_IO_switch_matrix.v
+    - Tile/W_IO/Config_access.v
+    - Tile/W_IO/IO_1_bidirectional_frame_config_pass.v
+    - Tile/S_OBI/OBI_PERIPHERAL.v
+    - Tile/S_OBI/S_OBI_left/S_OBI_left.v
+    - Tile/S_OBI/S_OBI_left/S_OBI_left_switch_matrix.v
+    - Tile/S_OBI/S_OBI_left/S_OBI_left_ConfigMem.v
+    - Tile/S_OBI/S_OBI_middle/S_OBI_middle.v
+    - Tile/S_OBI/S_OBI_middle/S_OBI_middle_switch_matrix.v
+    - Tile/S_OBI/S_OBI_middle/S_OBI_middle_ConfigMem.v
+    - Tile/S_OBI/S_OBI_right/S_OBI_right.v
+    - Tile/S_OBI/S_OBI_right/S_OBI_right_switch_matrix.v
+    - Tile/S_OBI/S_OBI_right/S_OBI_right_ConfigMem.v
+    - Tile/S_OBI/S_OBI.v
+    - ./Tile/S_CVXIF_ISSUE/CVXIF_ISSUE.v
+    - ./Tile/S_CVXIF_ISSUE/S_CVXIF_ISSUE.v
+    - ./Tile/S_CVXIF_ISSUE/S_CVXIF_ISSUE_switch_matrix.v
+    - ./Tile/S_CVXIF_ISSUE/S_CVXIF_ISSUE_ConfigMem.v
+    - ./Tile/S_CVXIF_REGISTER2/CVXIF_REGISTER2.v
+    - ./Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_left/S_CVXIF_REGISTER2_left.v
+    - ./Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_left/S_CVXIF_REGISTER2_left_switch_matrix.v
+    - ./Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_left/S_CVXIF_REGISTER2_left_ConfigMem.v
+    - ./Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_right/S_CVXIF_REGISTER2_right.v
+    - ./Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_right/S_CVXIF_REGISTER2_right_switch_matrix.v
+    - ./Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_right/S_CVXIF_REGISTER2_right_ConfigMem.v
+    - ./Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2.v
+    - ./Tile/S_CVXIF_COMMIT_RESULT/CVXIF_COMMIT_RESULT.v
+    - ./Tile/S_CVXIF_COMMIT_RESULT/S_CVXIF_COMMIT_RESULT.v
+    - ./Tile/S_CVXIF_COMMIT_RESULT/S_CVXIF_COMMIT_RESULT_switch_matrix.v
+    - ./Tile/S_CVXIF_COMMIT_RESULT/S_CVXIF_COMMIT_RESULT_ConfigMem.v
+#    - Tile/S_XIF/CUSTOM_INSTRUCTION.v
+#    - Tile/S_XIF/S_XIF_left/S_XIF_left.v
+#    - Tile/S_XIF/S_XIF_left/S_XIF_left_switch_matrix.v
+#    - Tile/S_XIF/S_XIF_left/S_XIF_left_ConfigMem.v
+#    - Tile/S_XIF/S_XIF_middle/S_XIF_middle.v
+#    - Tile/S_XIF/S_XIF_middle/S_XIF_middle_switch_matrix.v
+#    - Tile/S_XIF/S_XIF_middle/S_XIF_middle_ConfigMem.v
+#    - Tile/S_XIF/S_XIF_right/S_XIF_right.v
+#    - Tile/S_XIF/S_XIF_right/S_XIF_right_switch_matrix.v
+#    - Tile/S_XIF/S_XIF_right/S_XIF_right_ConfigMem.v
+#    - Tile/S_XIF/S_XIF.v
+    file_type: verilogSource
+
+  files_verilator_waiver:
+    depend:
+    - openhwgroup.org:ip:verilator_waiver
+    files:
+    - fabulous_efpga_fabric.vlt
+    file_type: vlt
+
+# TODO: Add something for gl synthesis
+targets:
+  default:
+    filesets:
+    - rtl_jtag
+    - rtl_fabric
+    - rtl_tiles
+    - "tool_verilator ? (files_verilator_waiver)"
+  # TODO: add something for asic and gl synthesis ?????

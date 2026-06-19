@@ -91,6 +91,12 @@ mcu-gen: | $(BUILD_DIR)/
 	$(MAKE) verible
 	@echo "✅ DONE! X-HEEP MCU and GR-HEEP generated successfully"
 
+
+.PHONY: icarus-build
+icarus-build:
+	$(FUSESOC) --cores-root . run --no-export --target=sim --tool=icarus $(FUSESOC_FLAGS) \
+		--build x-heep:systems:gr-heep $(FUSESOC_PARAM) 2>&1 | tee buildsim.log
+
 ## @section Verilator
 
 ## Verilator simulation with C++

@@ -81,6 +81,10 @@ def config(xheep: XHeep) -> PadRing:
     for i in range(32):
         digital_pins.append(Inout(f"gpio_{i}", attributes={"priority": 0}))
 
+    # Add all eFPGA gpios at once
+    for i in range(28):
+        digital_pins.append(Inout(f"efpga_gpio_{i}", module="gr_heep_peripherals"))
+
     # Generate a pin dict with all these pins
     pin_dict = {}
     for pin in digital_pins:
@@ -155,6 +159,34 @@ def config(xheep: XHeep) -> PadRing:
             ["spi2_sd_3", "gpio_29"],
             ["i2c_scl", "gpio_31"],
             ["i2c_sda", "gpio_30"],
+            ["efpga_gpio_0"],
+            ["efpga_gpio_1"],
+            ["efpga_gpio_2"],
+            ["efpga_gpio_3"],
+            ["efpga_gpio_4"],
+            ["efpga_gpio_5"],
+            ["efpga_gpio_6"],
+            ["efpga_gpio_7"],
+            ["efpga_gpio_8"],
+            ["efpga_gpio_9"],
+            ["efpga_gpio_10"],
+            ["efpga_gpio_11"],
+            ["efpga_gpio_12"],
+            ["efpga_gpio_13"],
+            ["efpga_gpio_14"],
+            ["efpga_gpio_15"],
+            ["efpga_gpio_16"],
+            ["efpga_gpio_17"],
+            ["efpga_gpio_18"],
+            ["efpga_gpio_19"],
+            ["efpga_gpio_20"],
+            ["efpga_gpio_21"],
+            ["efpga_gpio_22"],
+            ["efpga_gpio_23"],
+            ["efpga_gpio_24"],
+            ["efpga_gpio_25"],
+            ["efpga_gpio_26"],
+            ["efpga_gpio_27"],
         ],
     }
 

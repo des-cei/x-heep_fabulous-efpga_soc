@@ -329,6 +329,20 @@ module gr_heep (
     gr_heep_peripherals gr_heep_peripherals_i (
       .clk_i(clk_in_x),
       .rst_ni(rst_nin_sync),
+
+      % for pin in xheep.get_padring().get_connected_pins():
+        % if pin.module == "gr_heep_peripherals":
+          % if isinstance(pin, (Input, Inout)):
+            .${pin.rtl_name()}i(${pin.rtl_name()}in_x),
+          % endif
+          % if isinstance(pin, (Output, Inout)):
+            .${pin.rtl_name()}o(${pin.rtl_name()}out_x),
+          % endif
+          % if isinstance(pin, Inout):
+            .${pin.rtl_name()}oe_o(${pin.rtl_name()}oe_x),
+          % endif
+        % endif
+      % endfor
       % if (gr_heep["xbar_nmasters"] > 0):
         % if (gr_heep["xbar_nslaves"] > 0):
           .gr_heep_master_req_o(gr_heep_master_req),
