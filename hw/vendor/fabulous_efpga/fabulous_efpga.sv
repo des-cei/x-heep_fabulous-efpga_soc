@@ -21,15 +21,18 @@ module fabulous_efpga #(
     input logic clk_i,
     input logic rst_ni,
 
-    // OBI interface
-    input  obi_req_t  obi_req_i,
-    output obi_resp_t obi_rsp_o,
-
-    // Register Interface (configuration registers)
-    input  reg_req_t  reg_req_i,
+    // Configuration OBI interface
+    input  obi_req_t  obi_config_req_i,
+    output obi_resp_t obi_config_rsp_o,
+    // Configuration register interface
+    input  reg_req_t reg_req_i,
     output reg_rsp_t reg_rsp_o,
 
-    // CVXIF Interface
+    // Fabric OBI interface
+    input  obi_req_t  obi_fabric_req_i,
+    output obi_resp_t obi_fabric_rsp_o,
+
+    // Fabric CVXIF Interface
     // Issue
     input  logic              x_issue_valid_i,
     output logic              x_issue_ready_o,
@@ -47,7 +50,7 @@ module fabulous_efpga #(
     input  logic              x_result_ready_i,
     output x_result_t         x_result_o,
 
-    // FPGA IO pins
+    // Fabric IO pins
     output logic [27:0] I_top,
     input  logic [27:0] O_top,
     output logic [27:0] T_top,
@@ -74,15 +77,21 @@ logic SelfWriteStrobe, efpga_config_fsm_sync;
 
 efpga_config #(
     .reg_req_t(reg_req_t),
-    .reg_rsp_t(reg_rsp_t)
+    .reg_rsp_t(reg_rsp_t),
+    .obi_req_t(obi_req_t),
+    .obi_resp_t(obi_resp_t)
 ) efpga_config_inst (
     .clk_i,
     .rst_ni,
+
     .reg_req_i,
     .reg_rsp_o,
 
-    .cfg_word    (SelfWriteData),
-    .ctrl_strobe (SelfWriteStrobe),
+    .obi_config_req_i,
+    .obi_config_rsp_o,
+
+    .cfg_word   (SelfWriteData),
+    .cfg_strobe (SelfWriteStrobe),
     .efpga_config_fsm_sync
 );
 
@@ -115,14 +124,14 @@ eFPGA_top #() eFPGA_top_inst (
     .RESULT_RD_top                (x_result_o.rd),
     .RESULT_WE_top                (x_result_o.we),
     // OBI interface
-    .REQ_top    (obi_req_i.req),
-    .WE_top     (obi_req_i.we),
-    .BE_top     (obi_req_i.be),
-    .ADDR_top   (obi_req_i.addr),
-    .WDATA_top  (obi_req_i.wdata),
-    .GNT_top    (obi_rsp_o.gnt),
-    .RVALID_top (obi_rsp_o.rvalid),
-    .RDATA_top  (obi_rsp_o.rdata),
+    .REQ_top    (obi_fabric_req_i.req),
+    .WE_top     (obi_fabric_req_i.we),
+    .BE_top     (obi_fabric_req_i.be),
+    .ADDR_top   (obi_fabric_req_i.addr),
+    .WDATA_top  (obi_fabric_req_i.wdata),
+    .GNT_top    (obi_fabric_rsp_o.gnt),
+    .RVALID_top (obi_fabric_rsp_o.rvalid),
+    .RDATA_top  (obi_fabric_rsp_o.rdata),
     //Config related ports
     .CLK    (clk_i),
     .resetn (rst_ni), ////////////// TODO: Modify so that there is a bit register for that

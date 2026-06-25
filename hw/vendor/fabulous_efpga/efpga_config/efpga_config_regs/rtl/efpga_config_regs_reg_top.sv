@@ -7,25 +7,25 @@
 
 `include "common_cells/assertions.svh"
 
-module efpga_config_reg_top #(
+module efpga_config_regs_reg_top #(
   parameter type reg_req_t = logic,
   parameter type reg_rsp_t = logic,
-  parameter int AW = 3
+  parameter int AW = 4
 ) (
   input logic clk_i,
   input logic rst_ni,
   input  reg_req_t reg_req_i,
   output reg_rsp_t reg_rsp_o,
   // To HW
-  output efpga_config_reg_pkg::efpga_config_reg2hw_t reg2hw, // Write
-  input  efpga_config_reg_pkg::efpga_config_hw2reg_t hw2reg, // Read
+  output efpga_config_regs_reg_pkg::efpga_config_regs_reg2hw_t reg2hw, // Write
+  input  efpga_config_regs_reg_pkg::efpga_config_regs_hw2reg_t hw2reg, // Read
 
 
   // Config
   input devmode_i // If 1, explicit error return for unmapped register access
 );
 
-  import efpga_config_reg_pkg::* ;
+  import efpga_config_regs_reg_pkg::* ;
 
   localparam int DW = 32;
   localparam int DBW = DW/8;                    // Byte Width
@@ -71,6 +71,10 @@ module efpga_config_reg_top #(
   logic [31:0] cfg_word_qs;
   logic [31:0] cfg_word_wd;
   logic cfg_word_we;
+  logic ctrl_obi_cfg_qs;
+  logic ctrl_obi_cfg_wd;
+  logic ctrl_obi_cfg_we;
+  logic [30:0] ctrl_reserved_qs;
   logic status_done_qs;
   logic status_done_wd;
   logic status_done_we;
@@ -102,6 +106,59 @@ module efpga_config_reg_top #(
 
     // to register interface (read)
     .qs     (cfg_word_qs)
+  );
+
+
+  // R[ctrl]: V(False)
+
+  //   F[obi_cfg]: 0:0
+  prim_subreg #(
+    .DW      (1),
+    .SWACCESS("RW"),
+    .RESVAL  (1'h0)
+  ) u_ctrl_obi_cfg (
+    .clk_i   (clk_i    ),
+    .rst_ni  (rst_ni  ),
+
+    // from register interface
+    .we     (ctrl_obi_cfg_we),
+    .wd     (ctrl_obi_cfg_wd),
+
+    // from internal hardware
+    .de     (1'b0),
+    .d      ('0  ),
+
+    // to internal hardware
+    .qe     (),
+    .q      (reg2hw.ctrl.obi_cfg.q ),
+
+    // to register interface (read)
+    .qs     (ctrl_obi_cfg_qs)
+  );
+
+
+  //   F[reserved]: 31:1
+  prim_subreg #(
+    .DW      (31),
+    .SWACCESS("RO"),
+    .RESVAL  (31'h0)
+  ) u_ctrl_reserved (
+    .clk_i   (clk_i    ),
+    .rst_ni  (rst_ni  ),
+
+    .we     (1'b0),
+    .wd     ('0  ),
+
+    // from internal hardware
+    .de     (1'b0),
+    .d      ('0  ),
+
+    // to internal hardware
+    .qe     (),
+    .q      (reg2hw.ctrl.reserved.q ),
+
+    // to register interface (read)
+    .qs     (ctrl_reserved_qs)
   );
 
 
@@ -185,11 +242,12 @@ module efpga_config_reg_top #(
 
 
 
-  logic [1:0] addr_hit;
+  logic [2:0] addr_hit;
   always_comb begin
     addr_hit = '0;
-    addr_hit[0] = (reg_addr == EFPGA_CONFIG_CFG_WORD_OFFSET);
-    addr_hit[1] = (reg_addr == EFPGA_CONFIG_STATUS_OFFSET);
+    addr_hit[0] = (reg_addr == EFPGA_CONFIG_REGS_CFG_WORD_OFFSET);
+    addr_hit[1] = (reg_addr == EFPGA_CONFIG_REGS_CTRL_OFFSET);
+    addr_hit[2] = (reg_addr == EFPGA_CONFIG_REGS_STATUS_OFFSET);
   end
 
   assign addrmiss = (reg_re || reg_we) ? ~|addr_hit : 1'b0 ;
@@ -197,14 +255,18 @@ module efpga_config_reg_top #(
   // Check sub-word write is permitted
   always_comb begin
     wr_err = (reg_we &
-              ((addr_hit[0] & (|(EFPGA_CONFIG_PERMIT[0] & ~reg_be))) |
-               (addr_hit[1] & (|(EFPGA_CONFIG_PERMIT[1] & ~reg_be)))));
+              ((addr_hit[0] & (|(EFPGA_CONFIG_REGS_PERMIT[0] & ~reg_be))) |
+               (addr_hit[1] & (|(EFPGA_CONFIG_REGS_PERMIT[1] & ~reg_be))) |
+               (addr_hit[2] & (|(EFPGA_CONFIG_REGS_PERMIT[2] & ~reg_be)))));
   end
 
   assign cfg_word_we = addr_hit[0] & reg_we & !reg_error;
   assign cfg_word_wd = reg_wdata[31:0];
 
-  assign status_done_we = addr_hit[1] & reg_we & !reg_error;
+  assign ctrl_obi_cfg_we = addr_hit[1] & reg_we & !reg_error;
+  assign ctrl_obi_cfg_wd = reg_wdata[0];
+
+  assign status_done_we = addr_hit[2] & reg_we & !reg_error;
   assign status_done_wd = reg_wdata[0];
 
   // Read data return
@@ -216,6 +278,11 @@ module efpga_config_reg_top #(
       end
 
       addr_hit[1]: begin
+        reg_rdata_next[0] = ctrl_obi_cfg_qs;
+        reg_rdata_next[31:1] = ctrl_reserved_qs;
+      end
+
+      addr_hit[2]: begin
         reg_rdata_next[0] = status_done_qs;
         reg_rdata_next[1] = status_cfg_sync_qs;
         reg_rdata_next[31:2] = status_reserved_qs;
@@ -241,17 +308,17 @@ module efpga_config_reg_top #(
 
 endmodule
 
-module efpga_config_reg_top_intf
+module efpga_config_regs_reg_top_intf
 #(
-  parameter int AW = 3,
+  parameter int AW = 4,
   localparam int DW = 32
 ) (
   input logic clk_i,
   input logic rst_ni,
   REG_BUS.in  regbus_slave,
   // To HW
-  output efpga_config_reg_pkg::efpga_config_reg2hw_t reg2hw, // Write
-  input  efpga_config_reg_pkg::efpga_config_hw2reg_t hw2reg, // Read
+  output efpga_config_regs_reg_pkg::efpga_config_regs_reg2hw_t reg2hw, // Write
+  input  efpga_config_regs_reg_pkg::efpga_config_regs_hw2reg_t hw2reg, // Read
   // Config
   input devmode_i // If 1, explicit error return for unmapped register access
 );
@@ -275,7 +342,7 @@ module efpga_config_reg_top_intf
 
   
 
-  efpga_config_reg_top #(
+  efpga_config_regs_reg_top #(
     .reg_req_t(reg_bus_req_t),
     .reg_rsp_t(reg_bus_rsp_t),
     .AW(AW)

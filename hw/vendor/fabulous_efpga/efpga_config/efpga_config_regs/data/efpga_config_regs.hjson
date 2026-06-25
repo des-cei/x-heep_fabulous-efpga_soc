@@ -1,5 +1,5 @@
 {
-    name:          "efpga_config",
+    name:          "efpga_config_regs",
     clock_primary: "clk_i",
     bus_interfaces: [
         { protocol: "reg_iface", direction: "device" }
@@ -15,6 +15,25 @@
             {
                 bits: "31:0", name: "CFG_WORD",
                 desc: "32-bit config word value."
+            }
+          ]
+        },
+
+        { name: "CTRL",
+          desc: "Control register. OBI_CFG enables config through the DMA interface.",
+          swaccess: "rw", hwaccess: "hro",
+          fields: [
+            {
+                bits: "0", name: "OBI_CFG",
+                desc: "Write 1 to enable fabric configuration through OBI. Otherwise configuration is done through the register interface.",
+                resval: 0
+            },
+            {
+                bits: "31:1",
+                name: "RESERVED",
+                desc: "Reserved.",
+                swaccess: "ro",
+                resval: 0
             }
           ]
         },

@@ -10,19 +10,19 @@
 static mmio_region_t efpga_config_base;
 
 void write_efpga_config_word(int word) {
-    mmio_region_write32(efpga_config_base, EFPGA_CONFIG_CFG_WORD_REG_OFFSET, word); // Write DEADBEEF
-    // mmio_region_write32(efpga_config_base, EFPGA_CONFIG_CTRL_REG_OFFSET, 1);              // Write 1 to strobe
+    mmio_region_write32(efpga_config_base, EFPGA_CONFIG_REGS_CFG_WORD_REG_OFFSET, word); // Write DEADBEEF
 
     /* Poll DONE */
-    while (!(mmio_region_read32(efpga_config_base, EFPGA_CONFIG_STATUS_REG_OFFSET) & (1 << EFPGA_CONFIG_STATUS_DONE_BIT)));
+    while (!(mmio_region_read32(efpga_config_base, EFPGA_CONFIG_REGS_STATUS_REG_OFFSET) & (1 << EFPGA_CONFIG_REGS_STATUS_DONE_BIT)));
 }
 
 int main(void) {
-    efpga_config_base = mmio_region_from_addr(FABULOUS_EFPGA_CONFIG_PERIPH_START_ADDRESS);
+    efpga_config_base = mmio_region_from_addr(FABULOUS_EFPGA_CONFIG_REGS_PERIPH_START_ADDRESS);
 
     // Programming the eFPGA from the bitstream in SRAM1
+    mmio_region_write32(efpga_config_base, EFPGA_CONFIG_REGS_CTRL_REG_OFFSET, 0); // Write 0 to disable OBI config
     int nbr_config_words = 5000;
-    while ((mmio_region_read32(efpga_config_base, EFPGA_CONFIG_STATUS_REG_OFFSET) & (1 << EFPGA_CONFIG_STATUS_CFG_SYNC_BIT)));
+    while ((mmio_region_read32(efpga_config_base, EFPGA_CONFIG_REGS_STATUS_REG_OFFSET) & (1 << EFPGA_CONFIG_REGS_STATUS_CFG_SYNC_BIT)));
     for (int i = 0; i < nbr_config_words * 4; i += 4) {
         write_efpga_config_word(*(int*)(RAM1_START_ADDRESS + i));
     }

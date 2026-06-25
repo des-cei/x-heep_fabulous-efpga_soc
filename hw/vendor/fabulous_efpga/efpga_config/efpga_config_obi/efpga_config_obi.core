@@ -1,0 +1,16 @@
+CAPI=2:
+
+name: "ceimm_upm:ip:efpga_config_obi"
+
+filesets:
+  rtl:
+    depend:
+    - pulp-platform.org::common_cells
+    files:
+    - rtl/efpga_config_obi.sv
+    file_type: systemVerilogSource
+
+targets:
+  default: &default_target
+    filesets:
+    - rtl

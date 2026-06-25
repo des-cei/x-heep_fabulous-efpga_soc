@@ -131,19 +131,19 @@ def gr_heep_config():
 
     # External slaves memory map
     ext_xbar_slaves = {
-            "fabulous_efpga": {
+            "fabulous_efpga_config_obi": {
                 "offset":    0x00000000,
                 "length":    0x00010000,
             },
-        #     "slave_1": {
-        #         "offset":    0x00010000,
-        #         "length":    0x00010000,
-        #     },
+            "fabulous_efpga_fabric_obi": {
+                "offset":    0x00010000,
+                "length":    0x00010000,
+            },
     }
 
     # External peripherals
     ext_periph = {
-            "fabulous_efpga_config": {
+            "fabulous_efpga_config_regs": {
                 "offset": 0x00000000,
                 "length": 0x00001000,
             },

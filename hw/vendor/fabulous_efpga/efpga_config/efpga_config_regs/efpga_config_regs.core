@@ -1,6 +1,6 @@
 CAPI=2:
 
-name: "ceimm_upm:ip:efpga_config"
+name: "ceimm_upm:ip:efpga_config_regs"
 
 filesets:
   rtl:
@@ -8,16 +8,16 @@ filesets:
     - lowrisc:ip:tlul
     - pulp-platform.org::register_interface
     files:
-    - rtl/efpga_config_reg_pkg.sv
-    - rtl/efpga_config_reg_top.sv
-    - rtl/efpga_config.sv
+    - rtl/efpga_config_regs_reg_pkg.sv
+    - rtl/efpga_config_regs_reg_top.sv
+    - rtl/efpga_config_regs.sv
     file_type: systemVerilogSource
 
   files_verilator_waiver:
     depend:
     - openhwgroup.org:ip:verilator_waiver
     files:
-    - efpga_config.vlt
+    - efpga_config_regs.vlt
     file_type: vlt
 
 targets:

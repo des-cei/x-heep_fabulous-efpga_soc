@@ -5,7 +5,7 @@ name: "ceimm_upm:ip:fabulous_efpga"
 filesets:
   rtl:
     depend:
-    - ceimm_upm:ip:fabulous_efpga_fabric
+    - ceimm_upm:ip:efpga_fabric
     - ceimm_upm:ip:efpga_config
     files:
     - ./fabulous_efpga.sv

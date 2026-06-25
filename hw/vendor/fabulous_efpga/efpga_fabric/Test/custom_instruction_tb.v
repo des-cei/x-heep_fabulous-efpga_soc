@@ -207,18 +207,29 @@ module custom_instruction_tb;
             $display("");
             $display("[XIF TX] Instruction {rs1_addr=%d, rs2_addr=%d, rd_addr=%d, opcode=7'h5B} with id=%d, rs1=%d, rs2=%d issued at %0t ns", instr[19:15], instr[24:20], instr[11:7], id, opa, opb, $time);
 
-            /////////////////////
-            // Issue interface //
-            /////////////////////
+            ///////////////////////////////////////////
+            // Issue, Register and Commit interfaces //
+            ///////////////////////////////////////////
+            // NOTE: This only works for processors that have X_ISSUE_REGISTER_SPLIT = 0 => Issue and register are issued at the same time.
+            // NOTE: This is for processors that commit at the same time they issue/register => Ex.: cv32e20
             ISSUE_VALID_top     = 1'b1;
             ISSUE_REQ_INSTR_top = instr;
             ISSUE_REQ_ID_top    = id;
 
+            REGISTER_VALID_top    = 1'b1;
+            REGISTER_ID_top       = id;
+            REGISTER_RSA_top      = opa;
+            REGISTER_RSB_top      = opb;
+            REGISTER_RS_VALID_top = 2'b11;
+
+            COMMIT_VALID_top = 1'b1;
+            COMMIT_ID_top    = id;
+            COMMIT_KILL_top  = should_kill;
+
             // Wait for the clock edge where the CVXIF interface accepts the instruction
-            @(posedge CLK);
-            while (!ISSUE_READY_top) begin
+            do begin
                 @(posedge CLK);
-            end
+            end while (!REGISTER_READY_top && !ISSUE_READY_top);
 
             if (!ISSUE_RESP_ACCEPT_top) begin
                 $display("CVXIF instruction rejected.");
@@ -230,56 +241,35 @@ module custom_instruction_tb;
             ISSUE_REQ_INSTR_top = 32'd0;
             ISSUE_REQ_ID_top    = 4'd0;
 
-            ////////////////////////
-            // Register interface //
-            ////////////////////////
-            REGISTER_VALID_top    = 1'b1;
-            REGISTER_ID_top       = id;
-            REGISTER_RSA_top      = opa;
-            REGISTER_RSB_top      = opb;
-            REGISTER_RS_VALID_top = 2'b11;
-
-            while (!REGISTER_READY_top) begin
-                @(posedge CLK);
-            end
-
-            $display("CVXIF registers passed.");
-
             REGISTER_VALID_top    = 1'b0;
             REGISTER_ID_top       = 4'd0;
             REGISTER_RSA_top      = 32'd0;
             REGISTER_RSB_top      = 32'd0;
             REGISTER_RS_VALID_top = 2'd0;
 
-            /////////////////////////////////
-            // Commit and Result interface //
-            /////////////////////////////////
-            // Arbitrary delay
+            COMMIT_VALID_top = 1'b0;
+            COMMIT_ID_top    = 4'd0;
+            COMMIT_KILL_top  = 1'b0;
+
+            //////////////////////
+            // Result interface //
+            //////////////////////
+            // Arbitrary delay (pipeline stall)
             repeat (mem_delay_cycles) begin
                 @(posedge CLK);
             end
 
-            $display("CVXIF Commiting.");
-            COMMIT_VALID_top = 1'b1;
-            COMMIT_ID_top    = id;
-            COMMIT_KILL_top  = should_kill;
-
-            $display("CVXIF Waiting result.");
             RESULT_READY_top = 1'b1;
 
-            while (!RESULT_VALID_top) begin
+            do begin
                 @(posedge CLK);
-            end
+            end while (!RESULT_VALID_top);
 
             $display("[XIF RX] Response received for ID %d. result.id=%d, result.data=%d, result.rd=%d, result.we=%b at %0t ns", 
                      id, RESULT_ID_top, RESULT_DATA_top, RESULT_RD_top, RESULT_WE_top, $time);
             if (id != RESULT_ID_top) $display("Wrong result: id != result.id");
             if (RESULT_DATA_top != opa + opb) $display("Wrong result: %d + %d != %d", opa, opb, RESULT_DATA_top);
             if (!RESULT_WE_top) $display("Wrong result: result.we == 1'b0");
-
-            COMMIT_VALID_top = 1'b0;
-            COMMIT_ID_top    = 4'd0;
-            COMMIT_KILL_top  = 1'b0;
 
             RESULT_READY_top = 1'b0;
         end

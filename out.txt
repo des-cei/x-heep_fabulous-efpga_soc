@@ -1,0 +1,14 @@
+./hw/vendor/x-heep/hw/ip_examples/pdm2pcm_dummy/rtl/pdm2pcm_dummy.sv:        $stop;
+./hw/vendor/x-heep/hw/vendor/pulp_platform/gpio/test/tb_gpio.sv:    $stop;\
+./hw/vendor/x-heep/hw/vendor/pulp_platform/gpio/test/tb_gpio.sv:    $stop();
+./hw/vendor/x-heep/hw/vendor/pulp_platform/register_interface/src/test/tb_simple_registers.sv:    $stop();
+./hw/vendor/x-heep/hw/vendor/pulp_platform/tech_cells_generic/test/tb_tc_sram.sv:    $stop();
+./hw/vendor/x-heep/hw/vendor/openhwgroup/cv32e40p/rtl/cv32e40p_id_stage.sv:    $stop;
+./hw/vendor/x-heep/hw/vendor/xheep/cv32e40px/rtl/cv32e40px_id_stage.sv:    $stop;
+./hw/vendor/x-heep/hw/ip/pdm2pcm/tb/pdm_core_tb.sv:      $stop();
+./hw/vendor/x-heep/hw/ip/pdm2pcm/tb/pdm_core_tb.sv:        $stop;
+./hw/vendor/x-heep/hw/ip/pdm2pcm/tb/fir_tb.sv:        $stop;
+./hw/vendor/x-heep/hw/ip/pdm2pcm/tb/halfband_tb.sv:        $stop;
+./hw/vendor/x-heep/hw/core-v-mini-mcu/system_bus.sv.tpl:        $stop;
+./hw/vendor/x-heep/hw/core-v-mini-mcu/system_bus.sv:        $stop;
+./hw/vendor/x-heep/hw/simulation/pad_cell_input.sv:      $stop;

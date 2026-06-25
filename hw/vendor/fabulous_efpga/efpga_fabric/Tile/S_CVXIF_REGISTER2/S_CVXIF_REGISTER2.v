@@ -239,10 +239,10 @@ S_CVXIF_REGISTER2_right
 `endif
     Tile_X1Y0_S_CVXIF_REGISTER2_right
     (
-    .left2right_REGISTER_VALID(Tile_X0Y0_left2right_REGISTER_ID),
-    .left2right_REGISTER_ID(Tile_X0Y0_left2right_REGISTER_VALID),
-    .left2right_REGISTER_RSB(Tile_X0Y0_left2right_REGISTER_RS_VALID),
-    .left2right_REGISTER_RS_VALID(Tile_X0Y0_left2right_REGISTER_RSB),
+    .left2right_REGISTER_VALID(Tile_X0Y0_left2right_REGISTER_VALID),
+    .left2right_REGISTER_ID(Tile_X0Y0_left2right_REGISTER_ID),
+    .left2right_REGISTER_RSB(Tile_X0Y0_left2right_REGISTER_RSB),
+    .left2right_REGISTER_RS_VALID(Tile_X0Y0_left2right_REGISTER_RS_VALID),
     .S1END(Tile_X1Y0_S1END),
     .S2MID(Tile_X1Y0_S2MID),
     .S2END(Tile_X1Y0_S2END),

@@ -63,6 +63,7 @@ module top(
     reg  [31:0] op2_q;
     reg  [31:0] result_q;
     reg  [3:0]  id_q;
+    reg         is_killed;
 
     assign op1_d    = register_rsa_i;
     assign op2_d    = register_rsb_i;
@@ -71,12 +72,10 @@ module top(
 
 
     // Coprocessor State
-    localparam StIdle       = 0,
-               StReadReg    = 1,
-               StExecute    = 2,
-               StWaitCommit = 3,
-               StReturnRes  = 4;
-    reg  [2:0] state_d, state_q;
+    localparam StWaitingReg = 0,
+               StExecute    = 1,
+               StReturnRes  = 2;
+    reg  [1:0] state_d, state_q;
     wire       is_executing;
 
     assign is_executing = 1'b0;     // Because single cycle instruction
@@ -86,7 +85,7 @@ module top(
     always @(posedge clk) begin
         if (io_in[0]) begin
             is_resetting <= 1'b1;
-            state_q      <= StIdle;
+            state_q      <= StWaitingReg;
 
             opcode_q     <= 7'd0;
             rs1_q        <= 5'd0;
@@ -99,28 +98,34 @@ module top(
             op2_q        <= 32'd0;
             result_q     <= 32'd0;
             id_q         <= 4'd0;
+
+            is_killed    <= 1'b0;
         end else begin
             is_resetting <= 1'b0;
             state_q      <= state_d;
 
-            if (state_q == StIdle && issue_valid_i) begin
+            if (state_q == StWaitingReg && issue_valid_i && register_valid_i && issue_resp_accept_o) begin
                 opcode_q     <= opcode_d;
                 rs1_q        <= rs1_d;
                 rs2_q        <= rs2_d;
                 rd_q         <= rd_d;
                 funct3_q     <= funct3_d;
                 funct7_q     <= funct7_d;
-            end
-
-            if (state_q == StReadReg && register_valid_i) begin
                 if (register_rs_valid_i[0]) op1_q <= op1_d;
                 if (register_rs_valid_i[1]) op2_q <= op2_d;
+
+                is_killed    <= 1'b0;
             end
 
             result_q <= result_d;
 
-            if (state_q == StIdle && issue_valid_i) begin
+            if (state_q == StWaitingReg && issue_valid_i) begin
                 id_q         <= id_d;
+            end
+
+            if (commit_valid_i && commit_id_i == id_q) begin
+                if (commit_kill_i) is_killed <= 1'b1;
+                else               is_killed <= 1'b0;
             end
         end
     end
@@ -139,18 +144,14 @@ module top(
         result_we_o                = issue_resp_writeback_o;    // We want two input registers.
 
         case (state_q)
-            StIdle: begin
+            StWaitingReg: begin
                 if (!is_resetting) begin
                     issue_ready_o       = 1'b1;
+                    register_ready_o    = 1'b1;
                     issue_resp_accept_o = (opcode_d == OPCODE_XIF) ? 1'b1 : 1'b0;
                 end
             end
-            StReadReg: begin
-                register_ready_o    = 1'b1;
-            end
             StExecute: begin
-            end
-            StWaitCommit: begin
             end
             StReturnRes: begin
                 result_valid_o      = 1'b1;
@@ -162,16 +163,14 @@ module top(
     always @(*) begin
         state_d = state_q;
         case (state_q)
-            StIdle:       if (issue_valid_i && !is_resetting)   state_d = StReadReg;
-            StReadReg:    if (register_valid_i)                 state_d = StExecute;
-            StExecute:    if (!is_executing)                    state_d = StWaitCommit;
-            StWaitCommit: begin
-                if (commit_valid_i) begin
-                    if (commit_kill_i) state_d = StIdle;
-                    else               state_d = StReturnRes;
+            StWaitingReg: if (issue_valid_i && register_valid_i && !is_resetting && issue_resp_accept_o) state_d = StExecute;
+            StExecute: begin
+                if (!is_executing) begin
+                    if (is_killed) state_d = StWaitingReg;
+                    else           state_d = StReturnRes;
                 end
             end
-            StReturnRes:  if (result_ready_i)                   state_d = StIdle;
+            StReturnRes:  if (result_ready_i) state_d = StWaitingReg;
         endcase
     end
 
@@ -211,6 +210,6 @@ module top(
     );
 
     assign io_oeb = '0;
-    // assign io_out = { op2_q[9:0], op1_q[9:0], {2{register_valid_i}}, register_rs_valid_i, 1'b0, state_q};
-    assign io_out = 28'hEADBEEF;
+    assign io_out = { op2_d[11:0], op2_q[11:0], is_killed, 1'd0, state_q};
+    // assign io_out = 28'hEADBEEF;
 endmodule

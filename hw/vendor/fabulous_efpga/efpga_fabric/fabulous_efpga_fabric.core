@@ -1,6 +1,6 @@
 CAPI=2:
 
-name: "ceimm_upm:ip:fabulous_efpga_fabric"
+name: "ceimm_upm:ip:efpga_fabric"
 
 filesets:
   rtl_jtag:
