@@ -27,7 +27,8 @@
     peripheral_ios_nbr_output = 0
     peripheral_ios_nbr_output_enable = 0
     for pin in xheep.get_padring().get_connected_pins():
-      if pin.module == "gr_heep_peripherals":
+      ## if pin.module == "gr_heep_peripherals":
+      if pin.module == "gr_heep_peripherals" and "jtag" not in pin.rtl_name().lower():
         if isinstance(pin, (Input, Inout)):
           peripheral_ios_nbr_input += 1
         endif
@@ -366,10 +367,10 @@ module gr_heep_peripherals (
       .O_top              (peripheral_ios_in),
       .T_top              (peripheral_ios_out_enable),
       // eFPGA JTAG Pins
-      .tck_i              (),
-      .tms_i              (),
-      .tdi_i              (),
-      .tdo_o              (),
-      .trst_ni            ()
+      .tck_i              (efpga_jtag_tck_i),
+      .tms_i              (efpga_jtag_tms_i),
+      .tdi_i              (efpga_jtag_tdi_i),
+      .tdo_o              (efpga_jtag_tdo_o),
+      .trst_ni            (efpga_jtag_trst_ni)
   );
 endmodule

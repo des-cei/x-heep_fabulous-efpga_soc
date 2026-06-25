@@ -84,6 +84,12 @@ def config(xheep: XHeep) -> PadRing:
     # Add all eFPGA gpios at once
     for i in range(28):
         digital_pins.append(Inout(f"efpga_gpio_{i}", module="gr_heep_peripherals"))
+    # Add the eFPGA JTAG pins
+    digital_pins.append(Input("efpga_jtag_tck", module="gr_heep_peripherals"))
+    digital_pins.append(Input("efpga_jtag_tms", module="gr_heep_peripherals"))
+    digital_pins.append(Input("efpga_jtag_trst", attributes={"active": "low"}, module="gr_heep_peripherals"))
+    digital_pins.append(Input("efpga_jtag_tdi", module="gr_heep_peripherals"))
+    digital_pins.append(Output("efpga_jtag_tdo", module="gr_heep_peripherals"))
 
     # Generate a pin dict with all these pins
     pin_dict = {}
@@ -187,6 +193,11 @@ def config(xheep: XHeep) -> PadRing:
             ["efpga_gpio_25"],
             ["efpga_gpio_26"],
             ["efpga_gpio_27"],
+            ["efpga_jtag_tck"],
+            ["efpga_jtag_tms"],
+            ["efpga_jtag_trst"],
+            ["efpga_jtag_tdi"],
+            ["efpga_jtag_tdo"],
         ],
     }
 

@@ -42,11 +42,18 @@ module tb_top #(
   logic        [31:0] exit_value;
 
   // jtag signals
-  wire                jtag_tck;
-  wire                jtag_trst_n;
-  wire                jtag_tms;
-  wire                jtag_tdi;
-  wire                jtag_tdo;
+  logic               jtag_tck;
+  logic               jtag_trst_n;
+  logic               jtag_tms;
+  logic               jtag_tdi;
+  logic               jtag_tdo;
+
+  // efpga jtag signals
+  logic               efpga_jtag_tck;
+  logic               efpga_jtag_trst_n;
+  logic               efpga_jtag_tms;
+  logic               efpga_jtag_tdi;
+  logic               efpga_jtag_tdo;
 
   // allow vcd dump
   initial begin
@@ -138,6 +145,13 @@ module tb_top #(
     end
   end : clock_gen
 
+  initial begin : clock_gen_jtag
+    forever begin
+      #CLK_PHASE_HI efpga_jtag_tck = 1'b0;
+      #CLK_PHASE_LO efpga_jtag_tck = 1'b1;
+    end
+  end : clock_gen_jtag
+
   // reset generation
   initial begin : reset_gen
     rst_n = 1'b0;
@@ -154,17 +168,65 @@ module tb_top #(
 
   end : reset_gen
 
-  reg [2047:0] bitstream_hex_arg;  // 256 bytes for characters
+  ////////////////
+  // eFPGA PART //
+  ////////////////
+  logic [2047:0] bitstream_hex_arg;
+  localparam BITSTREAM_WORDS = 5000;
+  logic [31:0] bitstream[0:BITSTREAM_WORDS-1];
+  logic [31:0] current_word;
+  localparam NumberPin = 28;
+  localparam FrameBitsPerRow = 32;
+  localparam MAX_SHIFT_NBR = (NumberPin * 3 > FrameBitsPerRow) ? NumberPin * 3 : FrameBitsPerRow;
+  logic [MAX_SHIFT_NBR-1:0] values_shift_tdi;
+  logic [MAX_SHIFT_NBR-1:0] values_shift_tdo;
+  integer i;
+
   initial begin : bitstream_in_sram
     if ($value$plusargs("bitstream_hex=%s", bitstream_hex_arg)) begin
       $readmemh(bitstream_hex_arg,
                 testharness_i.gr_heep_i.core_v_mini_mcu_i.memory_subsystem_i.ram1_i.tc_ram_i.sram);
+      $readmemh(bitstream_hex_arg, bitstream);
       $display("Read bitstream hex from %s", bitstream_hex_arg);
     end else begin
       $display("Error: No bitstream provided as $plusargs bitstream_hex.");
       $fatal;
     end
   end : bitstream_in_sram
+
+  initial begin : bitstream_flash_jtag
+    if ($test$plusargs("bitstream_flash_jtag")) begin
+      efpga_jtag_trst_n = 1'b0;
+      repeat (20) @(negedge efpga_jtag_tck);
+      efpga_jtag_trst_n = 1'b1;
+      repeat (20) @(negedge efpga_jtag_tck);
+      efpga_jtag_tms = 1'b1;
+      repeat (20) @(negedge efpga_jtag_tck);
+      // Go to Shift IR
+      efpga_jtag_tms = 1'b0;
+      @(negedge efpga_jtag_tck);
+      current_word <= bitstream[0];
+
+      jtag_rti_goto_shiftIR();
+      // Shifting IR
+      jtag_shift_goto_selectDR(.values_efpga_jtag_tdi(4'b0101),
+                               .values_efpga_jtag_tdo(values_shift_tdo), .nbr_values(4));
+
+      // Go from selectDR to shiftDR
+      efpga_jtag_tms = 1'b0;
+      repeat (2) @(negedge efpga_jtag_tck);
+
+      // Start Shifting config register
+      for (i = 0; i < BITSTREAM_WORDS; i = i + 1) begin
+        current_word = bitstream[i];
+        jtag_shift(.values_efpga_jtag_tdi(current_word), .values_efpga_jtag_tdo(values_shift_tdo),
+                   .nbr_values(32));
+      end
+
+      efpga_jtag_tms = 1'b1;
+      repeat (100) @(negedge efpga_jtag_tck);
+    end
+  end : bitstream_flash_jtag
 
   // set timing format
   initial begin : timing_format
@@ -216,8 +278,97 @@ module tb_top #(
       .jtag_trst_ni        (jtag_trst_n),
       .jtag_tms_i          (jtag_tms),
       .jtag_tdi_i          (jtag_tdi),
-      .jtag_tdo_o          (jtag_tdo)
+      .jtag_tdo_o          (jtag_tdo),
+      .efpga_jtag_tck_i    (efpga_jtag_tck),
+      .efpga_jtag_tms_i    (efpga_jtag_tms),
+      .efpga_jtag_trst_ni  (efpga_jtag_trst_n),
+      .efpga_jtag_tdi_i    (efpga_jtag_tdi),
+      .efpga_jtag_tdo_o    (efpga_jtag_tdo)
   );
 
 
+  ///////////////////////////
+  // Tasks to control JTAG //
+  ///////////////////////////
+  // Going to tlr from any state
+  task automatic jtag_goto_tlr;
+    efpga_jtag_tms = 1'b1;
+    repeat (5) @(negedge efpga_jtag_tck);
+  endtask
+
+  // RTI -> ShiftDR
+  task automatic jtag_rti_goto_shiftDR;
+    efpga_jtag_tms = 1'b1;
+    repeat (2) @(negedge efpga_jtag_tck);
+    efpga_jtag_tms = 1'b0;
+    repeat (2) @(negedge efpga_jtag_tck);
+  endtask
+
+  // RTI -> ShiftIR
+  task automatic jtag_rti_goto_shiftIR;
+    efpga_jtag_tms = 1'b1;
+    repeat (2) @(negedge efpga_jtag_tck);
+    efpga_jtag_tms = 1'b0;
+    repeat (2) @(negedge efpga_jtag_tck);
+  endtask
+
+  task automatic jtag_shift(input logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdi,
+                            output logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdo,
+                            input int nbr_values);
+    for (int i = 0; i < nbr_values; i++) begin
+      efpga_jtag_tdi = values_efpga_jtag_tdi[i];
+      @(posedge efpga_jtag_tck);
+      @(negedge efpga_jtag_tck);
+      values_efpga_jtag_tdo[i] = efpga_jtag_tdo;
+    end
+  endtask
+
+  // Shift up to 32 bits word -> Exit1DR/IR
+  task automatic jtag_shift_goto_update(input logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdi,
+                                        output logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdo,
+                                        input int nbr_values);
+    for (int i = 0; i < nbr_values; i++) begin
+      if (i == nbr_values - 1) efpga_jtag_tms = 1'b1;
+      efpga_jtag_tdi = values_efpga_jtag_tdi[i];
+      @(posedge efpga_jtag_tck);
+      @(negedge efpga_jtag_tck);
+      values_efpga_jtag_tdo[i] = efpga_jtag_tdo;
+    end
+    @(negedge efpga_jtag_tck);
+  endtask
+
+  // Shift up to 32 bits word -> PauseDR/IR
+  task automatic jtag_shift_goto_pause(input logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdi,
+                                       output logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdo,
+                                       input int nbr_values);
+    for (int i = 0; i < nbr_values; i++) begin
+      if (i == nbr_values - 1) efpga_jtag_tms = 1'b1;
+      efpga_jtag_tdi = values_efpga_jtag_tdi[i];
+      @(posedge efpga_jtag_tck);
+      @(negedge efpga_jtag_tck);
+      values_efpga_jtag_tdo[i] = efpga_jtag_tdo;
+    end
+    efpga_jtag_tms = 1'b0;
+    @(negedge efpga_jtag_tck);
+  endtask
+
+  // Shift up to 32 bits word -> RunTestIdle
+  task automatic jtag_shift_goto_rti(input logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdi,
+                                     output logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdo,
+                                     input int nbr_values);
+    jtag_shift_goto_update(.values_efpga_jtag_tdi(values_efpga_jtag_tdi),
+                           .values_efpga_jtag_tdo(values_efpga_jtag_tdo), .nbr_values(nbr_values));
+    efpga_jtag_tms = 1'b0;
+    @(negedge efpga_jtag_tck);
+  endtask
+
+  // Shift up to 32 bits word -> SelectDR
+  task automatic jtag_shift_goto_selectDR(input logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdi,
+                                          output logic [MAX_SHIFT_NBR-1:0] values_efpga_jtag_tdo,
+                                          input int nbr_values);
+    jtag_shift_goto_update(.values_efpga_jtag_tdi(values_efpga_jtag_tdi),
+                           .values_efpga_jtag_tdo(values_efpga_jtag_tdo), .nbr_values(nbr_values));
+    efpga_jtag_tms = 1'b1;
+    @(negedge efpga_jtag_tck);
+  endtask
 endmodule  // tb_top

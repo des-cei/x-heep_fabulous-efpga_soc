@@ -28,7 +28,13 @@ module testharness #(
     input  wire         jtag_tms_i,
     input  wire         jtag_trst_ni,
     input  wire         jtag_tdi_i,
-    output wire         jtag_tdo_o
+    output wire         jtag_tdo_o,
+
+    input  wire         efpga_jtag_tck_i,
+    input  wire         efpga_jtag_tms_i,
+    input  wire         efpga_jtag_trst_ni,
+    input  wire         efpga_jtag_tdi_i,
+    output wire         efpga_jtag_tdo_o
 );
   `include "tb_util.svh"
 
@@ -82,6 +88,16 @@ module testharness #(
   wire [3:0] spi2_sd;
   wire exit_value;
   wire [27:0] efpga_gpio;
+  wire efpga_jtag_tck;
+  wire efpga_jtag_tms;
+  wire efpga_jtag_tdi;
+  wire efpga_jtag_tdo;
+  wire efpga_jtag_trst;
+  assign efpga_jtag_tck  = efpga_jtag_tck_i;
+  assign efpga_jtag_tms  = efpga_jtag_tms_i;
+  assign efpga_jtag_tdi  = efpga_jtag_tdi_i;
+  assign efpga_jtag_tdo  = efpga_jtag_tdo_o;
+  assign efpga_jtag_trst = efpga_jtag_trst_ni;
 
   logic [EXT_DOMAINS_RND-1:0] external_subsystem_powergate_switch_ack_n[SWITCH_ACK_LATENCY:0];
   logic [EXT_DOMAINS_RND-1:0] cpu_subsystem_powergate_switch_ack_n[SWITCH_ACK_LATENCY:0];
@@ -190,7 +206,12 @@ module testharness #(
       .efpga_gpio_24_io(efpga_gpio[24]),
       .efpga_gpio_25_io(efpga_gpio[25]),
       .efpga_gpio_26_io(efpga_gpio[26]),
-      .efpga_gpio_27_io(efpga_gpio[27])
+      .efpga_gpio_27_io(efpga_gpio[27]),
+      .efpga_jtag_tck_i(efpga_jtag_tck),
+      .efpga_jtag_tms_i(efpga_jtag_tms),
+      .efpga_jtag_trst_ni(efpga_jtag_trst),
+      .efpga_jtag_tdi_i(efpga_jtag_tdi),
+      .efpga_jtag_tdo_o(efpga_jtag_tdo)
   );
 
   assign exit_value_o[31:0] = gr_heep_i.exit_value[31:0];
