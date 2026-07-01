@@ -15,11 +15,12 @@ filesets:
   rtl_fabric:
     files:
     - Fabric/models_pack.v
-    - Fabric/ConfigFSM.v
-    - Fabric/eFPGA_Config.v
+#    - Fabric/ConfigFSM.v
+#    - Fabric/eFPGA_Config.v
+    - Fabric/eFPGA_Config.sv
     - Fabric/eFPGA.v
-    - Fabric/Frame_Data_Reg.v
-    - Fabric/Frame_Select.v
+#    - Fabric/Frame_Data_Reg.v
+#    - Fabric/Frame_Select.v
     - Fabric/RM_IHPSG13_1P_1024x32_c2_bm_bist.v
     - Fabric/RM_IHPSG13_1P_core_behavioral_bm_bist.v
     - Fabric/eFPGA_top.v

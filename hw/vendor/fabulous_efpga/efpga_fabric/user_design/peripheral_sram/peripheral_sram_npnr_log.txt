@@ -3,7 +3,7 @@ Info: Reading BELs file: /.FABulous/bel.v2.txt
 Info: Reading PIPs file: /.FABulous/pips.txt
 
 Info: No PCF file specified, skipping constraints application.
-Info: Checksum: 0x450670fd
+Info: Checksum: 0xb6f5f8cf
 
 Info: Device utilisation:
 Info: 	         FABULOUS_LC:     178/   1008    17%
@@ -20,6 +20,7 @@ Info: 	      OBI_PERIPHERAL:       1/      1   100%
 Info: 	         CVXIF_ISSUE:       0/      1     0%
 Info: 	     CVXIF_REGISTER2:       0/      1     0%
 Info: 	 CVXIF_COMMIT_RESULT:       0/      1     0%
+Info: 	             WIRE_IF:       0/      3     0%
 
 Info: Placed 28 cells based on constraints.
 Info: Creating initial analytic placement for 189 cells, random placement wirelen = 5377.
@@ -91,8 +92,8 @@ Info:     at iteration #9, type OBI_PERIPHERAL: wirelen solved = 4491, spread = 
 Info:     at iteration #9, type Global_Clock: wirelen solved = 5004, spread = 5004, legal = 5004; time = 0.00s
 Info:     at iteration #9, type FABULOUS_LC: wirelen solved = 3546, spread = 3729, legal = 3731; time = 0.00s
 Info:     at iteration #9, type ALL: wirelen solved = 237, spread = 2498, legal = 5008; time = 0.00s
-Info: HeAP Placer Time: 0.07s
-Info:   of which solving equations: 0.06s
+Info: HeAP Placer Time: 0.08s
+Info:   of which solving equations: 0.07s
 Info:   of which spreading cells: 0.00s
 Info:   of which strict legalisation: 0.00s
 
@@ -106,49 +107,46 @@ Info:   at iteration #20: temp = 0.000000, timing cost = 0, wirelen = 2732
 Info: SA placement time 0.06s
 
 Info: No Fmax available; no interior timing paths found in design.
-Info: Checksum: 0x84bf10b0
+Info: Checksum: 0x1369e795
 
 Info: Routing..
 Info: Setting up routing queue.
 Info: Routing 1308 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      480        519 |  480   519 |       850|       0.32       0.32|
-Info:       2000 |     1231        768 |  751   249 |       730|       0.33       0.65|
-Info:       3000 |     2008        991 |  777   223 |       660|       0.39       1.04|
-Info:       4000 |     2765       1234 |  757   243 |       561|       0.39       1.43|
-Info:       5000 |     3510       1489 |  745   255 |       543|       0.37       1.80|
-Info:       6000 |     4286       1713 |  776   224 |       523|       0.45       2.26|
-Info:       7000 |     5066       1933 |  780   220 |       440|       0.46       2.72|
-Info:       8000 |     5842       2157 |  776   224 |       428|       0.47       3.19|
-Info:       9000 |     6649       2350 |  807   193 |       410|       0.49       3.68|
-Info:      10000 |     7435       2564 |  786   214 |       354|       0.43       4.11|
-Info:      11000 |     8204       2795 |  769   231 |       337|       0.59       4.69|
-Info:      12000 |     8980       3019 |  776   224 |       305|       0.48       5.18|
-Info:      13000 |     9772       3227 |  792   208 |       298|       0.38       5.56|
-Info:      14000 |    10582       3417 |  810   190 |       285|       0.47       6.03|
-Info:      15000 |    11351       3648 |  769   231 |       233|       0.52       6.55|
-Info:      16000 |    12170       3829 |  819   181 |       212|       0.43       6.98|
-Info:      17000 |    12957       4042 |  787   213 |       187|       0.47       7.46|
-Info:      18000 |    13784       4215 |  827   173 |       186|       0.64       8.09|
-Info:      19000 |    14572       4427 |  788   212 |       157|       0.58       8.67|
-Info:      20000 |    15338       4661 |  766   234 |       127|       0.53       9.20|
-Info:      21000 |    16143       4856 |  805   195 |       127|       0.66       9.86|
-Info:      22000 |    16971       5028 |  828   172 |       104|       0.62      10.48|
-Info:      23000 |    17694       5305 |  723   277 |        88|       0.54      11.02|
-Info:      24000 |    18481       5518 |  787   213 |        87|       0.69      11.70|
-Info:      25000 |    19263       5736 |  782   218 |        77|       0.75      12.46|
-Info:      26000 |    20057       5942 |  794   206 |        81|       0.90      13.36|
-Info:      27000 |    20797       6202 |  740   260 |        49|       0.72      14.08|
-Info:      28000 |    21630       6369 |  833   167 |        44|       0.77      14.85|
-Info:      29000 |    22397       6602 |  767   233 |        26|       0.70      15.55|
-Info:      30000 |    23181       6818 |  784   216 |        60|       0.70      16.25|
-Info:      31000 |    24002       6997 |  821   179 |        27|       0.95      17.20|
-Info:      32000 |    24765       7234 |  763   237 |        12|       0.80      18.00|
-Info:      32577 |    25213       7364 |  448   130 |         0|       0.59      18.59|
+Info:       1000 |      502        497 |  502   497 |       873|       0.33       0.33|
+Info:       2000 |     1249        750 |  747   253 |       749|       0.32       0.65|
+Info:       3000 |     2001        998 |  752   248 |       653|       0.36       1.01|
+Info:       4000 |     2801       1198 |  800   200 |       580|       0.41       1.42|
+Info:       5000 |     3607       1392 |  806   194 |       554|       0.38       1.80|
+Info:       6000 |     4397       1602 |  790   210 |       503|       0.47       2.27|
+Info:       7000 |     5179       1820 |  782   218 |       474|       0.42       2.68|
+Info:       8000 |     5959       2040 |  780   220 |       412|       0.44       3.13|
+Info:       9000 |     6767       2232 |  808   192 |       370|       0.47       3.60|
+Info:      10000 |     7513       2486 |  746   254 |       340|       0.36       3.96|
+Info:      11000 |     8308       2691 |  795   205 |       309|       0.45       4.41|
+Info:      12000 |     9041       2958 |  733   267 |       327|       0.55       4.97|
+Info:      13000 |     9831       3168 |  790   210 |       277|       0.49       5.46|
+Info:      14000 |    10622       3377 |  791   209 |       277|       0.54       6.00|
+Info:      15000 |    11459       3540 |  837   163 |       238|       0.43       6.43|
+Info:      16000 |    12256       3743 |  797   203 |       211|       0.49       6.92|
+Info:      17000 |    13067       3932 |  811   189 |       222|       0.51       7.43|
+Info:      18000 |    13850       4149 |  783   217 |       178|       0.52       7.95|
+Info:      19000 |    14597       4402 |  747   253 |       201|       0.50       8.45|
+Info:      20000 |    15404       4595 |  807   193 |       151|       0.57       9.02|
+Info:      21000 |    16213       4786 |  809   191 |       129|       0.53       9.55|
+Info:      22000 |    17033       4966 |  820   180 |       100|       0.54      10.09|
+Info:      23000 |    17807       5192 |  774   226 |        86|       0.82      10.90|
+Info:      24000 |    18560       5439 |  753   247 |        58|       0.71      11.61|
+Info:      25000 |    19315       5684 |  755   245 |        56|       0.72      12.33|
+Info:      26000 |    20056       5943 |  741   259 |        34|       0.66      12.99|
+Info:      27000 |    20783       6216 |  727   273 |        38|       0.71      13.70|
+Info:      28000 |    21600       6399 |  817   183 |        27|       1.15      14.85|
+Info:      29000 |    22470       6529 |  870   130 |        10|       0.78      15.63|
+Info:      29470 |    22784       6686 |  314   157 |         0|       0.54      16.17|
 Info: Routing complete.
-Info: Router1 time 18.59s
-Info: Checksum: 0x0b2bdcd0
+Info: Router1 time 16.17s
+Info: Checksum: 0xfa22a39f
 
 Info: No Fmax available; no interior timing paths found in design.
 

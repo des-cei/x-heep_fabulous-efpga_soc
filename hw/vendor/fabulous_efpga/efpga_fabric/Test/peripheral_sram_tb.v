@@ -114,11 +114,11 @@ module peripheral_sram_tb;
     reg [2047:0] output_waveform_arg; // 256 bytes for characters
 
     // Clk gen
-    always #50 CLK = (CLK === 1'b0);
-    always #50 jtag_tck = (jtag_tck === 1'b0);
+    always #500000 CLK = (CLK === 1'b0);
+    always #500000 jtag_tck = (jtag_tck === 1'b0);
 
     // Testbench tracking arrays
-    localparam NUM_TESTS = 20;
+    localparam NUM_TESTS = 50;
     localparam NUM_SRAMS = 7;
     reg [31:0] data [NUM_TESTS];
     reg [23:0] addr [NUM_TESTS];
@@ -157,13 +157,17 @@ module peripheral_sram_tb;
         end
 
         // jtag_program();
+        SelfWriteStrobe <= 1'b0;
         for (i = 0; i < MAX_BITBYTES; i = i + 4) begin
+            // SelfWriteData <= {bitstream[i], bitstream[i+1], bitstream[i+2], bitstream[i+3]};
+            // repeat (2) @(posedge CLK);
+            // SelfWriteStrobe <= 1'b1;
+            // @(posedge CLK);
+            // SelfWriteStrobe <= 1'b0;
+            // repeat (2) @(posedge CLK);
+            @(negedge CLK);
             SelfWriteData <= {bitstream[i], bitstream[i+1], bitstream[i+2], bitstream[i+3]};
-            repeat (2) @(posedge CLK);
             SelfWriteStrobe <= 1'b1;
-            @(posedge CLK);
-            SelfWriteStrobe <= 1'b0;
-            repeat (2) @(posedge CLK);
         end
 `endif
 
@@ -180,7 +184,7 @@ module peripheral_sram_tb;
         for (i = 0; i < NUM_TESTS; i = i + 1) begin
             data[i] = $urandom;
             addr[i] = $urandom;
-            if (addr[i][12:10] >= NUM_SRAMS) addr[i][12:10] = addr[i][12:10] % NUM_SRAMS;
+            addr[i][12:10] = addr[i][12:10] % NUM_SRAMS;
             be[i]   = $urandom;
         end
         repeat (10) @(negedge CLK);
@@ -207,8 +211,10 @@ module peripheral_sram_tb;
         for (i = 0; i < NUM_TESTS; i = i + 1) begin
             obi_read(addr[i], data_read);
 
-            $display("Time %0t | Test[%0d] | SRAM: 0d%d | Address: 0x%h | Read Payload: 0x%h | Written: 0x%h with Byte mask: 0x%B", 
+            if ((data_read & {{8{be[3]}}, {8{be[2]}}, {8{be[1]}}, {8{be[0]}}}) != (data[i] & {{8{be[3]}}, {8{be[2]}}, {8{be[1]}}, {8{be[0]}}})) begin
+                $display("Time %0t | Test[%0d] | SRAM: 0d%d | Address: 0x%h | Read Payload: 0x%h | Written: 0x%h with Byte mask: 0x%B", 
                      $time, i, addr[i][12:10], addr[i][9:0], data_read, data[i], be[i]);
+            end
             repeat (10) @(posedge CLK);
         end
 
@@ -276,6 +282,7 @@ module peripheral_sram_tb;
             end
             
             // Capture the data
+            #1;
             rd_data = RDATA_top;
         end
     endtask

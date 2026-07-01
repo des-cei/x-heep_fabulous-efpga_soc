@@ -1252,6 +1252,318 @@ module eFPGA
         output  Tile_X9Y15_RESULT_RD_top3, //EXTERNAL
         output  Tile_X9Y15_RESULT_RD_top4, //EXTERNAL
         output  Tile_X9Y15_RESULT_WE_top, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA0, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA1, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA2, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA3, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA4, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA5, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA6, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA7, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA8, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA9, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA10, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA11, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA12, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA13, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA14, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA15, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA16, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA17, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA18, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA19, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA20, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA21, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA22, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA23, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA24, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA25, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA26, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA27, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA28, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA29, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA30, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INA31, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INB0, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INB1, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INB2, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INB3, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INB4, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INB5, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INB6, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INB7, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INC0, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INC1, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INC2, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INC3, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INC4, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INC5, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INC6, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_INC7, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_IND0, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_IND1, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_IND2, //EXTERNAL
+        input  Tile_X10Y15_WIRE_IF_IND3, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA0, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA1, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA2, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA3, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA4, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA5, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA6, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA7, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA8, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA9, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA10, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA11, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA12, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA13, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA14, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA15, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA16, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA17, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA18, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA19, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA20, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA21, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA22, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA23, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA24, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA25, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA26, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA27, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA28, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA29, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA30, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTA31, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTB0, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTB1, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTB2, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTB3, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTB4, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTB5, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTB6, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTB7, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTC0, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTC1, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTC2, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTC3, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTC4, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTC5, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTC6, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTC7, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTD0, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTD1, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTD2, //EXTERNAL
+        output  Tile_X10Y15_WIRE_IF_OUTD3, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA0, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA1, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA2, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA3, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA4, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA5, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA6, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA7, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA8, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA9, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA10, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA11, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA12, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA13, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA14, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA15, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA16, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA17, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA18, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA19, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA20, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA21, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA22, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA23, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA24, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA25, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA26, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA27, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA28, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA29, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA30, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INA31, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INB0, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INB1, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INB2, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INB3, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INB4, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INB5, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INB6, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INB7, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INC0, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INC1, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INC2, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INC3, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INC4, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INC5, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INC6, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_INC7, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_IND0, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_IND1, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_IND2, //EXTERNAL
+        input  Tile_X11Y15_WIRE_IF_IND3, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA0, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA1, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA2, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA3, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA4, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA5, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA6, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA7, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA8, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA9, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA10, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA11, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA12, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA13, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA14, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA15, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA16, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA17, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA18, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA19, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA20, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA21, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA22, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA23, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA24, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA25, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA26, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA27, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA28, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA29, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA30, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTA31, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTB0, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTB1, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTB2, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTB3, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTB4, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTB5, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTB6, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTB7, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTC0, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTC1, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTC2, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTC3, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTC4, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTC5, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTC6, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTC7, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTD0, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTD1, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTD2, //EXTERNAL
+        output  Tile_X11Y15_WIRE_IF_OUTD3, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA0, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA1, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA2, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA3, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA4, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA5, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA6, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA7, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA8, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA9, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA10, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA11, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA12, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA13, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA14, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA15, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA16, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA17, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA18, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA19, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA20, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA21, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA22, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA23, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA24, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA25, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA26, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA27, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA28, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA29, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA30, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INA31, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INB0, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INB1, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INB2, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INB3, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INB4, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INB5, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INB6, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INB7, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INC0, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INC1, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INC2, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INC3, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INC4, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INC5, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INC6, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_INC7, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_IND0, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_IND1, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_IND2, //EXTERNAL
+        input  Tile_X12Y15_WIRE_IF_IND3, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA0, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA1, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA2, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA3, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA4, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA5, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA6, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA7, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA8, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA9, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA10, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA11, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA12, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA13, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA14, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA15, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA16, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA17, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA18, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA19, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA20, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA21, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA22, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA23, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA24, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA25, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA26, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA27, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA28, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA29, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA30, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTA31, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTB0, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTB1, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTB2, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTB3, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTB4, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTB5, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTB6, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTB7, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTC0, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTC1, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTC2, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTC3, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTC4, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTC5, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTC6, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTC7, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTD0, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTD1, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTD2, //EXTERNAL
+        output  Tile_X12Y15_WIRE_IF_OUTD3, //EXTERNAL
         input  [(FrameBitsPerRow*16)-1:0] FrameData, //CONFIG_PORT
         input  [(MaxFramesPerCol*13)-1:0] FrameStrobe, //CONFIG_PORT
         input  UserCLK
@@ -5566,6 +5878,8 @@ wire[3:0] Tile_X12Y15_N1BEG;
 wire[7:0] Tile_X12Y15_N2BEG;
 wire[7:0] Tile_X12Y15_N2BEGb;
 wire[15:0] Tile_X12Y15_N4BEG;
+wire[15:0] Tile_X12Y15_NN4BEG;
+wire[0:0] Tile_X12Y15_Co;
 
 assign Row_Y0_FrameData = FrameData[FrameBitsPerRow*(0+1)-1:FrameBitsPerRow*0];
 assign Row_Y1_FrameData = FrameData[FrameBitsPerRow*(1+1)-1:FrameBitsPerRow*1];
@@ -5598,15 +5912,7 @@ assign Column_X11_FrameStrobe = FrameStrobe[MaxFramesPerCol*(11+1)-1:MaxFramesPe
 assign Column_X12_FrameStrobe = FrameStrobe[MaxFramesPerCol*(12+1)-1:MaxFramesPerCol*12];
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X1Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X1Y0_N_term_single
-    (
+N_term_single Tile_X1Y0_N_term_single (
     .N1END(Tile_X1Y1_N1BEG),
     .N2MID(Tile_X1Y1_N2BEG),
     .N2END(Tile_X1Y1_N2BEGb),
@@ -5628,15 +5934,7 @@ N_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X2Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X2Y0_N_term_single
-    (
+N_term_single Tile_X2Y0_N_term_single (
     .N1END(Tile_X2Y1_N1BEG),
     .N2MID(Tile_X2Y1_N2BEG),
     .N2END(Tile_X2Y1_N2BEGb),
@@ -5658,15 +5956,7 @@ N_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X3Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X3Y0_N_term_single
-    (
+N_term_single Tile_X3Y0_N_term_single (
     .N1END(Tile_X3Y1_N1BEG),
     .N2MID(Tile_X3Y1_N2BEG),
     .N2END(Tile_X3Y1_N2BEGb),
@@ -5688,15 +5978,7 @@ N_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single2
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X4Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X4Y0_N_term_single2
-    (
+N_term_single2 Tile_X4Y0_N_term_single2 (
     .N1END(Tile_X4Y1_N1BEG),
     .N2MID(Tile_X4Y1_N2BEG),
     .N2END(Tile_X4Y1_N2BEGb),
@@ -5717,15 +5999,7 @@ N_term_single2
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X5Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X5Y0_N_term_single
-    (
+N_term_single Tile_X5Y0_N_term_single (
     .N1END(Tile_X5Y1_N1BEG),
     .N2MID(Tile_X5Y1_N2BEG),
     .N2END(Tile_X5Y1_N2BEGb),
@@ -5747,15 +6021,7 @@ N_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X6Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X6Y0_N_term_single
-    (
+N_term_single Tile_X6Y0_N_term_single (
     .N1END(Tile_X6Y1_N1BEG),
     .N2MID(Tile_X6Y1_N2BEG),
     .N2END(Tile_X6Y1_N2BEGb),
@@ -5777,15 +6043,7 @@ N_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X7Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X7Y0_N_term_single
-    (
+N_term_single Tile_X7Y0_N_term_single (
     .N1END(Tile_X7Y1_N1BEG),
     .N2MID(Tile_X7Y1_N2BEG),
     .N2END(Tile_X7Y1_N2BEGb),
@@ -5807,15 +6065,7 @@ N_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_DSP
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X8Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X8Y0_N_term_DSP
-    (
+N_term_DSP Tile_X8Y0_N_term_DSP (
     .N1END(Tile_X8Y1_N1BEG),
     .N2MID(Tile_X8Y1_N2BEG),
     .N2END(Tile_X8Y1_N2BEGb),
@@ -5836,15 +6086,7 @@ N_term_DSP
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X9Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X9Y0_N_term_single
-    (
+N_term_single Tile_X9Y0_N_term_single (
     .N1END(Tile_X9Y1_N1BEG),
     .N2MID(Tile_X9Y1_N2BEG),
     .N2END(Tile_X9Y1_N2BEGb),
@@ -5866,15 +6108,7 @@ N_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X10Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X10Y0_N_term_single
-    (
+N_term_single Tile_X10Y0_N_term_single (
     .N1END(Tile_X10Y1_N1BEG),
     .N2MID(Tile_X10Y1_N2BEG),
     .N2END(Tile_X10Y1_N2BEGb),
@@ -5896,15 +6130,7 @@ N_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X11Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X11Y0_N_term_single
-    (
+N_term_single Tile_X11Y0_N_term_single (
     .N1END(Tile_X11Y1_N1BEG),
     .N2MID(Tile_X11Y1_N2BEG),
     .N2END(Tile_X11Y1_N2BEGb),
@@ -5926,15 +6152,7 @@ N_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-N_term_IHP_SRAM
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X12Y0_Emulate_Bitstream)
-    )
-`endif
-    Tile_X12Y0_N_term_IHP_SRAM
-    (
+N_term_IHP_SRAM Tile_X12Y0_N_term_IHP_SRAM (
     .N1END(Tile_X12Y1_N1BEG),
     .N2MID(Tile_X12Y1_N2BEG),
     .N2END(Tile_X12Y1_N2BEGb),
@@ -5953,7 +6171,6 @@ N_term_IHP_SRAM
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -5996,7 +6213,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6057,7 +6273,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6118,7 +6333,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6179,7 +6393,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -6238,7 +6451,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6299,7 +6511,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6360,7 +6571,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6421,7 +6631,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 DSP
 `ifdef EMULATION
     #(
@@ -6503,7 +6712,6 @@ DSP
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6564,7 +6772,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6625,7 +6832,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6686,7 +6892,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 IHP_SRAM
 `ifdef EMULATION
     #(
@@ -6857,7 +7062,6 @@ IHP_SRAM
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -6900,7 +7104,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -6961,7 +7164,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7022,7 +7224,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7083,7 +7284,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -7142,7 +7342,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7203,7 +7402,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7264,7 +7462,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7325,7 +7522,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7386,7 +7582,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7447,7 +7642,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7508,7 +7702,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -7551,7 +7744,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7612,7 +7804,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7673,7 +7864,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7734,7 +7924,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -7793,7 +7982,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7854,7 +8042,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7915,7 +8102,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -7976,7 +8162,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 DSP
 `ifdef EMULATION
     #(
@@ -8058,7 +8243,6 @@ DSP
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8119,7 +8303,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8180,7 +8363,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8241,7 +8423,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 IHP_SRAM
 `ifdef EMULATION
     #(
@@ -8412,7 +8593,6 @@ IHP_SRAM
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -8455,7 +8635,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8516,7 +8695,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8577,7 +8755,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8638,7 +8815,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -8697,7 +8873,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8758,7 +8933,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8819,7 +8993,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8880,7 +9053,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -8941,7 +9113,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9002,7 +9173,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9063,7 +9233,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -9106,7 +9275,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9167,7 +9335,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9228,7 +9395,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9289,7 +9455,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -9348,7 +9513,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9409,7 +9573,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9470,7 +9633,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9531,7 +9693,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 DSP
 `ifdef EMULATION
     #(
@@ -9613,7 +9774,6 @@ DSP
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9674,7 +9834,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9735,7 +9894,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -9796,7 +9954,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 IHP_SRAM
 `ifdef EMULATION
     #(
@@ -9967,7 +10124,6 @@ IHP_SRAM
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -10010,7 +10166,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10071,7 +10226,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10132,7 +10286,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10193,7 +10346,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -10252,7 +10404,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10313,7 +10464,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10374,7 +10524,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10435,7 +10584,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10496,7 +10644,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10557,7 +10704,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10618,7 +10764,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -10661,7 +10806,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10722,7 +10866,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10783,7 +10926,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10844,7 +10986,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -10903,7 +11044,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -10964,7 +11104,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11025,7 +11164,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11086,7 +11224,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 DSP
 `ifdef EMULATION
     #(
@@ -11168,7 +11305,6 @@ DSP
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11229,7 +11365,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11290,7 +11425,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11351,7 +11485,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 IHP_SRAM
 `ifdef EMULATION
     #(
@@ -11522,7 +11655,6 @@ IHP_SRAM
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -11565,7 +11697,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11626,7 +11757,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11687,7 +11817,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11748,7 +11877,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -11807,7 +11935,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11868,7 +11995,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11929,7 +12055,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -11990,7 +12115,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12051,7 +12175,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12112,7 +12235,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12173,7 +12295,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -12216,7 +12337,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12277,7 +12397,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12338,7 +12457,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12399,7 +12517,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -12458,7 +12575,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12519,7 +12635,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12580,7 +12695,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12641,7 +12755,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 DSP
 `ifdef EMULATION
     #(
@@ -12723,7 +12836,6 @@ DSP
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12784,7 +12896,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12845,7 +12956,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -12906,7 +13016,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 IHP_SRAM
 `ifdef EMULATION
     #(
@@ -13077,7 +13186,6 @@ IHP_SRAM
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -13120,7 +13228,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13181,7 +13288,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13242,7 +13348,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13303,7 +13408,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -13362,7 +13466,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13423,7 +13526,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13484,7 +13586,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13545,7 +13646,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13606,7 +13706,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13667,7 +13766,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13728,7 +13826,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -13771,7 +13868,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13832,7 +13928,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13893,7 +13988,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -13954,7 +14048,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -14013,7 +14106,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14074,7 +14166,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14135,7 +14226,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14196,7 +14286,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 DSP
 `ifdef EMULATION
     #(
@@ -14278,7 +14367,6 @@ DSP
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14339,7 +14427,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14400,7 +14487,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14461,7 +14547,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 IHP_SRAM
 `ifdef EMULATION
     #(
@@ -14632,7 +14717,6 @@ IHP_SRAM
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -14675,7 +14759,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14736,7 +14819,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14797,7 +14879,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14858,7 +14939,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -14917,7 +14997,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -14978,7 +15057,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15039,7 +15117,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15100,7 +15177,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15161,7 +15237,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15222,7 +15297,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15283,7 +15357,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -15326,7 +15399,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15387,7 +15459,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15448,7 +15519,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15509,7 +15579,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -15568,7 +15637,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15629,7 +15697,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15690,7 +15757,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15751,7 +15817,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 DSP
 `ifdef EMULATION
     #(
@@ -15833,7 +15898,6 @@ DSP
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15894,7 +15958,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -15955,7 +16018,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16016,7 +16078,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 IHP_SRAM
 `ifdef EMULATION
     #(
@@ -16187,7 +16248,6 @@ IHP_SRAM
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 W_IO
 `ifdef EMULATION
     #(
@@ -16230,7 +16290,6 @@ W_IO
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16291,7 +16350,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16352,7 +16410,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16413,7 +16470,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 RegFile
 `ifdef EMULATION
     #(
@@ -16472,7 +16528,6 @@ RegFile
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16533,7 +16588,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16594,7 +16648,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16655,7 +16708,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16716,7 +16768,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16777,7 +16828,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 LUT4AB
 `ifdef EMULATION
     #(
@@ -16838,7 +16888,6 @@ LUT4AB
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 S_OBI
 `ifdef EMULATION
     #(
@@ -16996,15 +17045,7 @@ S_OBI
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-S_term_single2
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X4Y15_Emulate_Bitstream)
-    )
-`endif
-    Tile_X4Y15_S_term_single2
-    (
+S_term_single2 Tile_X4Y15_S_term_single2 (
     .S1END(Tile_X4Y14_S1BEG),
     .S2MID(Tile_X4Y14_S2BEG),
     .S2END(Tile_X4Y14_S2BEGb),
@@ -17025,15 +17066,7 @@ S_term_single2
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-S_CVXIF_ISSUE
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X5Y15_Emulate_Bitstream)
-    )
-`endif
-    Tile_X5Y15_S_CVXIF_ISSUE
-    (
+S_CVXIF_ISSUE Tile_X5Y15_S_CVXIF_ISSUE (
     .S1END(Tile_X5Y14_S1BEG),
     .S2MID(Tile_X5Y14_S2BEG),
     .S2END(Tile_X5Y14_S2BEGb),
@@ -17098,7 +17131,6 @@ S_CVXIF_ISSUE
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
 S_CVXIF_REGISTER2
 `ifdef EMULATION
     #(
@@ -17216,15 +17248,7 @@ S_CVXIF_REGISTER2
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-S_term_DSP
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X8Y15_Emulate_Bitstream)
-    )
-`endif
-    Tile_X8Y15_S_term_DSP
-    (
+S_term_DSP Tile_X8Y15_S_term_DSP (
     .S1END(Tile_X8Y14_S1BEG),
     .S2MID(Tile_X8Y14_S2BEG),
     .S2END(Tile_X8Y14_S2BEGb),
@@ -17245,15 +17269,7 @@ S_term_DSP
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-S_CVXIF_COMMIT_RESULT
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X9Y15_Emulate_Bitstream)
-    )
-`endif
-    Tile_X9Y15_S_CVXIF_COMMIT_RESULT
-    (
+S_CVXIF_COMMIT_RESULT Tile_X9Y15_S_CVXIF_COMMIT_RESULT (
     .S1END(Tile_X9Y14_S1BEG),
     .S2MID(Tile_X9Y14_S2BEG),
     .S2END(Tile_X9Y14_S2BEGb),
@@ -17325,15 +17341,7 @@ S_CVXIF_COMMIT_RESULT
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-S_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X10Y15_Emulate_Bitstream)
-    )
-`endif
-    Tile_X10Y15_S_term_single
-    (
+S_WIRE_IF Tile_X10Y15_S_WIRE_IF (
     .S1END(Tile_X10Y14_S1BEG),
     .S2MID(Tile_X10Y14_S2BEG),
     .S2END(Tile_X10Y14_S2BEGb),
@@ -17345,6 +17353,110 @@ S_term_single
     .N4BEG(Tile_X10Y15_N4BEG),
     .NN4BEG(Tile_X10Y15_NN4BEG),
     .Co(Tile_X10Y15_Co),
+    .WIRE_IF_INA0(Tile_X10Y15_WIRE_IF_INA0),
+    .WIRE_IF_INA1(Tile_X10Y15_WIRE_IF_INA1),
+    .WIRE_IF_INA2(Tile_X10Y15_WIRE_IF_INA2),
+    .WIRE_IF_INA3(Tile_X10Y15_WIRE_IF_INA3),
+    .WIRE_IF_INA4(Tile_X10Y15_WIRE_IF_INA4),
+    .WIRE_IF_INA5(Tile_X10Y15_WIRE_IF_INA5),
+    .WIRE_IF_INA6(Tile_X10Y15_WIRE_IF_INA6),
+    .WIRE_IF_INA7(Tile_X10Y15_WIRE_IF_INA7),
+    .WIRE_IF_INA8(Tile_X10Y15_WIRE_IF_INA8),
+    .WIRE_IF_INA9(Tile_X10Y15_WIRE_IF_INA9),
+    .WIRE_IF_INA10(Tile_X10Y15_WIRE_IF_INA10),
+    .WIRE_IF_INA11(Tile_X10Y15_WIRE_IF_INA11),
+    .WIRE_IF_INA12(Tile_X10Y15_WIRE_IF_INA12),
+    .WIRE_IF_INA13(Tile_X10Y15_WIRE_IF_INA13),
+    .WIRE_IF_INA14(Tile_X10Y15_WIRE_IF_INA14),
+    .WIRE_IF_INA15(Tile_X10Y15_WIRE_IF_INA15),
+    .WIRE_IF_INA16(Tile_X10Y15_WIRE_IF_INA16),
+    .WIRE_IF_INA17(Tile_X10Y15_WIRE_IF_INA17),
+    .WIRE_IF_INA18(Tile_X10Y15_WIRE_IF_INA18),
+    .WIRE_IF_INA19(Tile_X10Y15_WIRE_IF_INA19),
+    .WIRE_IF_INA20(Tile_X10Y15_WIRE_IF_INA20),
+    .WIRE_IF_INA21(Tile_X10Y15_WIRE_IF_INA21),
+    .WIRE_IF_INA22(Tile_X10Y15_WIRE_IF_INA22),
+    .WIRE_IF_INA23(Tile_X10Y15_WIRE_IF_INA23),
+    .WIRE_IF_INA24(Tile_X10Y15_WIRE_IF_INA24),
+    .WIRE_IF_INA25(Tile_X10Y15_WIRE_IF_INA25),
+    .WIRE_IF_INA26(Tile_X10Y15_WIRE_IF_INA26),
+    .WIRE_IF_INA27(Tile_X10Y15_WIRE_IF_INA27),
+    .WIRE_IF_INA28(Tile_X10Y15_WIRE_IF_INA28),
+    .WIRE_IF_INA29(Tile_X10Y15_WIRE_IF_INA29),
+    .WIRE_IF_INA30(Tile_X10Y15_WIRE_IF_INA30),
+    .WIRE_IF_INA31(Tile_X10Y15_WIRE_IF_INA31),
+    .WIRE_IF_INB0(Tile_X10Y15_WIRE_IF_INB0),
+    .WIRE_IF_INB1(Tile_X10Y15_WIRE_IF_INB1),
+    .WIRE_IF_INB2(Tile_X10Y15_WIRE_IF_INB2),
+    .WIRE_IF_INB3(Tile_X10Y15_WIRE_IF_INB3),
+    .WIRE_IF_INB4(Tile_X10Y15_WIRE_IF_INB4),
+    .WIRE_IF_INB5(Tile_X10Y15_WIRE_IF_INB5),
+    .WIRE_IF_INB6(Tile_X10Y15_WIRE_IF_INB6),
+    .WIRE_IF_INB7(Tile_X10Y15_WIRE_IF_INB7),
+    .WIRE_IF_INC0(Tile_X10Y15_WIRE_IF_INC0),
+    .WIRE_IF_INC1(Tile_X10Y15_WIRE_IF_INC1),
+    .WIRE_IF_INC2(Tile_X10Y15_WIRE_IF_INC2),
+    .WIRE_IF_INC3(Tile_X10Y15_WIRE_IF_INC3),
+    .WIRE_IF_INC4(Tile_X10Y15_WIRE_IF_INC4),
+    .WIRE_IF_INC5(Tile_X10Y15_WIRE_IF_INC5),
+    .WIRE_IF_INC6(Tile_X10Y15_WIRE_IF_INC6),
+    .WIRE_IF_INC7(Tile_X10Y15_WIRE_IF_INC7),
+    .WIRE_IF_IND0(Tile_X10Y15_WIRE_IF_IND0),
+    .WIRE_IF_IND1(Tile_X10Y15_WIRE_IF_IND1),
+    .WIRE_IF_IND2(Tile_X10Y15_WIRE_IF_IND2),
+    .WIRE_IF_IND3(Tile_X10Y15_WIRE_IF_IND3),
+    .WIRE_IF_OUTA0(Tile_X10Y15_WIRE_IF_OUTA0),
+    .WIRE_IF_OUTA1(Tile_X10Y15_WIRE_IF_OUTA1),
+    .WIRE_IF_OUTA2(Tile_X10Y15_WIRE_IF_OUTA2),
+    .WIRE_IF_OUTA3(Tile_X10Y15_WIRE_IF_OUTA3),
+    .WIRE_IF_OUTA4(Tile_X10Y15_WIRE_IF_OUTA4),
+    .WIRE_IF_OUTA5(Tile_X10Y15_WIRE_IF_OUTA5),
+    .WIRE_IF_OUTA6(Tile_X10Y15_WIRE_IF_OUTA6),
+    .WIRE_IF_OUTA7(Tile_X10Y15_WIRE_IF_OUTA7),
+    .WIRE_IF_OUTA8(Tile_X10Y15_WIRE_IF_OUTA8),
+    .WIRE_IF_OUTA9(Tile_X10Y15_WIRE_IF_OUTA9),
+    .WIRE_IF_OUTA10(Tile_X10Y15_WIRE_IF_OUTA10),
+    .WIRE_IF_OUTA11(Tile_X10Y15_WIRE_IF_OUTA11),
+    .WIRE_IF_OUTA12(Tile_X10Y15_WIRE_IF_OUTA12),
+    .WIRE_IF_OUTA13(Tile_X10Y15_WIRE_IF_OUTA13),
+    .WIRE_IF_OUTA14(Tile_X10Y15_WIRE_IF_OUTA14),
+    .WIRE_IF_OUTA15(Tile_X10Y15_WIRE_IF_OUTA15),
+    .WIRE_IF_OUTA16(Tile_X10Y15_WIRE_IF_OUTA16),
+    .WIRE_IF_OUTA17(Tile_X10Y15_WIRE_IF_OUTA17),
+    .WIRE_IF_OUTA18(Tile_X10Y15_WIRE_IF_OUTA18),
+    .WIRE_IF_OUTA19(Tile_X10Y15_WIRE_IF_OUTA19),
+    .WIRE_IF_OUTA20(Tile_X10Y15_WIRE_IF_OUTA20),
+    .WIRE_IF_OUTA21(Tile_X10Y15_WIRE_IF_OUTA21),
+    .WIRE_IF_OUTA22(Tile_X10Y15_WIRE_IF_OUTA22),
+    .WIRE_IF_OUTA23(Tile_X10Y15_WIRE_IF_OUTA23),
+    .WIRE_IF_OUTA24(Tile_X10Y15_WIRE_IF_OUTA24),
+    .WIRE_IF_OUTA25(Tile_X10Y15_WIRE_IF_OUTA25),
+    .WIRE_IF_OUTA26(Tile_X10Y15_WIRE_IF_OUTA26),
+    .WIRE_IF_OUTA27(Tile_X10Y15_WIRE_IF_OUTA27),
+    .WIRE_IF_OUTA28(Tile_X10Y15_WIRE_IF_OUTA28),
+    .WIRE_IF_OUTA29(Tile_X10Y15_WIRE_IF_OUTA29),
+    .WIRE_IF_OUTA30(Tile_X10Y15_WIRE_IF_OUTA30),
+    .WIRE_IF_OUTA31(Tile_X10Y15_WIRE_IF_OUTA31),
+    .WIRE_IF_OUTB0(Tile_X10Y15_WIRE_IF_OUTB0),
+    .WIRE_IF_OUTB1(Tile_X10Y15_WIRE_IF_OUTB1),
+    .WIRE_IF_OUTB2(Tile_X10Y15_WIRE_IF_OUTB2),
+    .WIRE_IF_OUTB3(Tile_X10Y15_WIRE_IF_OUTB3),
+    .WIRE_IF_OUTB4(Tile_X10Y15_WIRE_IF_OUTB4),
+    .WIRE_IF_OUTB5(Tile_X10Y15_WIRE_IF_OUTB5),
+    .WIRE_IF_OUTB6(Tile_X10Y15_WIRE_IF_OUTB6),
+    .WIRE_IF_OUTB7(Tile_X10Y15_WIRE_IF_OUTB7),
+    .WIRE_IF_OUTC0(Tile_X10Y15_WIRE_IF_OUTC0),
+    .WIRE_IF_OUTC1(Tile_X10Y15_WIRE_IF_OUTC1),
+    .WIRE_IF_OUTC2(Tile_X10Y15_WIRE_IF_OUTC2),
+    .WIRE_IF_OUTC3(Tile_X10Y15_WIRE_IF_OUTC3),
+    .WIRE_IF_OUTC4(Tile_X10Y15_WIRE_IF_OUTC4),
+    .WIRE_IF_OUTC5(Tile_X10Y15_WIRE_IF_OUTC5),
+    .WIRE_IF_OUTC6(Tile_X10Y15_WIRE_IF_OUTC6),
+    .WIRE_IF_OUTC7(Tile_X10Y15_WIRE_IF_OUTC7),
+    .WIRE_IF_OUTD0(Tile_X10Y15_WIRE_IF_OUTD0),
+    .WIRE_IF_OUTD1(Tile_X10Y15_WIRE_IF_OUTD1),
+    .WIRE_IF_OUTD2(Tile_X10Y15_WIRE_IF_OUTD2),
+    .WIRE_IF_OUTD3(Tile_X10Y15_WIRE_IF_OUTD3),
     .UserCLK(UserCLK),
     .UserCLKo(Tile_X10Y15_UserCLKo),
     .FrameData(Tile_X9Y15_FrameData_O),
@@ -17355,15 +17467,7 @@ S_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-S_term_single
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X11Y15_Emulate_Bitstream)
-    )
-`endif
-    Tile_X11Y15_S_term_single
-    (
+S_WIRE_IF Tile_X11Y15_S_WIRE_IF (
     .S1END(Tile_X11Y14_S1BEG),
     .S2MID(Tile_X11Y14_S2BEG),
     .S2END(Tile_X11Y14_S2BEGb),
@@ -17375,6 +17479,110 @@ S_term_single
     .N4BEG(Tile_X11Y15_N4BEG),
     .NN4BEG(Tile_X11Y15_NN4BEG),
     .Co(Tile_X11Y15_Co),
+    .WIRE_IF_INA0(Tile_X11Y15_WIRE_IF_INA0),
+    .WIRE_IF_INA1(Tile_X11Y15_WIRE_IF_INA1),
+    .WIRE_IF_INA2(Tile_X11Y15_WIRE_IF_INA2),
+    .WIRE_IF_INA3(Tile_X11Y15_WIRE_IF_INA3),
+    .WIRE_IF_INA4(Tile_X11Y15_WIRE_IF_INA4),
+    .WIRE_IF_INA5(Tile_X11Y15_WIRE_IF_INA5),
+    .WIRE_IF_INA6(Tile_X11Y15_WIRE_IF_INA6),
+    .WIRE_IF_INA7(Tile_X11Y15_WIRE_IF_INA7),
+    .WIRE_IF_INA8(Tile_X11Y15_WIRE_IF_INA8),
+    .WIRE_IF_INA9(Tile_X11Y15_WIRE_IF_INA9),
+    .WIRE_IF_INA10(Tile_X11Y15_WIRE_IF_INA10),
+    .WIRE_IF_INA11(Tile_X11Y15_WIRE_IF_INA11),
+    .WIRE_IF_INA12(Tile_X11Y15_WIRE_IF_INA12),
+    .WIRE_IF_INA13(Tile_X11Y15_WIRE_IF_INA13),
+    .WIRE_IF_INA14(Tile_X11Y15_WIRE_IF_INA14),
+    .WIRE_IF_INA15(Tile_X11Y15_WIRE_IF_INA15),
+    .WIRE_IF_INA16(Tile_X11Y15_WIRE_IF_INA16),
+    .WIRE_IF_INA17(Tile_X11Y15_WIRE_IF_INA17),
+    .WIRE_IF_INA18(Tile_X11Y15_WIRE_IF_INA18),
+    .WIRE_IF_INA19(Tile_X11Y15_WIRE_IF_INA19),
+    .WIRE_IF_INA20(Tile_X11Y15_WIRE_IF_INA20),
+    .WIRE_IF_INA21(Tile_X11Y15_WIRE_IF_INA21),
+    .WIRE_IF_INA22(Tile_X11Y15_WIRE_IF_INA22),
+    .WIRE_IF_INA23(Tile_X11Y15_WIRE_IF_INA23),
+    .WIRE_IF_INA24(Tile_X11Y15_WIRE_IF_INA24),
+    .WIRE_IF_INA25(Tile_X11Y15_WIRE_IF_INA25),
+    .WIRE_IF_INA26(Tile_X11Y15_WIRE_IF_INA26),
+    .WIRE_IF_INA27(Tile_X11Y15_WIRE_IF_INA27),
+    .WIRE_IF_INA28(Tile_X11Y15_WIRE_IF_INA28),
+    .WIRE_IF_INA29(Tile_X11Y15_WIRE_IF_INA29),
+    .WIRE_IF_INA30(Tile_X11Y15_WIRE_IF_INA30),
+    .WIRE_IF_INA31(Tile_X11Y15_WIRE_IF_INA31),
+    .WIRE_IF_INB0(Tile_X11Y15_WIRE_IF_INB0),
+    .WIRE_IF_INB1(Tile_X11Y15_WIRE_IF_INB1),
+    .WIRE_IF_INB2(Tile_X11Y15_WIRE_IF_INB2),
+    .WIRE_IF_INB3(Tile_X11Y15_WIRE_IF_INB3),
+    .WIRE_IF_INB4(Tile_X11Y15_WIRE_IF_INB4),
+    .WIRE_IF_INB5(Tile_X11Y15_WIRE_IF_INB5),
+    .WIRE_IF_INB6(Tile_X11Y15_WIRE_IF_INB6),
+    .WIRE_IF_INB7(Tile_X11Y15_WIRE_IF_INB7),
+    .WIRE_IF_INC0(Tile_X11Y15_WIRE_IF_INC0),
+    .WIRE_IF_INC1(Tile_X11Y15_WIRE_IF_INC1),
+    .WIRE_IF_INC2(Tile_X11Y15_WIRE_IF_INC2),
+    .WIRE_IF_INC3(Tile_X11Y15_WIRE_IF_INC3),
+    .WIRE_IF_INC4(Tile_X11Y15_WIRE_IF_INC4),
+    .WIRE_IF_INC5(Tile_X11Y15_WIRE_IF_INC5),
+    .WIRE_IF_INC6(Tile_X11Y15_WIRE_IF_INC6),
+    .WIRE_IF_INC7(Tile_X11Y15_WIRE_IF_INC7),
+    .WIRE_IF_IND0(Tile_X11Y15_WIRE_IF_IND0),
+    .WIRE_IF_IND1(Tile_X11Y15_WIRE_IF_IND1),
+    .WIRE_IF_IND2(Tile_X11Y15_WIRE_IF_IND2),
+    .WIRE_IF_IND3(Tile_X11Y15_WIRE_IF_IND3),
+    .WIRE_IF_OUTA0(Tile_X11Y15_WIRE_IF_OUTA0),
+    .WIRE_IF_OUTA1(Tile_X11Y15_WIRE_IF_OUTA1),
+    .WIRE_IF_OUTA2(Tile_X11Y15_WIRE_IF_OUTA2),
+    .WIRE_IF_OUTA3(Tile_X11Y15_WIRE_IF_OUTA3),
+    .WIRE_IF_OUTA4(Tile_X11Y15_WIRE_IF_OUTA4),
+    .WIRE_IF_OUTA5(Tile_X11Y15_WIRE_IF_OUTA5),
+    .WIRE_IF_OUTA6(Tile_X11Y15_WIRE_IF_OUTA6),
+    .WIRE_IF_OUTA7(Tile_X11Y15_WIRE_IF_OUTA7),
+    .WIRE_IF_OUTA8(Tile_X11Y15_WIRE_IF_OUTA8),
+    .WIRE_IF_OUTA9(Tile_X11Y15_WIRE_IF_OUTA9),
+    .WIRE_IF_OUTA10(Tile_X11Y15_WIRE_IF_OUTA10),
+    .WIRE_IF_OUTA11(Tile_X11Y15_WIRE_IF_OUTA11),
+    .WIRE_IF_OUTA12(Tile_X11Y15_WIRE_IF_OUTA12),
+    .WIRE_IF_OUTA13(Tile_X11Y15_WIRE_IF_OUTA13),
+    .WIRE_IF_OUTA14(Tile_X11Y15_WIRE_IF_OUTA14),
+    .WIRE_IF_OUTA15(Tile_X11Y15_WIRE_IF_OUTA15),
+    .WIRE_IF_OUTA16(Tile_X11Y15_WIRE_IF_OUTA16),
+    .WIRE_IF_OUTA17(Tile_X11Y15_WIRE_IF_OUTA17),
+    .WIRE_IF_OUTA18(Tile_X11Y15_WIRE_IF_OUTA18),
+    .WIRE_IF_OUTA19(Tile_X11Y15_WIRE_IF_OUTA19),
+    .WIRE_IF_OUTA20(Tile_X11Y15_WIRE_IF_OUTA20),
+    .WIRE_IF_OUTA21(Tile_X11Y15_WIRE_IF_OUTA21),
+    .WIRE_IF_OUTA22(Tile_X11Y15_WIRE_IF_OUTA22),
+    .WIRE_IF_OUTA23(Tile_X11Y15_WIRE_IF_OUTA23),
+    .WIRE_IF_OUTA24(Tile_X11Y15_WIRE_IF_OUTA24),
+    .WIRE_IF_OUTA25(Tile_X11Y15_WIRE_IF_OUTA25),
+    .WIRE_IF_OUTA26(Tile_X11Y15_WIRE_IF_OUTA26),
+    .WIRE_IF_OUTA27(Tile_X11Y15_WIRE_IF_OUTA27),
+    .WIRE_IF_OUTA28(Tile_X11Y15_WIRE_IF_OUTA28),
+    .WIRE_IF_OUTA29(Tile_X11Y15_WIRE_IF_OUTA29),
+    .WIRE_IF_OUTA30(Tile_X11Y15_WIRE_IF_OUTA30),
+    .WIRE_IF_OUTA31(Tile_X11Y15_WIRE_IF_OUTA31),
+    .WIRE_IF_OUTB0(Tile_X11Y15_WIRE_IF_OUTB0),
+    .WIRE_IF_OUTB1(Tile_X11Y15_WIRE_IF_OUTB1),
+    .WIRE_IF_OUTB2(Tile_X11Y15_WIRE_IF_OUTB2),
+    .WIRE_IF_OUTB3(Tile_X11Y15_WIRE_IF_OUTB3),
+    .WIRE_IF_OUTB4(Tile_X11Y15_WIRE_IF_OUTB4),
+    .WIRE_IF_OUTB5(Tile_X11Y15_WIRE_IF_OUTB5),
+    .WIRE_IF_OUTB6(Tile_X11Y15_WIRE_IF_OUTB6),
+    .WIRE_IF_OUTB7(Tile_X11Y15_WIRE_IF_OUTB7),
+    .WIRE_IF_OUTC0(Tile_X11Y15_WIRE_IF_OUTC0),
+    .WIRE_IF_OUTC1(Tile_X11Y15_WIRE_IF_OUTC1),
+    .WIRE_IF_OUTC2(Tile_X11Y15_WIRE_IF_OUTC2),
+    .WIRE_IF_OUTC3(Tile_X11Y15_WIRE_IF_OUTC3),
+    .WIRE_IF_OUTC4(Tile_X11Y15_WIRE_IF_OUTC4),
+    .WIRE_IF_OUTC5(Tile_X11Y15_WIRE_IF_OUTC5),
+    .WIRE_IF_OUTC6(Tile_X11Y15_WIRE_IF_OUTC6),
+    .WIRE_IF_OUTC7(Tile_X11Y15_WIRE_IF_OUTC7),
+    .WIRE_IF_OUTD0(Tile_X11Y15_WIRE_IF_OUTD0),
+    .WIRE_IF_OUTD1(Tile_X11Y15_WIRE_IF_OUTD1),
+    .WIRE_IF_OUTD2(Tile_X11Y15_WIRE_IF_OUTD2),
+    .WIRE_IF_OUTD3(Tile_X11Y15_WIRE_IF_OUTD3),
     .UserCLK(UserCLK),
     .UserCLKo(Tile_X11Y15_UserCLKo),
     .FrameData(Tile_X10Y15_FrameData_O),
@@ -17385,15 +17593,7 @@ S_term_single
 
 
  //tile IO port will get directly connected to top-level tile module
- (* keep *)
-S_term_IHP_SRAM
-`ifdef EMULATION
-    #(
-    .Emulate_Bitstream(`Tile_X12Y15_Emulate_Bitstream)
-    )
-`endif
-    Tile_X12Y15_S_term_IHP_SRAM
-    (
+S_WIRE_IF Tile_X12Y15_S_WIRE_IF (
     .S1END(Tile_X12Y14_S1BEG),
     .S2MID(Tile_X12Y14_S2BEG),
     .S2END(Tile_X12Y14_S2BEGb),
@@ -17402,6 +17602,112 @@ S_term_IHP_SRAM
     .N2BEG(Tile_X12Y15_N2BEG),
     .N2BEGb(Tile_X12Y15_N2BEGb),
     .N4BEG(Tile_X12Y15_N4BEG),
+    .NN4BEG(Tile_X12Y15_NN4BEG),
+    .Co(Tile_X12Y15_Co),
+    .WIRE_IF_INA0(Tile_X12Y15_WIRE_IF_INA0),
+    .WIRE_IF_INA1(Tile_X12Y15_WIRE_IF_INA1),
+    .WIRE_IF_INA2(Tile_X12Y15_WIRE_IF_INA2),
+    .WIRE_IF_INA3(Tile_X12Y15_WIRE_IF_INA3),
+    .WIRE_IF_INA4(Tile_X12Y15_WIRE_IF_INA4),
+    .WIRE_IF_INA5(Tile_X12Y15_WIRE_IF_INA5),
+    .WIRE_IF_INA6(Tile_X12Y15_WIRE_IF_INA6),
+    .WIRE_IF_INA7(Tile_X12Y15_WIRE_IF_INA7),
+    .WIRE_IF_INA8(Tile_X12Y15_WIRE_IF_INA8),
+    .WIRE_IF_INA9(Tile_X12Y15_WIRE_IF_INA9),
+    .WIRE_IF_INA10(Tile_X12Y15_WIRE_IF_INA10),
+    .WIRE_IF_INA11(Tile_X12Y15_WIRE_IF_INA11),
+    .WIRE_IF_INA12(Tile_X12Y15_WIRE_IF_INA12),
+    .WIRE_IF_INA13(Tile_X12Y15_WIRE_IF_INA13),
+    .WIRE_IF_INA14(Tile_X12Y15_WIRE_IF_INA14),
+    .WIRE_IF_INA15(Tile_X12Y15_WIRE_IF_INA15),
+    .WIRE_IF_INA16(Tile_X12Y15_WIRE_IF_INA16),
+    .WIRE_IF_INA17(Tile_X12Y15_WIRE_IF_INA17),
+    .WIRE_IF_INA18(Tile_X12Y15_WIRE_IF_INA18),
+    .WIRE_IF_INA19(Tile_X12Y15_WIRE_IF_INA19),
+    .WIRE_IF_INA20(Tile_X12Y15_WIRE_IF_INA20),
+    .WIRE_IF_INA21(Tile_X12Y15_WIRE_IF_INA21),
+    .WIRE_IF_INA22(Tile_X12Y15_WIRE_IF_INA22),
+    .WIRE_IF_INA23(Tile_X12Y15_WIRE_IF_INA23),
+    .WIRE_IF_INA24(Tile_X12Y15_WIRE_IF_INA24),
+    .WIRE_IF_INA25(Tile_X12Y15_WIRE_IF_INA25),
+    .WIRE_IF_INA26(Tile_X12Y15_WIRE_IF_INA26),
+    .WIRE_IF_INA27(Tile_X12Y15_WIRE_IF_INA27),
+    .WIRE_IF_INA28(Tile_X12Y15_WIRE_IF_INA28),
+    .WIRE_IF_INA29(Tile_X12Y15_WIRE_IF_INA29),
+    .WIRE_IF_INA30(Tile_X12Y15_WIRE_IF_INA30),
+    .WIRE_IF_INA31(Tile_X12Y15_WIRE_IF_INA31),
+    .WIRE_IF_INB0(Tile_X12Y15_WIRE_IF_INB0),
+    .WIRE_IF_INB1(Tile_X12Y15_WIRE_IF_INB1),
+    .WIRE_IF_INB2(Tile_X12Y15_WIRE_IF_INB2),
+    .WIRE_IF_INB3(Tile_X12Y15_WIRE_IF_INB3),
+    .WIRE_IF_INB4(Tile_X12Y15_WIRE_IF_INB4),
+    .WIRE_IF_INB5(Tile_X12Y15_WIRE_IF_INB5),
+    .WIRE_IF_INB6(Tile_X12Y15_WIRE_IF_INB6),
+    .WIRE_IF_INB7(Tile_X12Y15_WIRE_IF_INB7),
+    .WIRE_IF_INC0(Tile_X12Y15_WIRE_IF_INC0),
+    .WIRE_IF_INC1(Tile_X12Y15_WIRE_IF_INC1),
+    .WIRE_IF_INC2(Tile_X12Y15_WIRE_IF_INC2),
+    .WIRE_IF_INC3(Tile_X12Y15_WIRE_IF_INC3),
+    .WIRE_IF_INC4(Tile_X12Y15_WIRE_IF_INC4),
+    .WIRE_IF_INC5(Tile_X12Y15_WIRE_IF_INC5),
+    .WIRE_IF_INC6(Tile_X12Y15_WIRE_IF_INC6),
+    .WIRE_IF_INC7(Tile_X12Y15_WIRE_IF_INC7),
+    .WIRE_IF_IND0(Tile_X12Y15_WIRE_IF_IND0),
+    .WIRE_IF_IND1(Tile_X12Y15_WIRE_IF_IND1),
+    .WIRE_IF_IND2(Tile_X12Y15_WIRE_IF_IND2),
+    .WIRE_IF_IND3(Tile_X12Y15_WIRE_IF_IND3),
+    .WIRE_IF_OUTA0(Tile_X12Y15_WIRE_IF_OUTA0),
+    .WIRE_IF_OUTA1(Tile_X12Y15_WIRE_IF_OUTA1),
+    .WIRE_IF_OUTA2(Tile_X12Y15_WIRE_IF_OUTA2),
+    .WIRE_IF_OUTA3(Tile_X12Y15_WIRE_IF_OUTA3),
+    .WIRE_IF_OUTA4(Tile_X12Y15_WIRE_IF_OUTA4),
+    .WIRE_IF_OUTA5(Tile_X12Y15_WIRE_IF_OUTA5),
+    .WIRE_IF_OUTA6(Tile_X12Y15_WIRE_IF_OUTA6),
+    .WIRE_IF_OUTA7(Tile_X12Y15_WIRE_IF_OUTA7),
+    .WIRE_IF_OUTA8(Tile_X12Y15_WIRE_IF_OUTA8),
+    .WIRE_IF_OUTA9(Tile_X12Y15_WIRE_IF_OUTA9),
+    .WIRE_IF_OUTA10(Tile_X12Y15_WIRE_IF_OUTA10),
+    .WIRE_IF_OUTA11(Tile_X12Y15_WIRE_IF_OUTA11),
+    .WIRE_IF_OUTA12(Tile_X12Y15_WIRE_IF_OUTA12),
+    .WIRE_IF_OUTA13(Tile_X12Y15_WIRE_IF_OUTA13),
+    .WIRE_IF_OUTA14(Tile_X12Y15_WIRE_IF_OUTA14),
+    .WIRE_IF_OUTA15(Tile_X12Y15_WIRE_IF_OUTA15),
+    .WIRE_IF_OUTA16(Tile_X12Y15_WIRE_IF_OUTA16),
+    .WIRE_IF_OUTA17(Tile_X12Y15_WIRE_IF_OUTA17),
+    .WIRE_IF_OUTA18(Tile_X12Y15_WIRE_IF_OUTA18),
+    .WIRE_IF_OUTA19(Tile_X12Y15_WIRE_IF_OUTA19),
+    .WIRE_IF_OUTA20(Tile_X12Y15_WIRE_IF_OUTA20),
+    .WIRE_IF_OUTA21(Tile_X12Y15_WIRE_IF_OUTA21),
+    .WIRE_IF_OUTA22(Tile_X12Y15_WIRE_IF_OUTA22),
+    .WIRE_IF_OUTA23(Tile_X12Y15_WIRE_IF_OUTA23),
+    .WIRE_IF_OUTA24(Tile_X12Y15_WIRE_IF_OUTA24),
+    .WIRE_IF_OUTA25(Tile_X12Y15_WIRE_IF_OUTA25),
+    .WIRE_IF_OUTA26(Tile_X12Y15_WIRE_IF_OUTA26),
+    .WIRE_IF_OUTA27(Tile_X12Y15_WIRE_IF_OUTA27),
+    .WIRE_IF_OUTA28(Tile_X12Y15_WIRE_IF_OUTA28),
+    .WIRE_IF_OUTA29(Tile_X12Y15_WIRE_IF_OUTA29),
+    .WIRE_IF_OUTA30(Tile_X12Y15_WIRE_IF_OUTA30),
+    .WIRE_IF_OUTA31(Tile_X12Y15_WIRE_IF_OUTA31),
+    .WIRE_IF_OUTB0(Tile_X12Y15_WIRE_IF_OUTB0),
+    .WIRE_IF_OUTB1(Tile_X12Y15_WIRE_IF_OUTB1),
+    .WIRE_IF_OUTB2(Tile_X12Y15_WIRE_IF_OUTB2),
+    .WIRE_IF_OUTB3(Tile_X12Y15_WIRE_IF_OUTB3),
+    .WIRE_IF_OUTB4(Tile_X12Y15_WIRE_IF_OUTB4),
+    .WIRE_IF_OUTB5(Tile_X12Y15_WIRE_IF_OUTB5),
+    .WIRE_IF_OUTB6(Tile_X12Y15_WIRE_IF_OUTB6),
+    .WIRE_IF_OUTB7(Tile_X12Y15_WIRE_IF_OUTB7),
+    .WIRE_IF_OUTC0(Tile_X12Y15_WIRE_IF_OUTC0),
+    .WIRE_IF_OUTC1(Tile_X12Y15_WIRE_IF_OUTC1),
+    .WIRE_IF_OUTC2(Tile_X12Y15_WIRE_IF_OUTC2),
+    .WIRE_IF_OUTC3(Tile_X12Y15_WIRE_IF_OUTC3),
+    .WIRE_IF_OUTC4(Tile_X12Y15_WIRE_IF_OUTC4),
+    .WIRE_IF_OUTC5(Tile_X12Y15_WIRE_IF_OUTC5),
+    .WIRE_IF_OUTC6(Tile_X12Y15_WIRE_IF_OUTC6),
+    .WIRE_IF_OUTC7(Tile_X12Y15_WIRE_IF_OUTC7),
+    .WIRE_IF_OUTD0(Tile_X12Y15_WIRE_IF_OUTD0),
+    .WIRE_IF_OUTD1(Tile_X12Y15_WIRE_IF_OUTD1),
+    .WIRE_IF_OUTD2(Tile_X12Y15_WIRE_IF_OUTD2),
+    .WIRE_IF_OUTD3(Tile_X12Y15_WIRE_IF_OUTD3),
     .UserCLK(UserCLK),
     .UserCLKo(Tile_X12Y15_UserCLKo),
     .FrameData(Tile_X11Y15_FrameData_O),

@@ -46,6 +46,15 @@ module eFPGA_top
         output [0:0]  GNT_top,
         output [0:0]  RVALID_top,
         output [31:0] RDATA_top,
+        // Wire interface
+        input  [95:0] WIRE_IF_INA,
+        input  [23:0] WIRE_IF_INB,
+        input  [23:0] WIRE_IF_INC,
+        input  [11:0] WIRE_IF_IND,
+        output [95:0] WIRE_IF_OUTA,
+        output [23:0] WIRE_IF_OUTB,
+        output [23:0] WIRE_IF_OUTC,
+        output [11:0] WIRE_IF_OUTD,
         //Config related ports
         input  CLK,
         input  resetn,
@@ -87,36 +96,65 @@ wire [6:0] TIE_LOW_SRAM;
 wire [55:0] A_config_C;
 wire [55:0] B_config_C;
 wire [6:0] CONFIGURED_top;
-assign CONFIGURED_top = 6'b111111;
+assign CONFIGURED_top = {7{!FsmSynced}};
 
 `ifndef EMULATION
 
 // JTAG signals
+// NOTE: THIS ASSUMES f(tck) <= f(CLK)
 wire [27:0] O_fabric, I_fabric, T_fabric;
 wire jtag_programming;
 wire [FrameBitsPerRow-1:0] jtag_SelfWriteData;
 wire jtag_SelfWriteStrobe;
+reg  prev_jtag_SelfWriteStrobe, jtag_WriteStrobe_posedge;
+always @ (posedge CLK) begin
+    prev_jtag_SelfWriteStrobe <= jtag_SelfWriteStrobe;
+    if (prev_jtag_SelfWriteStrobe == 1'b0 && jtag_SelfWriteStrobe == 1'b1) jtag_WriteStrobe_posedge <= 1'b1;
+    else jtag_WriteStrobe_posedge <= 1'b0; 
+end
 
 
+// eFPGA_Config
+//     #(
+//     .RowSelectWidth(RowSelectWidth),
+//     .NumberOfRows(NumberOfRows),
+//     .desync_flag(desync_flag),
+//     .FrameBitsPerRow(FrameBitsPerRow)
+//     )
+//     eFPGA_Config_inst
+//     (
+//     .CLK(CLK),
+//     .resetn(resetn),
+//     .SelfWriteData(jtag_programming ? jtag_SelfWriteData : SelfWriteData),
+//     .SelfWriteStrobe(jtag_programming ? jtag_WriteStrobe_posedge : SelfWriteStrobe),
+//     .ConfigWriteData(LocalWriteData),
+//     .ConfigWriteStrobe(LocalWriteStrobe),
+//     .FrameAddressRegister(FrameAddressRegister),
+//     .LongFrameStrobe(LongFrameStrobe),
+//     .RowSelect(RowSelect),
+//     .FsmSynced(FsmSynced)
+// );
 eFPGA_Config
     #(
-    .RowSelectWidth(RowSelectWidth),
     .NumberOfRows(NumberOfRows),
-    .desync_flag(desync_flag),
-    .FrameBitsPerRow(FrameBitsPerRow)
+    .FrameBitsPerRow(FrameBitsPerRow),
+    .NumberOfCols(NumberOfCols),
+    .MaxFramesPerCol(MaxFramesPerCol),
+    .DesyncFlagIdx(desync_flag),
+    .SyncWord(32'hFAB0FAB1)
     )
     eFPGA_Config_inst
     (
-    .CLK(CLK),
-    .resetn(resetn),
-    .SelfWriteData(jtag_programming ? jtag_SelfWriteData : SelfWriteData),
-    .SelfWriteStrobe(jtag_programming ? jtag_SelfWriteStrobe : SelfWriteStrobe),
-    .ConfigWriteData(LocalWriteData),
-    .ConfigWriteStrobe(LocalWriteStrobe),
-    .FrameAddressRegister(FrameAddressRegister),
-    .LongFrameStrobe(LongFrameStrobe),
-    .RowSelect(RowSelect),
-    .FsmSynced(FsmSynced)
+    .clk_i(CLK),
+    .reset_ni(resetn),
+
+    .write_data_i(jtag_programming ? jtag_SelfWriteData : SelfWriteData),
+    .write_valid_i(jtag_programming ? jtag_WriteStrobe_posedge : SelfWriteStrobe),
+
+    .fabric_frame_data_o(FrameData),
+    .fabric_frame_strobe_o(FrameSelect),
+
+    .fsm_synced_o(FsmSynced)
 );
 
 eFPGA_jtag #(
@@ -143,412 +181,412 @@ eFPGA_jtag #(
 );
 
 
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(0)
-    )
-    inst_Frame_Data_Reg_0
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[0*FrameBitsPerRow+FrameBitsPerRow-1:0*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(1)
-    )
-    inst_Frame_Data_Reg_1
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[1*FrameBitsPerRow+FrameBitsPerRow-1:1*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(2)
-    )
-    inst_Frame_Data_Reg_2
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[2*FrameBitsPerRow+FrameBitsPerRow-1:2*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(3)
-    )
-    inst_Frame_Data_Reg_3
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[3*FrameBitsPerRow+FrameBitsPerRow-1:3*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(4)
-    )
-    inst_Frame_Data_Reg_4
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[4*FrameBitsPerRow+FrameBitsPerRow-1:4*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(5)
-    )
-    inst_Frame_Data_Reg_5
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[5*FrameBitsPerRow+FrameBitsPerRow-1:5*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(6)
-    )
-    inst_Frame_Data_Reg_6
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[6*FrameBitsPerRow+FrameBitsPerRow-1:6*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(7)
-    )
-    inst_Frame_Data_Reg_7
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[7*FrameBitsPerRow+FrameBitsPerRow-1:7*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(8)
-    )
-    inst_Frame_Data_Reg_8
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[8*FrameBitsPerRow+FrameBitsPerRow-1:8*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(9)
-    )
-    inst_Frame_Data_Reg_9
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[9*FrameBitsPerRow+FrameBitsPerRow-1:9*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(10)
-    )
-    inst_Frame_Data_Reg_10
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[10*FrameBitsPerRow+FrameBitsPerRow-1:10*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(11)
-    )
-    inst_Frame_Data_Reg_11
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[11*FrameBitsPerRow+FrameBitsPerRow-1:11*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(12)
-    )
-    inst_Frame_Data_Reg_12
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[12*FrameBitsPerRow+FrameBitsPerRow-1:12*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(13)
-    )
-    inst_Frame_Data_Reg_13
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[13*FrameBitsPerRow+FrameBitsPerRow-1:13*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-// FIXME: SEE IF THIS WORKS
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(14)
-    )
-    inst_Frame_Data_Reg_14
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[14*FrameBitsPerRow+FrameBitsPerRow-1:14*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Data_Reg
-    #(
-    .FrameBitsPerRow(FrameBitsPerRow),
-    .RowSelectWidth(RowSelectWidth),
-    .Row(15)
-    )
-    inst_Frame_Data_Reg_15
-    (
-    .FrameData_I(LocalWriteData),
-    .FrameData_O(FrameRegister[15*FrameBitsPerRow+FrameBitsPerRow-1:15*FrameBitsPerRow]),
-    .RowSelect(RowSelect),
-    .CLK(CLK)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(0)
-    )
-    inst_Frame_Select_0
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[0*MaxFramesPerCol+MaxFramesPerCol-1:0*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(1)
-    )
-    inst_Frame_Select_1
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[1*MaxFramesPerCol+MaxFramesPerCol-1:1*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(2)
-    )
-    inst_Frame_Select_2
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[2*MaxFramesPerCol+MaxFramesPerCol-1:2*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(3)
-    )
-    inst_Frame_Select_3
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[3*MaxFramesPerCol+MaxFramesPerCol-1:3*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(4)
-    )
-    inst_Frame_Select_4
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[4*MaxFramesPerCol+MaxFramesPerCol-1:4*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(5)
-    )
-    inst_Frame_Select_5
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[5*MaxFramesPerCol+MaxFramesPerCol-1:5*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(6)
-    )
-    inst_Frame_Select_6
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[6*MaxFramesPerCol+MaxFramesPerCol-1:6*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(7)
-    )
-    inst_Frame_Select_7
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[7*MaxFramesPerCol+MaxFramesPerCol-1:7*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(8)
-    )
-    inst_Frame_Select_8
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[8*MaxFramesPerCol+MaxFramesPerCol-1:8*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(9)
-    )
-    inst_Frame_Select_9
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[9*MaxFramesPerCol+MaxFramesPerCol-1:9*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(10)
-    )
-    inst_Frame_Select_10
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[10*MaxFramesPerCol+MaxFramesPerCol-1:10*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(11)
-    )
-    inst_Frame_Select_11
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[11*MaxFramesPerCol+MaxFramesPerCol-1:11*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
-
-Frame_Select
-    #(
-    .MaxFramesPerCol(MaxFramesPerCol),
-    .FrameSelectWidth(FrameSelectWidth),
-    .Col(12)
-    )
-    inst_Frame_Select_12
-    (
-    .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
-    .FrameStrobe_O(FrameSelect[12*MaxFramesPerCol+MaxFramesPerCol-1:12*MaxFramesPerCol]),
-    .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
-    .FrameStrobe(LongFrameStrobe)
-);
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(0)
+//     )
+//     inst_Frame_Data_Reg_0
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[0*FrameBitsPerRow+FrameBitsPerRow-1:0*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(1)
+//     )
+//     inst_Frame_Data_Reg_1
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[1*FrameBitsPerRow+FrameBitsPerRow-1:1*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(2)
+//     )
+//     inst_Frame_Data_Reg_2
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[2*FrameBitsPerRow+FrameBitsPerRow-1:2*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(3)
+//     )
+//     inst_Frame_Data_Reg_3
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[3*FrameBitsPerRow+FrameBitsPerRow-1:3*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(4)
+//     )
+//     inst_Frame_Data_Reg_4
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[4*FrameBitsPerRow+FrameBitsPerRow-1:4*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(5)
+//     )
+//     inst_Frame_Data_Reg_5
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[5*FrameBitsPerRow+FrameBitsPerRow-1:5*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(6)
+//     )
+//     inst_Frame_Data_Reg_6
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[6*FrameBitsPerRow+FrameBitsPerRow-1:6*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(7)
+//     )
+//     inst_Frame_Data_Reg_7
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[7*FrameBitsPerRow+FrameBitsPerRow-1:7*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(8)
+//     )
+//     inst_Frame_Data_Reg_8
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[8*FrameBitsPerRow+FrameBitsPerRow-1:8*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(9)
+//     )
+//     inst_Frame_Data_Reg_9
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[9*FrameBitsPerRow+FrameBitsPerRow-1:9*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(10)
+//     )
+//     inst_Frame_Data_Reg_10
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[10*FrameBitsPerRow+FrameBitsPerRow-1:10*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(11)
+//     )
+//     inst_Frame_Data_Reg_11
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[11*FrameBitsPerRow+FrameBitsPerRow-1:11*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(12)
+//     )
+//     inst_Frame_Data_Reg_12
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[12*FrameBitsPerRow+FrameBitsPerRow-1:12*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(13)
+//     )
+//     inst_Frame_Data_Reg_13
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[13*FrameBitsPerRow+FrameBitsPerRow-1:13*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// // FIXME: SEE IF THIS WORKS
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(14)
+//     )
+//     inst_Frame_Data_Reg_14
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[14*FrameBitsPerRow+FrameBitsPerRow-1:14*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Data_Reg
+//     #(
+//     .FrameBitsPerRow(FrameBitsPerRow),
+//     .RowSelectWidth(RowSelectWidth),
+//     .Row(15)
+//     )
+//     inst_Frame_Data_Reg_15
+//     (
+//     .FrameData_I(LocalWriteData),
+//     .FrameData_O(FrameRegister[15*FrameBitsPerRow+FrameBitsPerRow-1:15*FrameBitsPerRow]),
+//     .RowSelect(RowSelect),
+//     .CLK(CLK)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(0)
+//     )
+//     inst_Frame_Select_0
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[0*MaxFramesPerCol+MaxFramesPerCol-1:0*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(1)
+//     )
+//     inst_Frame_Select_1
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[1*MaxFramesPerCol+MaxFramesPerCol-1:1*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(2)
+//     )
+//     inst_Frame_Select_2
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[2*MaxFramesPerCol+MaxFramesPerCol-1:2*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(3)
+//     )
+//     inst_Frame_Select_3
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[3*MaxFramesPerCol+MaxFramesPerCol-1:3*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(4)
+//     )
+//     inst_Frame_Select_4
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[4*MaxFramesPerCol+MaxFramesPerCol-1:4*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(5)
+//     )
+//     inst_Frame_Select_5
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[5*MaxFramesPerCol+MaxFramesPerCol-1:5*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(6)
+//     )
+//     inst_Frame_Select_6
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[6*MaxFramesPerCol+MaxFramesPerCol-1:6*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(7)
+//     )
+//     inst_Frame_Select_7
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[7*MaxFramesPerCol+MaxFramesPerCol-1:7*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(8)
+//     )
+//     inst_Frame_Select_8
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[8*MaxFramesPerCol+MaxFramesPerCol-1:8*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(9)
+//     )
+//     inst_Frame_Select_9
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[9*MaxFramesPerCol+MaxFramesPerCol-1:9*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(10)
+//     )
+//     inst_Frame_Select_10
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[10*MaxFramesPerCol+MaxFramesPerCol-1:10*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(11)
+//     )
+//     inst_Frame_Select_11
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[11*MaxFramesPerCol+MaxFramesPerCol-1:11*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
+//
+// Frame_Select
+//     #(
+//     .MaxFramesPerCol(MaxFramesPerCol),
+//     .FrameSelectWidth(FrameSelectWidth),
+//     .Col(12)
+//     )
+//     inst_Frame_Select_12
+//     (
+//     .FrameStrobe_I(FrameAddressRegister[MaxFramesPerCol-1:0]),
+//     .FrameStrobe_O(FrameSelect[12*MaxFramesPerCol+MaxFramesPerCol-1:12*MaxFramesPerCol]),
+//     .FrameSelect(FrameAddressRegister[FrameBitsPerRow-1:FrameBitsPerRow-FrameSelectWidth]),
+//     .FrameStrobe(LongFrameStrobe)
+// );
 
 
 `endif
@@ -1801,6 +1839,318 @@ eFPGA eFPGA_inst (
     .Tile_X12Y4_WEN_SRAM(WEN_SRAM[5]),
     .Tile_X12Y2_WEN_SRAM(WEN_SRAM[6]),
     .Tile_X2Y15_WE_top(WE_top[0]),
+    .Tile_X10Y15_WIRE_IF_INA0(WIRE_IF_INA[0]),
+    .Tile_X10Y15_WIRE_IF_INA1(WIRE_IF_INA[1]),
+    .Tile_X10Y15_WIRE_IF_INA2(WIRE_IF_INA[2]),
+    .Tile_X10Y15_WIRE_IF_INA3(WIRE_IF_INA[3]),
+    .Tile_X10Y15_WIRE_IF_INA4(WIRE_IF_INA[4]),
+    .Tile_X10Y15_WIRE_IF_INA5(WIRE_IF_INA[5]),
+    .Tile_X10Y15_WIRE_IF_INA6(WIRE_IF_INA[6]),
+    .Tile_X10Y15_WIRE_IF_INA7(WIRE_IF_INA[7]),
+    .Tile_X10Y15_WIRE_IF_INA8(WIRE_IF_INA[8]),
+    .Tile_X10Y15_WIRE_IF_INA9(WIRE_IF_INA[9]),
+    .Tile_X10Y15_WIRE_IF_INA10(WIRE_IF_INA[10]),
+    .Tile_X10Y15_WIRE_IF_INA11(WIRE_IF_INA[11]),
+    .Tile_X10Y15_WIRE_IF_INA12(WIRE_IF_INA[12]),
+    .Tile_X10Y15_WIRE_IF_INA13(WIRE_IF_INA[13]),
+    .Tile_X10Y15_WIRE_IF_INA14(WIRE_IF_INA[14]),
+    .Tile_X10Y15_WIRE_IF_INA15(WIRE_IF_INA[15]),
+    .Tile_X10Y15_WIRE_IF_INA16(WIRE_IF_INA[16]),
+    .Tile_X10Y15_WIRE_IF_INA17(WIRE_IF_INA[17]),
+    .Tile_X10Y15_WIRE_IF_INA18(WIRE_IF_INA[18]),
+    .Tile_X10Y15_WIRE_IF_INA19(WIRE_IF_INA[19]),
+    .Tile_X10Y15_WIRE_IF_INA20(WIRE_IF_INA[20]),
+    .Tile_X10Y15_WIRE_IF_INA21(WIRE_IF_INA[21]),
+    .Tile_X10Y15_WIRE_IF_INA22(WIRE_IF_INA[22]),
+    .Tile_X10Y15_WIRE_IF_INA23(WIRE_IF_INA[23]),
+    .Tile_X10Y15_WIRE_IF_INA24(WIRE_IF_INA[24]),
+    .Tile_X10Y15_WIRE_IF_INA25(WIRE_IF_INA[25]),
+    .Tile_X10Y15_WIRE_IF_INA26(WIRE_IF_INA[26]),
+    .Tile_X10Y15_WIRE_IF_INA27(WIRE_IF_INA[27]),
+    .Tile_X10Y15_WIRE_IF_INA28(WIRE_IF_INA[28]),
+    .Tile_X10Y15_WIRE_IF_INA29(WIRE_IF_INA[29]),
+    .Tile_X10Y15_WIRE_IF_INA30(WIRE_IF_INA[30]),
+    .Tile_X10Y15_WIRE_IF_INA31(WIRE_IF_INA[31]),
+    .Tile_X11Y15_WIRE_IF_INA0(WIRE_IF_INA[32]),
+    .Tile_X11Y15_WIRE_IF_INA1(WIRE_IF_INA[33]),
+    .Tile_X11Y15_WIRE_IF_INA2(WIRE_IF_INA[34]),
+    .Tile_X11Y15_WIRE_IF_INA3(WIRE_IF_INA[35]),
+    .Tile_X11Y15_WIRE_IF_INA4(WIRE_IF_INA[36]),
+    .Tile_X11Y15_WIRE_IF_INA5(WIRE_IF_INA[37]),
+    .Tile_X11Y15_WIRE_IF_INA6(WIRE_IF_INA[38]),
+    .Tile_X11Y15_WIRE_IF_INA7(WIRE_IF_INA[39]),
+    .Tile_X11Y15_WIRE_IF_INA8(WIRE_IF_INA[40]),
+    .Tile_X11Y15_WIRE_IF_INA9(WIRE_IF_INA[41]),
+    .Tile_X11Y15_WIRE_IF_INA10(WIRE_IF_INA[42]),
+    .Tile_X11Y15_WIRE_IF_INA11(WIRE_IF_INA[43]),
+    .Tile_X11Y15_WIRE_IF_INA12(WIRE_IF_INA[44]),
+    .Tile_X11Y15_WIRE_IF_INA13(WIRE_IF_INA[45]),
+    .Tile_X11Y15_WIRE_IF_INA14(WIRE_IF_INA[46]),
+    .Tile_X11Y15_WIRE_IF_INA15(WIRE_IF_INA[47]),
+    .Tile_X11Y15_WIRE_IF_INA16(WIRE_IF_INA[48]),
+    .Tile_X11Y15_WIRE_IF_INA17(WIRE_IF_INA[49]),
+    .Tile_X11Y15_WIRE_IF_INA18(WIRE_IF_INA[50]),
+    .Tile_X11Y15_WIRE_IF_INA19(WIRE_IF_INA[51]),
+    .Tile_X11Y15_WIRE_IF_INA20(WIRE_IF_INA[52]),
+    .Tile_X11Y15_WIRE_IF_INA21(WIRE_IF_INA[53]),
+    .Tile_X11Y15_WIRE_IF_INA22(WIRE_IF_INA[54]),
+    .Tile_X11Y15_WIRE_IF_INA23(WIRE_IF_INA[55]),
+    .Tile_X11Y15_WIRE_IF_INA24(WIRE_IF_INA[56]),
+    .Tile_X11Y15_WIRE_IF_INA25(WIRE_IF_INA[57]),
+    .Tile_X11Y15_WIRE_IF_INA26(WIRE_IF_INA[58]),
+    .Tile_X11Y15_WIRE_IF_INA27(WIRE_IF_INA[59]),
+    .Tile_X11Y15_WIRE_IF_INA28(WIRE_IF_INA[60]),
+    .Tile_X11Y15_WIRE_IF_INA29(WIRE_IF_INA[61]),
+    .Tile_X11Y15_WIRE_IF_INA30(WIRE_IF_INA[62]),
+    .Tile_X11Y15_WIRE_IF_INA31(WIRE_IF_INA[63]),
+    .Tile_X12Y15_WIRE_IF_INA0(WIRE_IF_INA[64]),
+    .Tile_X12Y15_WIRE_IF_INA1(WIRE_IF_INA[65]),
+    .Tile_X12Y15_WIRE_IF_INA2(WIRE_IF_INA[66]),
+    .Tile_X12Y15_WIRE_IF_INA3(WIRE_IF_INA[67]),
+    .Tile_X12Y15_WIRE_IF_INA4(WIRE_IF_INA[68]),
+    .Tile_X12Y15_WIRE_IF_INA5(WIRE_IF_INA[69]),
+    .Tile_X12Y15_WIRE_IF_INA6(WIRE_IF_INA[70]),
+    .Tile_X12Y15_WIRE_IF_INA7(WIRE_IF_INA[71]),
+    .Tile_X12Y15_WIRE_IF_INA8(WIRE_IF_INA[72]),
+    .Tile_X12Y15_WIRE_IF_INA9(WIRE_IF_INA[73]),
+    .Tile_X12Y15_WIRE_IF_INA10(WIRE_IF_INA[74]),
+    .Tile_X12Y15_WIRE_IF_INA11(WIRE_IF_INA[75]),
+    .Tile_X12Y15_WIRE_IF_INA12(WIRE_IF_INA[76]),
+    .Tile_X12Y15_WIRE_IF_INA13(WIRE_IF_INA[77]),
+    .Tile_X12Y15_WIRE_IF_INA14(WIRE_IF_INA[78]),
+    .Tile_X12Y15_WIRE_IF_INA15(WIRE_IF_INA[79]),
+    .Tile_X12Y15_WIRE_IF_INA16(WIRE_IF_INA[80]),
+    .Tile_X12Y15_WIRE_IF_INA17(WIRE_IF_INA[81]),
+    .Tile_X12Y15_WIRE_IF_INA18(WIRE_IF_INA[82]),
+    .Tile_X12Y15_WIRE_IF_INA19(WIRE_IF_INA[83]),
+    .Tile_X12Y15_WIRE_IF_INA20(WIRE_IF_INA[84]),
+    .Tile_X12Y15_WIRE_IF_INA21(WIRE_IF_INA[85]),
+    .Tile_X12Y15_WIRE_IF_INA22(WIRE_IF_INA[86]),
+    .Tile_X12Y15_WIRE_IF_INA23(WIRE_IF_INA[87]),
+    .Tile_X12Y15_WIRE_IF_INA24(WIRE_IF_INA[88]),
+    .Tile_X12Y15_WIRE_IF_INA25(WIRE_IF_INA[89]),
+    .Tile_X12Y15_WIRE_IF_INA26(WIRE_IF_INA[90]),
+    .Tile_X12Y15_WIRE_IF_INA27(WIRE_IF_INA[91]),
+    .Tile_X12Y15_WIRE_IF_INA28(WIRE_IF_INA[92]),
+    .Tile_X12Y15_WIRE_IF_INA29(WIRE_IF_INA[93]),
+    .Tile_X12Y15_WIRE_IF_INA30(WIRE_IF_INA[94]),
+    .Tile_X12Y15_WIRE_IF_INA31(WIRE_IF_INA[95]),
+    .Tile_X10Y15_WIRE_IF_INB0(WIRE_IF_INB[0]),
+    .Tile_X10Y15_WIRE_IF_INB1(WIRE_IF_INB[1]),
+    .Tile_X10Y15_WIRE_IF_INB2(WIRE_IF_INB[2]),
+    .Tile_X10Y15_WIRE_IF_INB3(WIRE_IF_INB[3]),
+    .Tile_X10Y15_WIRE_IF_INB4(WIRE_IF_INB[4]),
+    .Tile_X10Y15_WIRE_IF_INB5(WIRE_IF_INB[5]),
+    .Tile_X10Y15_WIRE_IF_INB6(WIRE_IF_INB[6]),
+    .Tile_X10Y15_WIRE_IF_INB7(WIRE_IF_INB[7]),
+    .Tile_X11Y15_WIRE_IF_INB0(WIRE_IF_INB[8]),
+    .Tile_X11Y15_WIRE_IF_INB1(WIRE_IF_INB[9]),
+    .Tile_X11Y15_WIRE_IF_INB2(WIRE_IF_INB[10]),
+    .Tile_X11Y15_WIRE_IF_INB3(WIRE_IF_INB[11]),
+    .Tile_X11Y15_WIRE_IF_INB4(WIRE_IF_INB[12]),
+    .Tile_X11Y15_WIRE_IF_INB5(WIRE_IF_INB[13]),
+    .Tile_X11Y15_WIRE_IF_INB6(WIRE_IF_INB[14]),
+    .Tile_X11Y15_WIRE_IF_INB7(WIRE_IF_INB[15]),
+    .Tile_X12Y15_WIRE_IF_INB0(WIRE_IF_INB[16]),
+    .Tile_X12Y15_WIRE_IF_INB1(WIRE_IF_INB[17]),
+    .Tile_X12Y15_WIRE_IF_INB2(WIRE_IF_INB[18]),
+    .Tile_X12Y15_WIRE_IF_INB3(WIRE_IF_INB[19]),
+    .Tile_X12Y15_WIRE_IF_INB4(WIRE_IF_INB[20]),
+    .Tile_X12Y15_WIRE_IF_INB5(WIRE_IF_INB[21]),
+    .Tile_X12Y15_WIRE_IF_INB6(WIRE_IF_INB[22]),
+    .Tile_X12Y15_WIRE_IF_INB7(WIRE_IF_INB[23]),
+    .Tile_X10Y15_WIRE_IF_INC0(WIRE_IF_INC[0]),
+    .Tile_X10Y15_WIRE_IF_INC1(WIRE_IF_INC[1]),
+    .Tile_X10Y15_WIRE_IF_INC2(WIRE_IF_INC[2]),
+    .Tile_X10Y15_WIRE_IF_INC3(WIRE_IF_INC[3]),
+    .Tile_X10Y15_WIRE_IF_INC4(WIRE_IF_INC[4]),
+    .Tile_X10Y15_WIRE_IF_INC5(WIRE_IF_INC[5]),
+    .Tile_X10Y15_WIRE_IF_INC6(WIRE_IF_INC[6]),
+    .Tile_X10Y15_WIRE_IF_INC7(WIRE_IF_INC[7]),
+    .Tile_X11Y15_WIRE_IF_INC0(WIRE_IF_INC[8]),
+    .Tile_X11Y15_WIRE_IF_INC1(WIRE_IF_INC[9]),
+    .Tile_X11Y15_WIRE_IF_INC2(WIRE_IF_INC[10]),
+    .Tile_X11Y15_WIRE_IF_INC3(WIRE_IF_INC[11]),
+    .Tile_X11Y15_WIRE_IF_INC4(WIRE_IF_INC[12]),
+    .Tile_X11Y15_WIRE_IF_INC5(WIRE_IF_INC[13]),
+    .Tile_X11Y15_WIRE_IF_INC6(WIRE_IF_INC[14]),
+    .Tile_X11Y15_WIRE_IF_INC7(WIRE_IF_INC[15]),
+    .Tile_X12Y15_WIRE_IF_INC0(WIRE_IF_INC[16]),
+    .Tile_X12Y15_WIRE_IF_INC1(WIRE_IF_INC[17]),
+    .Tile_X12Y15_WIRE_IF_INC2(WIRE_IF_INC[18]),
+    .Tile_X12Y15_WIRE_IF_INC3(WIRE_IF_INC[19]),
+    .Tile_X12Y15_WIRE_IF_INC4(WIRE_IF_INC[20]),
+    .Tile_X12Y15_WIRE_IF_INC5(WIRE_IF_INC[21]),
+    .Tile_X12Y15_WIRE_IF_INC6(WIRE_IF_INC[22]),
+    .Tile_X12Y15_WIRE_IF_INC7(WIRE_IF_INC[23]),
+    .Tile_X10Y15_WIRE_IF_IND0(WIRE_IF_IND[0]),
+    .Tile_X10Y15_WIRE_IF_IND1(WIRE_IF_IND[1]),
+    .Tile_X10Y15_WIRE_IF_IND2(WIRE_IF_IND[2]),
+    .Tile_X10Y15_WIRE_IF_IND3(WIRE_IF_IND[3]),
+    .Tile_X11Y15_WIRE_IF_IND0(WIRE_IF_IND[4]),
+    .Tile_X11Y15_WIRE_IF_IND1(WIRE_IF_IND[5]),
+    .Tile_X11Y15_WIRE_IF_IND2(WIRE_IF_IND[6]),
+    .Tile_X11Y15_WIRE_IF_IND3(WIRE_IF_IND[7]),
+    .Tile_X12Y15_WIRE_IF_IND0(WIRE_IF_IND[8]),
+    .Tile_X12Y15_WIRE_IF_IND1(WIRE_IF_IND[9]),
+    .Tile_X12Y15_WIRE_IF_IND2(WIRE_IF_IND[10]),
+    .Tile_X12Y15_WIRE_IF_IND3(WIRE_IF_IND[11]),
+    .Tile_X10Y15_WIRE_IF_OUTA0(WIRE_IF_OUTA[0]),
+    .Tile_X10Y15_WIRE_IF_OUTA1(WIRE_IF_OUTA[1]),
+    .Tile_X10Y15_WIRE_IF_OUTA2(WIRE_IF_OUTA[2]),
+    .Tile_X10Y15_WIRE_IF_OUTA3(WIRE_IF_OUTA[3]),
+    .Tile_X10Y15_WIRE_IF_OUTA4(WIRE_IF_OUTA[4]),
+    .Tile_X10Y15_WIRE_IF_OUTA5(WIRE_IF_OUTA[5]),
+    .Tile_X10Y15_WIRE_IF_OUTA6(WIRE_IF_OUTA[6]),
+    .Tile_X10Y15_WIRE_IF_OUTA7(WIRE_IF_OUTA[7]),
+    .Tile_X10Y15_WIRE_IF_OUTA8(WIRE_IF_OUTA[8]),
+    .Tile_X10Y15_WIRE_IF_OUTA9(WIRE_IF_OUTA[9]),
+    .Tile_X10Y15_WIRE_IF_OUTA10(WIRE_IF_OUTA[10]),
+    .Tile_X10Y15_WIRE_IF_OUTA11(WIRE_IF_OUTA[11]),
+    .Tile_X10Y15_WIRE_IF_OUTA12(WIRE_IF_OUTA[12]),
+    .Tile_X10Y15_WIRE_IF_OUTA13(WIRE_IF_OUTA[13]),
+    .Tile_X10Y15_WIRE_IF_OUTA14(WIRE_IF_OUTA[14]),
+    .Tile_X10Y15_WIRE_IF_OUTA15(WIRE_IF_OUTA[15]),
+    .Tile_X10Y15_WIRE_IF_OUTA16(WIRE_IF_OUTA[16]),
+    .Tile_X10Y15_WIRE_IF_OUTA17(WIRE_IF_OUTA[17]),
+    .Tile_X10Y15_WIRE_IF_OUTA18(WIRE_IF_OUTA[18]),
+    .Tile_X10Y15_WIRE_IF_OUTA19(WIRE_IF_OUTA[19]),
+    .Tile_X10Y15_WIRE_IF_OUTA20(WIRE_IF_OUTA[20]),
+    .Tile_X10Y15_WIRE_IF_OUTA21(WIRE_IF_OUTA[21]),
+    .Tile_X10Y15_WIRE_IF_OUTA22(WIRE_IF_OUTA[22]),
+    .Tile_X10Y15_WIRE_IF_OUTA23(WIRE_IF_OUTA[23]),
+    .Tile_X10Y15_WIRE_IF_OUTA24(WIRE_IF_OUTA[24]),
+    .Tile_X10Y15_WIRE_IF_OUTA25(WIRE_IF_OUTA[25]),
+    .Tile_X10Y15_WIRE_IF_OUTA26(WIRE_IF_OUTA[26]),
+    .Tile_X10Y15_WIRE_IF_OUTA27(WIRE_IF_OUTA[27]),
+    .Tile_X10Y15_WIRE_IF_OUTA28(WIRE_IF_OUTA[28]),
+    .Tile_X10Y15_WIRE_IF_OUTA29(WIRE_IF_OUTA[29]),
+    .Tile_X10Y15_WIRE_IF_OUTA30(WIRE_IF_OUTA[30]),
+    .Tile_X10Y15_WIRE_IF_OUTA31(WIRE_IF_OUTA[31]),
+    .Tile_X11Y15_WIRE_IF_OUTA0(WIRE_IF_OUTA[32]),
+    .Tile_X11Y15_WIRE_IF_OUTA1(WIRE_IF_OUTA[33]),
+    .Tile_X11Y15_WIRE_IF_OUTA2(WIRE_IF_OUTA[34]),
+    .Tile_X11Y15_WIRE_IF_OUTA3(WIRE_IF_OUTA[35]),
+    .Tile_X11Y15_WIRE_IF_OUTA4(WIRE_IF_OUTA[36]),
+    .Tile_X11Y15_WIRE_IF_OUTA5(WIRE_IF_OUTA[37]),
+    .Tile_X11Y15_WIRE_IF_OUTA6(WIRE_IF_OUTA[38]),
+    .Tile_X11Y15_WIRE_IF_OUTA7(WIRE_IF_OUTA[39]),
+    .Tile_X11Y15_WIRE_IF_OUTA8(WIRE_IF_OUTA[40]),
+    .Tile_X11Y15_WIRE_IF_OUTA9(WIRE_IF_OUTA[41]),
+    .Tile_X11Y15_WIRE_IF_OUTA10(WIRE_IF_OUTA[42]),
+    .Tile_X11Y15_WIRE_IF_OUTA11(WIRE_IF_OUTA[43]),
+    .Tile_X11Y15_WIRE_IF_OUTA12(WIRE_IF_OUTA[44]),
+    .Tile_X11Y15_WIRE_IF_OUTA13(WIRE_IF_OUTA[45]),
+    .Tile_X11Y15_WIRE_IF_OUTA14(WIRE_IF_OUTA[46]),
+    .Tile_X11Y15_WIRE_IF_OUTA15(WIRE_IF_OUTA[47]),
+    .Tile_X11Y15_WIRE_IF_OUTA16(WIRE_IF_OUTA[48]),
+    .Tile_X11Y15_WIRE_IF_OUTA17(WIRE_IF_OUTA[49]),
+    .Tile_X11Y15_WIRE_IF_OUTA18(WIRE_IF_OUTA[50]),
+    .Tile_X11Y15_WIRE_IF_OUTA19(WIRE_IF_OUTA[51]),
+    .Tile_X11Y15_WIRE_IF_OUTA20(WIRE_IF_OUTA[52]),
+    .Tile_X11Y15_WIRE_IF_OUTA21(WIRE_IF_OUTA[53]),
+    .Tile_X11Y15_WIRE_IF_OUTA22(WIRE_IF_OUTA[54]),
+    .Tile_X11Y15_WIRE_IF_OUTA23(WIRE_IF_OUTA[55]),
+    .Tile_X11Y15_WIRE_IF_OUTA24(WIRE_IF_OUTA[56]),
+    .Tile_X11Y15_WIRE_IF_OUTA25(WIRE_IF_OUTA[57]),
+    .Tile_X11Y15_WIRE_IF_OUTA26(WIRE_IF_OUTA[58]),
+    .Tile_X11Y15_WIRE_IF_OUTA27(WIRE_IF_OUTA[59]),
+    .Tile_X11Y15_WIRE_IF_OUTA28(WIRE_IF_OUTA[60]),
+    .Tile_X11Y15_WIRE_IF_OUTA29(WIRE_IF_OUTA[61]),
+    .Tile_X11Y15_WIRE_IF_OUTA30(WIRE_IF_OUTA[62]),
+    .Tile_X11Y15_WIRE_IF_OUTA31(WIRE_IF_OUTA[63]),
+    .Tile_X12Y15_WIRE_IF_OUTA0(WIRE_IF_OUTA[64]),
+    .Tile_X12Y15_WIRE_IF_OUTA1(WIRE_IF_OUTA[65]),
+    .Tile_X12Y15_WIRE_IF_OUTA2(WIRE_IF_OUTA[66]),
+    .Tile_X12Y15_WIRE_IF_OUTA3(WIRE_IF_OUTA[67]),
+    .Tile_X12Y15_WIRE_IF_OUTA4(WIRE_IF_OUTA[68]),
+    .Tile_X12Y15_WIRE_IF_OUTA5(WIRE_IF_OUTA[69]),
+    .Tile_X12Y15_WIRE_IF_OUTA6(WIRE_IF_OUTA[70]),
+    .Tile_X12Y15_WIRE_IF_OUTA7(WIRE_IF_OUTA[71]),
+    .Tile_X12Y15_WIRE_IF_OUTA8(WIRE_IF_OUTA[72]),
+    .Tile_X12Y15_WIRE_IF_OUTA9(WIRE_IF_OUTA[73]),
+    .Tile_X12Y15_WIRE_IF_OUTA10(WIRE_IF_OUTA[74]),
+    .Tile_X12Y15_WIRE_IF_OUTA11(WIRE_IF_OUTA[75]),
+    .Tile_X12Y15_WIRE_IF_OUTA12(WIRE_IF_OUTA[76]),
+    .Tile_X12Y15_WIRE_IF_OUTA13(WIRE_IF_OUTA[77]),
+    .Tile_X12Y15_WIRE_IF_OUTA14(WIRE_IF_OUTA[78]),
+    .Tile_X12Y15_WIRE_IF_OUTA15(WIRE_IF_OUTA[79]),
+    .Tile_X12Y15_WIRE_IF_OUTA16(WIRE_IF_OUTA[80]),
+    .Tile_X12Y15_WIRE_IF_OUTA17(WIRE_IF_OUTA[81]),
+    .Tile_X12Y15_WIRE_IF_OUTA18(WIRE_IF_OUTA[82]),
+    .Tile_X12Y15_WIRE_IF_OUTA19(WIRE_IF_OUTA[83]),
+    .Tile_X12Y15_WIRE_IF_OUTA20(WIRE_IF_OUTA[84]),
+    .Tile_X12Y15_WIRE_IF_OUTA21(WIRE_IF_OUTA[85]),
+    .Tile_X12Y15_WIRE_IF_OUTA22(WIRE_IF_OUTA[86]),
+    .Tile_X12Y15_WIRE_IF_OUTA23(WIRE_IF_OUTA[87]),
+    .Tile_X12Y15_WIRE_IF_OUTA24(WIRE_IF_OUTA[88]),
+    .Tile_X12Y15_WIRE_IF_OUTA25(WIRE_IF_OUTA[89]),
+    .Tile_X12Y15_WIRE_IF_OUTA26(WIRE_IF_OUTA[90]),
+    .Tile_X12Y15_WIRE_IF_OUTA27(WIRE_IF_OUTA[91]),
+    .Tile_X12Y15_WIRE_IF_OUTA28(WIRE_IF_OUTA[92]),
+    .Tile_X12Y15_WIRE_IF_OUTA29(WIRE_IF_OUTA[93]),
+    .Tile_X12Y15_WIRE_IF_OUTA30(WIRE_IF_OUTA[94]),
+    .Tile_X12Y15_WIRE_IF_OUTA31(WIRE_IF_OUTA[95]),
+    .Tile_X10Y15_WIRE_IF_OUTB0(WIRE_IF_OUTB[0]),
+    .Tile_X10Y15_WIRE_IF_OUTB1(WIRE_IF_OUTB[1]),
+    .Tile_X10Y15_WIRE_IF_OUTB2(WIRE_IF_OUTB[2]),
+    .Tile_X10Y15_WIRE_IF_OUTB3(WIRE_IF_OUTB[3]),
+    .Tile_X10Y15_WIRE_IF_OUTB4(WIRE_IF_OUTB[4]),
+    .Tile_X10Y15_WIRE_IF_OUTB5(WIRE_IF_OUTB[5]),
+    .Tile_X10Y15_WIRE_IF_OUTB6(WIRE_IF_OUTB[6]),
+    .Tile_X10Y15_WIRE_IF_OUTB7(WIRE_IF_OUTB[7]),
+    .Tile_X11Y15_WIRE_IF_OUTB0(WIRE_IF_OUTB[8]),
+    .Tile_X11Y15_WIRE_IF_OUTB1(WIRE_IF_OUTB[9]),
+    .Tile_X11Y15_WIRE_IF_OUTB2(WIRE_IF_OUTB[10]),
+    .Tile_X11Y15_WIRE_IF_OUTB3(WIRE_IF_OUTB[11]),
+    .Tile_X11Y15_WIRE_IF_OUTB4(WIRE_IF_OUTB[12]),
+    .Tile_X11Y15_WIRE_IF_OUTB5(WIRE_IF_OUTB[13]),
+    .Tile_X11Y15_WIRE_IF_OUTB6(WIRE_IF_OUTB[14]),
+    .Tile_X11Y15_WIRE_IF_OUTB7(WIRE_IF_OUTB[15]),
+    .Tile_X12Y15_WIRE_IF_OUTB0(WIRE_IF_OUTB[16]),
+    .Tile_X12Y15_WIRE_IF_OUTB1(WIRE_IF_OUTB[17]),
+    .Tile_X12Y15_WIRE_IF_OUTB2(WIRE_IF_OUTB[18]),
+    .Tile_X12Y15_WIRE_IF_OUTB3(WIRE_IF_OUTB[19]),
+    .Tile_X12Y15_WIRE_IF_OUTB4(WIRE_IF_OUTB[20]),
+    .Tile_X12Y15_WIRE_IF_OUTB5(WIRE_IF_OUTB[21]),
+    .Tile_X12Y15_WIRE_IF_OUTB6(WIRE_IF_OUTB[22]),
+    .Tile_X12Y15_WIRE_IF_OUTB7(WIRE_IF_OUTB[23]),
+    .Tile_X10Y15_WIRE_IF_OUTC0(WIRE_IF_OUTC[0]),
+    .Tile_X10Y15_WIRE_IF_OUTC1(WIRE_IF_OUTC[1]),
+    .Tile_X10Y15_WIRE_IF_OUTC2(WIRE_IF_OUTC[2]),
+    .Tile_X10Y15_WIRE_IF_OUTC3(WIRE_IF_OUTC[3]),
+    .Tile_X10Y15_WIRE_IF_OUTC4(WIRE_IF_OUTC[4]),
+    .Tile_X10Y15_WIRE_IF_OUTC5(WIRE_IF_OUTC[5]),
+    .Tile_X10Y15_WIRE_IF_OUTC6(WIRE_IF_OUTC[6]),
+    .Tile_X10Y15_WIRE_IF_OUTC7(WIRE_IF_OUTC[7]),
+    .Tile_X11Y15_WIRE_IF_OUTC0(WIRE_IF_OUTC[8]),
+    .Tile_X11Y15_WIRE_IF_OUTC1(WIRE_IF_OUTC[9]),
+    .Tile_X11Y15_WIRE_IF_OUTC2(WIRE_IF_OUTC[10]),
+    .Tile_X11Y15_WIRE_IF_OUTC3(WIRE_IF_OUTC[11]),
+    .Tile_X11Y15_WIRE_IF_OUTC4(WIRE_IF_OUTC[12]),
+    .Tile_X11Y15_WIRE_IF_OUTC5(WIRE_IF_OUTC[13]),
+    .Tile_X11Y15_WIRE_IF_OUTC6(WIRE_IF_OUTC[14]),
+    .Tile_X11Y15_WIRE_IF_OUTC7(WIRE_IF_OUTC[15]),
+    .Tile_X12Y15_WIRE_IF_OUTC0(WIRE_IF_OUTC[16]),
+    .Tile_X12Y15_WIRE_IF_OUTC1(WIRE_IF_OUTC[17]),
+    .Tile_X12Y15_WIRE_IF_OUTC2(WIRE_IF_OUTC[18]),
+    .Tile_X12Y15_WIRE_IF_OUTC3(WIRE_IF_OUTC[19]),
+    .Tile_X12Y15_WIRE_IF_OUTC4(WIRE_IF_OUTC[20]),
+    .Tile_X12Y15_WIRE_IF_OUTC5(WIRE_IF_OUTC[21]),
+    .Tile_X12Y15_WIRE_IF_OUTC6(WIRE_IF_OUTC[22]),
+    .Tile_X12Y15_WIRE_IF_OUTC7(WIRE_IF_OUTC[23]),
+    .Tile_X10Y15_WIRE_IF_OUTD0(WIRE_IF_OUTD[0]),
+    .Tile_X10Y15_WIRE_IF_OUTD1(WIRE_IF_OUTD[1]),
+    .Tile_X10Y15_WIRE_IF_OUTD2(WIRE_IF_OUTD[2]),
+    .Tile_X10Y15_WIRE_IF_OUTD3(WIRE_IF_OUTD[3]),
+    .Tile_X11Y15_WIRE_IF_OUTD0(WIRE_IF_OUTD[4]),
+    .Tile_X11Y15_WIRE_IF_OUTD1(WIRE_IF_OUTD[5]),
+    .Tile_X11Y15_WIRE_IF_OUTD2(WIRE_IF_OUTD[6]),
+    .Tile_X11Y15_WIRE_IF_OUTD3(WIRE_IF_OUTD[7]),
+    .Tile_X12Y15_WIRE_IF_OUTD0(WIRE_IF_OUTD[8]),
+    .Tile_X12Y15_WIRE_IF_OUTD1(WIRE_IF_OUTD[9]),
+    .Tile_X12Y15_WIRE_IF_OUTD2(WIRE_IF_OUTD[10]),
+    .Tile_X12Y15_WIRE_IF_OUTD3(WIRE_IF_OUTD[11]),
     .UserCLK(CLK),
     .FrameData(FrameData),
     .FrameStrobe(FrameSelect)
@@ -1953,5 +2303,5 @@ RM_IHPSG13_1P_1024x32_c2_bm_bist sram6 (
     .A_BIST_BM      ({32{TIE_LOW_SRAM[6]}})
 );
 
-assign FrameData = FrameRegister;
+// assign FrameData = FrameRegister;
 endmodule

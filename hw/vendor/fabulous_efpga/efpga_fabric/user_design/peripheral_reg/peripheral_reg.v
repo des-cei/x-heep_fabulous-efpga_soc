@@ -35,6 +35,19 @@ module top(
         .RVALID(RVALID),
         .RDATA(RDATA)
     );
+    // OBI_A_CHANNEL_wrapper OBI_A_CHANNEL_wrapper_inst (
+    //     .REQ(REQ),
+    //     .WE(WE),
+    //     .BE(BE),
+    //     .ADDR(ADDR),
+    //     .WDATA(WDATA),
+    //     .GNT(GNT)
+    // );
+    //
+    // OBI_R_CHANNEL_wrapper OBI_R_CHANNEL_wrapper_inst (
+    //     .RVALID(RVALID),
+    //     .RDATA(RDATA)
+    // );
 
 
     reg [31:0] regs [32];

@@ -68,5 +68,5 @@ module top(
         endcase
     end
 
-    assign io_out = {16'd0, sram_do};
+    assign io_out = {12'd0, sram_do};
 endmodule

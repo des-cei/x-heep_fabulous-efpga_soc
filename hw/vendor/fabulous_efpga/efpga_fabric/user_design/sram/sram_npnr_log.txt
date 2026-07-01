@@ -3,7 +3,7 @@ Info: Reading BELs file: /.FABulous/bel.v2.txt
 Info: Reading PIPs file: /.FABulous/pips.txt
 
 Info: No PCF file specified, skipping constraints application.
-Info: Checksum: 0xba307b64
+Info: Checksum: 0xb9b1f091
 
 Info: Device utilisation:
 Info: 	         FABULOUS_LC:      36/   1008     3%
@@ -20,6 +20,7 @@ Info: 	      OBI_PERIPHERAL:       0/      1     0%
 Info: 	         CVXIF_ISSUE:       0/      1     0%
 Info: 	     CVXIF_REGISTER2:       0/      1     0%
 Info: 	 CVXIF_COMMIT_RESULT:       0/      1     0%
+Info: 	             WIRE_IF:       0/      3     0%
 
 Info: Placed 28 cells based on constraints.
 Info: Creating initial analytic placement for 42 cells, random placement wirelen = 1633.
@@ -82,19 +83,19 @@ Info:   at iteration #15: temp = 0.000000, timing cost = 0, wirelen = 927
 Info: SA placement time 0.01s
 
 Info: No Fmax available; no interior timing paths found in design.
-Info: Checksum: 0x3c8fa8d5
+Info: Checksum: 0xcf4900de
 
 Info: Routing..
 Info: Setting up routing queue.
 Info: Routing 472 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:       1000 |      543        456 |  543   456 |        99|       0.34       0.34|
-Info:       2000 |     1307        692 |  764   236 |        31|       0.36       0.70|
-Info:       2571 |     1740        831 |  433   139 |         0|       0.21       0.91|
+Info:       1000 |      548        451 |  548   451 |       113|       0.32       0.32|
+Info:       2000 |     1267        732 |  719   281 |        30|       0.37       0.69|
+Info:       2431 |     1594        837 |  327   105 |         0|       0.16       0.85|
 Info: Routing complete.
-Info: Router1 time 0.91s
-Info: Checksum: 0xf8a1d282
+Info: Router1 time 0.85s
+Info: Checksum: 0xfca89ae7
 
 Info: No Fmax available; no interior timing paths found in design.
 

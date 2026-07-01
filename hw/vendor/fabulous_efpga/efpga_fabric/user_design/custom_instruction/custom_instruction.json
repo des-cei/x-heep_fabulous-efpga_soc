@@ -1,64 +1,6 @@
 {
   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
   "modules": {
-    "CPU_IRQ": {
-      "attributes": {
-        "keep": "00000000000000000000000000000001",
-        "blackbox": "00000000000000000000000000000001",
-        "cells_not_processed": "00000000000000000000000000000001",
-        "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:606.1-613.10"
-      },
-      "ports": {
-        "IRQ0": {
-          "direction": "input",
-          "bits": [ 2 ]
-        },
-        "IRQ1": {
-          "direction": "input",
-          "bits": [ 3 ]
-        },
-        "IRQ2": {
-          "direction": "input",
-          "bits": [ 4 ]
-        },
-        "IRQ3": {
-          "direction": "input",
-          "bits": [ 5 ]
-        }
-      },
-      "cells": {
-      },
-      "netnames": {
-        "IRQ0": {
-          "hide_name": 0,
-          "bits": [ 2 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:607.12-607.16"
-          }
-        },
-        "IRQ1": {
-          "hide_name": 0,
-          "bits": [ 3 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:608.12-608.16"
-          }
-        },
-        "IRQ2": {
-          "hide_name": 0,
-          "bits": [ 4 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:609.12-609.16"
-          }
-        },
-        "IRQ3": {
-          "hide_name": 0,
-          "bits": [ 5 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:610.12-610.16"
-          }
-        }
-      }
-    },
     "CVXIF_COMMIT_RESULT": {
       "attributes": {
         "blackbox": "00000000000000000000000000000001",
@@ -2295,7 +2237,7 @@
       "attributes": {
         "blackbox": "00000000000000000000000000000001",
         "cells_not_processed": "00000000000000000000000000000001",
-        "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:475.1-591.10"
+        "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:212.1-328.10"
       },
       "ports": {
         "ADDR0": {
@@ -2742,763 +2684,763 @@
           "hide_name": 0,
           "bits": [ 2 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:476.12-476.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:213.12-213.17"
           }
         },
         "ADDR1": {
           "hide_name": 0,
           "bits": [ 3 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:477.12-477.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:214.12-214.17"
           }
         },
         "ADDR2": {
           "hide_name": 0,
           "bits": [ 4 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:478.12-478.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:215.12-215.17"
           }
         },
         "ADDR3": {
           "hide_name": 0,
           "bits": [ 5 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:479.12-479.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:216.12-216.17"
           }
         },
         "ADDR4": {
           "hide_name": 0,
           "bits": [ 6 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:480.12-480.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:217.12-217.17"
           }
         },
         "ADDR5": {
           "hide_name": 0,
           "bits": [ 7 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:481.12-481.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:218.12-218.17"
           }
         },
         "ADDR6": {
           "hide_name": 0,
           "bits": [ 8 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:482.12-482.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:219.12-219.17"
           }
         },
         "ADDR7": {
           "hide_name": 0,
           "bits": [ 9 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:483.12-483.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:220.12-220.17"
           }
         },
         "ADDR8": {
           "hide_name": 0,
           "bits": [ 10 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:484.12-484.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:221.12-221.17"
           }
         },
         "ADDR9": {
           "hide_name": 0,
           "bits": [ 11 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:485.12-485.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:222.12-222.17"
           }
         },
         "BM0": {
           "hide_name": 0,
           "bits": [ 12 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:487.12-487.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:224.12-224.15"
           }
         },
         "BM1": {
           "hide_name": 0,
           "bits": [ 13 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:488.12-488.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:225.12-225.15"
           }
         },
         "BM10": {
           "hide_name": 0,
           "bits": [ 22 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:497.12-497.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:234.12-234.16"
           }
         },
         "BM11": {
           "hide_name": 0,
           "bits": [ 23 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:498.12-498.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:235.12-235.16"
           }
         },
         "BM12": {
           "hide_name": 0,
           "bits": [ 24 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:499.12-499.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:236.12-236.16"
           }
         },
         "BM13": {
           "hide_name": 0,
           "bits": [ 25 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:500.12-500.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:237.12-237.16"
           }
         },
         "BM14": {
           "hide_name": 0,
           "bits": [ 26 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:501.12-501.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:238.12-238.16"
           }
         },
         "BM15": {
           "hide_name": 0,
           "bits": [ 27 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:502.12-502.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:239.12-239.16"
           }
         },
         "BM16": {
           "hide_name": 0,
           "bits": [ 28 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:503.12-503.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:240.12-240.16"
           }
         },
         "BM17": {
           "hide_name": 0,
           "bits": [ 29 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:504.12-504.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:241.12-241.16"
           }
         },
         "BM18": {
           "hide_name": 0,
           "bits": [ 30 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:505.12-505.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:242.12-242.16"
           }
         },
         "BM19": {
           "hide_name": 0,
           "bits": [ 31 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:506.12-506.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:243.12-243.16"
           }
         },
         "BM2": {
           "hide_name": 0,
           "bits": [ 14 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:489.12-489.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:226.12-226.15"
           }
         },
         "BM20": {
           "hide_name": 0,
           "bits": [ 32 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:507.12-507.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:244.12-244.16"
           }
         },
         "BM21": {
           "hide_name": 0,
           "bits": [ 33 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:508.12-508.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:245.12-245.16"
           }
         },
         "BM22": {
           "hide_name": 0,
           "bits": [ 34 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:509.12-509.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:246.12-246.16"
           }
         },
         "BM23": {
           "hide_name": 0,
           "bits": [ 35 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:510.12-510.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:247.12-247.16"
           }
         },
         "BM24": {
           "hide_name": 0,
           "bits": [ 36 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:511.12-511.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:248.12-248.16"
           }
         },
         "BM25": {
           "hide_name": 0,
           "bits": [ 37 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:512.12-512.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:249.12-249.16"
           }
         },
         "BM26": {
           "hide_name": 0,
           "bits": [ 38 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:513.12-513.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:250.12-250.16"
           }
         },
         "BM27": {
           "hide_name": 0,
           "bits": [ 39 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:514.12-514.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:251.12-251.16"
           }
         },
         "BM28": {
           "hide_name": 0,
           "bits": [ 40 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:515.12-515.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:252.12-252.16"
           }
         },
         "BM29": {
           "hide_name": 0,
           "bits": [ 41 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:516.12-516.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:253.12-253.16"
           }
         },
         "BM3": {
           "hide_name": 0,
           "bits": [ 15 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:490.12-490.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:227.12-227.15"
           }
         },
         "BM30": {
           "hide_name": 0,
           "bits": [ 42 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:517.12-517.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:254.12-254.16"
           }
         },
         "BM31": {
           "hide_name": 0,
           "bits": [ 43 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:518.12-518.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:255.12-255.16"
           }
         },
         "BM4": {
           "hide_name": 0,
           "bits": [ 16 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:491.12-491.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:228.12-228.15"
           }
         },
         "BM5": {
           "hide_name": 0,
           "bits": [ 17 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:492.12-492.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:229.12-229.15"
           }
         },
         "BM6": {
           "hide_name": 0,
           "bits": [ 18 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:493.12-493.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:230.12-230.15"
           }
         },
         "BM7": {
           "hide_name": 0,
           "bits": [ 19 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:494.12-494.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:231.12-231.15"
           }
         },
         "BM8": {
           "hide_name": 0,
           "bits": [ 20 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:495.12-495.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:232.12-232.15"
           }
         },
         "BM9": {
           "hide_name": 0,
           "bits": [ 21 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:496.12-496.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:233.12-233.15"
           }
         },
         "DIN0": {
           "hide_name": 0,
           "bits": [ 44 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:520.12-520.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:257.12-257.16"
           }
         },
         "DIN1": {
           "hide_name": 0,
           "bits": [ 45 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:521.12-521.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:258.12-258.16"
           }
         },
         "DIN10": {
           "hide_name": 0,
           "bits": [ 54 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:530.12-530.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:267.12-267.17"
           }
         },
         "DIN11": {
           "hide_name": 0,
           "bits": [ 55 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:531.12-531.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:268.12-268.17"
           }
         },
         "DIN12": {
           "hide_name": 0,
           "bits": [ 56 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:532.12-532.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:269.12-269.17"
           }
         },
         "DIN13": {
           "hide_name": 0,
           "bits": [ 57 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:533.12-533.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:270.12-270.17"
           }
         },
         "DIN14": {
           "hide_name": 0,
           "bits": [ 58 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:534.12-534.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:271.12-271.17"
           }
         },
         "DIN15": {
           "hide_name": 0,
           "bits": [ 59 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:535.12-535.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:272.12-272.17"
           }
         },
         "DIN16": {
           "hide_name": 0,
           "bits": [ 60 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:536.12-536.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:273.12-273.17"
           }
         },
         "DIN17": {
           "hide_name": 0,
           "bits": [ 61 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:537.12-537.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:274.12-274.17"
           }
         },
         "DIN18": {
           "hide_name": 0,
           "bits": [ 62 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:538.12-538.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:275.12-275.17"
           }
         },
         "DIN19": {
           "hide_name": 0,
           "bits": [ 63 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:539.12-539.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:276.12-276.17"
           }
         },
         "DIN2": {
           "hide_name": 0,
           "bits": [ 46 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:522.12-522.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:259.12-259.16"
           }
         },
         "DIN20": {
           "hide_name": 0,
           "bits": [ 64 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:540.12-540.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:277.12-277.17"
           }
         },
         "DIN21": {
           "hide_name": 0,
           "bits": [ 65 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:541.12-541.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:278.12-278.17"
           }
         },
         "DIN22": {
           "hide_name": 0,
           "bits": [ 66 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:542.12-542.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:279.12-279.17"
           }
         },
         "DIN23": {
           "hide_name": 0,
           "bits": [ 67 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:543.12-543.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:280.12-280.17"
           }
         },
         "DIN24": {
           "hide_name": 0,
           "bits": [ 68 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:544.12-544.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:281.12-281.17"
           }
         },
         "DIN25": {
           "hide_name": 0,
           "bits": [ 69 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:545.12-545.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:282.12-282.17"
           }
         },
         "DIN26": {
           "hide_name": 0,
           "bits": [ 70 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:546.12-546.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:283.12-283.17"
           }
         },
         "DIN27": {
           "hide_name": 0,
           "bits": [ 71 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:547.12-547.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:284.12-284.17"
           }
         },
         "DIN28": {
           "hide_name": 0,
           "bits": [ 72 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:548.12-548.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:285.12-285.17"
           }
         },
         "DIN29": {
           "hide_name": 0,
           "bits": [ 73 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:549.12-549.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:286.12-286.17"
           }
         },
         "DIN3": {
           "hide_name": 0,
           "bits": [ 47 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:523.12-523.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:260.12-260.16"
           }
         },
         "DIN30": {
           "hide_name": 0,
           "bits": [ 74 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:550.12-550.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:287.12-287.17"
           }
         },
         "DIN31": {
           "hide_name": 0,
           "bits": [ 75 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:551.12-551.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:288.12-288.17"
           }
         },
         "DIN4": {
           "hide_name": 0,
           "bits": [ 48 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:524.12-524.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:261.12-261.16"
           }
         },
         "DIN5": {
           "hide_name": 0,
           "bits": [ 49 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:525.12-525.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:262.12-262.16"
           }
         },
         "DIN6": {
           "hide_name": 0,
           "bits": [ 50 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:526.12-526.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:263.12-263.16"
           }
         },
         "DIN7": {
           "hide_name": 0,
           "bits": [ 51 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:527.12-527.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:264.12-264.16"
           }
         },
         "DIN8": {
           "hide_name": 0,
           "bits": [ 52 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:528.12-528.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:265.12-265.16"
           }
         },
         "DIN9": {
           "hide_name": 0,
           "bits": [ 53 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:529.12-529.16"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:266.12-266.16"
           }
         },
         "DOUT0": {
           "hide_name": 0,
           "bits": [ 79 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:557.12-557.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:294.12-294.17"
           }
         },
         "DOUT1": {
           "hide_name": 0,
           "bits": [ 80 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:558.12-558.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:295.12-295.17"
           }
         },
         "DOUT10": {
           "hide_name": 0,
           "bits": [ 89 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:567.12-567.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:304.12-304.18"
           }
         },
         "DOUT11": {
           "hide_name": 0,
           "bits": [ 90 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:568.12-568.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:305.12-305.18"
           }
         },
         "DOUT12": {
           "hide_name": 0,
           "bits": [ 91 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:569.12-569.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:306.12-306.18"
           }
         },
         "DOUT13": {
           "hide_name": 0,
           "bits": [ 92 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:570.12-570.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:307.12-307.18"
           }
         },
         "DOUT14": {
           "hide_name": 0,
           "bits": [ 93 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:571.12-571.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:308.12-308.18"
           }
         },
         "DOUT15": {
           "hide_name": 0,
           "bits": [ 94 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:572.12-572.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:309.12-309.18"
           }
         },
         "DOUT16": {
           "hide_name": 0,
           "bits": [ 95 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:573.12-573.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:310.12-310.18"
           }
         },
         "DOUT17": {
           "hide_name": 0,
           "bits": [ 96 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:574.12-574.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:311.12-311.18"
           }
         },
         "DOUT18": {
           "hide_name": 0,
           "bits": [ 97 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:575.12-575.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:312.12-312.18"
           }
         },
         "DOUT19": {
           "hide_name": 0,
           "bits": [ 98 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:576.12-576.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:313.12-313.18"
           }
         },
         "DOUT2": {
           "hide_name": 0,
           "bits": [ 81 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:559.12-559.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:296.12-296.17"
           }
         },
         "DOUT20": {
           "hide_name": 0,
           "bits": [ 99 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:577.12-577.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:314.12-314.18"
           }
         },
         "DOUT21": {
           "hide_name": 0,
           "bits": [ 100 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:578.12-578.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:315.12-315.18"
           }
         },
         "DOUT22": {
           "hide_name": 0,
           "bits": [ 101 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:579.12-579.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:316.12-316.18"
           }
         },
         "DOUT23": {
           "hide_name": 0,
           "bits": [ 102 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:580.12-580.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:317.12-317.18"
           }
         },
         "DOUT24": {
           "hide_name": 0,
           "bits": [ 103 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:581.12-581.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:318.12-318.18"
           }
         },
         "DOUT25": {
           "hide_name": 0,
           "bits": [ 104 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:582.12-582.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:319.12-319.18"
           }
         },
         "DOUT26": {
           "hide_name": 0,
           "bits": [ 105 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:583.12-583.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:320.12-320.18"
           }
         },
         "DOUT27": {
           "hide_name": 0,
           "bits": [ 106 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:584.12-584.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:321.12-321.18"
           }
         },
         "DOUT28": {
           "hide_name": 0,
           "bits": [ 107 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:585.12-585.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:322.12-322.18"
           }
         },
         "DOUT29": {
           "hide_name": 0,
           "bits": [ 108 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:586.12-586.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:323.12-323.18"
           }
         },
         "DOUT3": {
           "hide_name": 0,
           "bits": [ 82 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:560.12-560.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:297.12-297.17"
           }
         },
         "DOUT30": {
           "hide_name": 0,
           "bits": [ 109 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:587.12-587.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:324.12-324.18"
           }
         },
         "DOUT31": {
           "hide_name": 0,
           "bits": [ 110 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:588.12-588.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:325.12-325.18"
           }
         },
         "DOUT4": {
           "hide_name": 0,
           "bits": [ 83 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:561.12-561.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:298.12-298.17"
           }
         },
         "DOUT5": {
           "hide_name": 0,
           "bits": [ 84 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:562.12-562.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:299.12-299.17"
           }
         },
         "DOUT6": {
           "hide_name": 0,
           "bits": [ 85 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:563.12-563.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:300.12-300.17"
           }
         },
         "DOUT7": {
           "hide_name": 0,
           "bits": [ 86 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:564.12-564.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:301.12-301.17"
           }
         },
         "DOUT8": {
           "hide_name": 0,
           "bits": [ 87 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:565.12-565.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:302.12-302.17"
           }
         },
         "DOUT9": {
           "hide_name": 0,
           "bits": [ 88 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:566.12-566.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:303.12-303.17"
           }
         },
         "MEN": {
           "hide_name": 0,
           "bits": [ 77 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:554.12-554.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:291.12-291.15"
           }
         },
         "REN": {
           "hide_name": 0,
           "bits": [ 78 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:555.12-555.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:292.12-292.15"
           }
         },
         "WEN": {
           "hide_name": 0,
           "bits": [ 76 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:553.12-553.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:290.12-290.15"
           }
         }
       }
@@ -4288,7 +4230,7 @@
       "attributes": {
         "blackbox": "00000000000000000000000000000001",
         "cells_not_processed": "00000000000000000000000000000001",
-        "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:616.1-687.10"
+        "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:331.1-402.10"
       },
       "parameter_default_values": {
         "ACC": "00000000000000000000000000000000",
@@ -4535,399 +4477,399 @@
           "hide_name": 0,
           "bits": [ 2 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:624.11-624.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:339.11-339.13"
           }
         },
         "A1": {
           "hide_name": 0,
           "bits": [ 3 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:625.11-625.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:340.11-340.13"
           }
         },
         "A2": {
           "hide_name": 0,
           "bits": [ 4 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:626.11-626.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:341.11-341.13"
           }
         },
         "A3": {
           "hide_name": 0,
           "bits": [ 5 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:627.11-627.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:342.11-342.13"
           }
         },
         "A4": {
           "hide_name": 0,
           "bits": [ 6 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:628.11-628.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:343.11-343.13"
           }
         },
         "A5": {
           "hide_name": 0,
           "bits": [ 7 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:629.11-629.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:344.11-344.13"
           }
         },
         "A6": {
           "hide_name": 0,
           "bits": [ 8 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:630.11-630.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:345.11-345.13"
           }
         },
         "A7": {
           "hide_name": 0,
           "bits": [ 9 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:631.11-631.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:346.11-346.13"
           }
         },
         "B0": {
           "hide_name": 0,
           "bits": [ 10 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:633.11-633.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:348.11-348.13"
           }
         },
         "B1": {
           "hide_name": 0,
           "bits": [ 11 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:634.11-634.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:349.11-349.13"
           }
         },
         "B2": {
           "hide_name": 0,
           "bits": [ 12 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:635.11-635.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:350.11-350.13"
           }
         },
         "B3": {
           "hide_name": 0,
           "bits": [ 13 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:636.11-636.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:351.11-351.13"
           }
         },
         "B4": {
           "hide_name": 0,
           "bits": [ 14 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:637.11-637.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:352.11-352.13"
           }
         },
         "B5": {
           "hide_name": 0,
           "bits": [ 15 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:638.11-638.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:353.11-353.13"
           }
         },
         "B6": {
           "hide_name": 0,
           "bits": [ 16 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:639.11-639.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:354.11-354.13"
           }
         },
         "B7": {
           "hide_name": 0,
           "bits": [ 17 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:640.11-640.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:355.11-355.13"
           }
         },
         "C0": {
           "hide_name": 0,
           "bits": [ 18 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:642.11-642.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:357.11-357.13"
           }
         },
         "C1": {
           "hide_name": 0,
           "bits": [ 19 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:643.11-643.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:358.11-358.13"
           }
         },
         "C10": {
           "hide_name": 0,
           "bits": [ 28 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:652.11-652.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:367.11-367.14"
           }
         },
         "C11": {
           "hide_name": 0,
           "bits": [ 29 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:653.11-653.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:368.11-368.14"
           }
         },
         "C12": {
           "hide_name": 0,
           "bits": [ 30 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:654.11-654.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:369.11-369.14"
           }
         },
         "C13": {
           "hide_name": 0,
           "bits": [ 31 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:655.11-655.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:370.11-370.14"
           }
         },
         "C14": {
           "hide_name": 0,
           "bits": [ 32 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:656.11-656.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:371.11-371.14"
           }
         },
         "C15": {
           "hide_name": 0,
           "bits": [ 33 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:657.11-657.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:372.11-372.14"
           }
         },
         "C16": {
           "hide_name": 0,
           "bits": [ 34 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:658.11-658.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:373.11-373.14"
           }
         },
         "C17": {
           "hide_name": 0,
           "bits": [ 35 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:659.11-659.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:374.11-374.14"
           }
         },
         "C18": {
           "hide_name": 0,
           "bits": [ 36 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:660.11-660.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:375.11-375.14"
           }
         },
         "C19": {
           "hide_name": 0,
           "bits": [ 37 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:661.11-661.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:376.11-376.14"
           }
         },
         "C2": {
           "hide_name": 0,
           "bits": [ 20 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:644.11-644.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:359.11-359.13"
           }
         },
         "C3": {
           "hide_name": 0,
           "bits": [ 21 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:645.11-645.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:360.11-360.13"
           }
         },
         "C4": {
           "hide_name": 0,
           "bits": [ 22 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:646.11-646.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:361.11-361.13"
           }
         },
         "C5": {
           "hide_name": 0,
           "bits": [ 23 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:647.11-647.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:362.11-362.13"
           }
         },
         "C6": {
           "hide_name": 0,
           "bits": [ 24 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:648.11-648.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:363.11-363.13"
           }
         },
         "C7": {
           "hide_name": 0,
           "bits": [ 25 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:649.11-649.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:364.11-364.13"
           }
         },
         "C8": {
           "hide_name": 0,
           "bits": [ 26 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:650.11-650.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:365.11-365.13"
           }
         },
         "C9": {
           "hide_name": 0,
           "bits": [ 27 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:651.11-651.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:366.11-366.13"
           }
         },
         "Q0": {
           "hide_name": 0,
           "bits": [ 39 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:665.12-665.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:380.12-380.14"
           }
         },
         "Q1": {
           "hide_name": 0,
           "bits": [ 40 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:666.12-666.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:381.12-381.14"
           }
         },
         "Q10": {
           "hide_name": 0,
           "bits": [ 49 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:675.12-675.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:390.12-390.15"
           }
         },
         "Q11": {
           "hide_name": 0,
           "bits": [ 50 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:676.12-676.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:391.12-391.15"
           }
         },
         "Q12": {
           "hide_name": 0,
           "bits": [ 51 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:677.12-677.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:392.12-392.15"
           }
         },
         "Q13": {
           "hide_name": 0,
           "bits": [ 52 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:678.12-678.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:393.12-393.15"
           }
         },
         "Q14": {
           "hide_name": 0,
           "bits": [ 53 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:679.12-679.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:394.12-394.15"
           }
         },
         "Q15": {
           "hide_name": 0,
           "bits": [ 54 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:680.12-680.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:395.12-395.15"
           }
         },
         "Q16": {
           "hide_name": 0,
           "bits": [ 55 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:681.12-681.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:396.12-396.15"
           }
         },
         "Q17": {
           "hide_name": 0,
           "bits": [ 56 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:682.12-682.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:397.12-397.15"
           }
         },
         "Q18": {
           "hide_name": 0,
           "bits": [ 57 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:683.12-683.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:398.12-398.15"
           }
         },
         "Q19": {
           "hide_name": 0,
           "bits": [ 58 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:684.12-684.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:399.12-399.15"
           }
         },
         "Q2": {
           "hide_name": 0,
           "bits": [ 41 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:667.12-667.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:382.12-382.14"
           }
         },
         "Q3": {
           "hide_name": 0,
           "bits": [ 42 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:668.12-668.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:383.12-383.14"
           }
         },
         "Q4": {
           "hide_name": 0,
           "bits": [ 43 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:669.12-669.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:384.12-384.14"
           }
         },
         "Q5": {
           "hide_name": 0,
           "bits": [ 44 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:670.12-670.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:385.12-385.14"
           }
         },
         "Q6": {
           "hide_name": 0,
           "bits": [ 45 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:671.12-671.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:386.12-386.14"
           }
         },
         "Q7": {
           "hide_name": 0,
           "bits": [ 46 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:672.12-672.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:387.12-387.14"
           }
         },
         "Q8": {
           "hide_name": 0,
           "bits": [ 47 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:673.12-673.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:388.12-388.14"
           }
         },
         "Q9": {
           "hide_name": 0,
           "bits": [ 48 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:674.12-674.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:389.12-389.14"
           }
         },
         "clr": {
           "hide_name": 0,
           "bits": [ 38 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:663.11-663.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:378.11-378.14"
           }
         }
       }
@@ -4937,7 +4879,7 @@
         "keep": "00000000000000000000000000000001",
         "blackbox": "00000000000000000000000000000001",
         "cells_not_processed": "00000000000000000000000000000001",
-        "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:209.1-313.10"
+        "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:406.1-510.10"
       },
       "ports": {
         "REQ": {
@@ -5332,672 +5274,672 @@
           "hide_name": 0,
           "bits": [ 8 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:218.12-218.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:415.12-415.17"
           }
         },
         "ADDR1": {
           "hide_name": 0,
           "bits": [ 9 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:219.12-219.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:416.12-416.17"
           }
         },
         "ADDR10": {
           "hide_name": 0,
           "bits": [ 18 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:228.12-228.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:425.12-425.18"
           }
         },
         "ADDR11": {
           "hide_name": 0,
           "bits": [ 19 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:229.12-229.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:426.12-426.18"
           }
         },
         "ADDR12": {
           "hide_name": 0,
           "bits": [ 20 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:230.12-230.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:427.12-427.18"
           }
         },
         "ADDR13": {
           "hide_name": 0,
           "bits": [ 21 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:231.12-231.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:428.12-428.18"
           }
         },
         "ADDR14": {
           "hide_name": 0,
           "bits": [ 22 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:232.12-232.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:429.12-429.18"
           }
         },
         "ADDR15": {
           "hide_name": 0,
           "bits": [ 23 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:233.12-233.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:430.12-430.18"
           }
         },
         "ADDR16": {
           "hide_name": 0,
           "bits": [ 24 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:234.12-234.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:431.12-431.18"
           }
         },
         "ADDR17": {
           "hide_name": 0,
           "bits": [ 25 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:235.12-235.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:432.12-432.18"
           }
         },
         "ADDR18": {
           "hide_name": 0,
           "bits": [ 26 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:236.12-236.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:433.12-433.18"
           }
         },
         "ADDR19": {
           "hide_name": 0,
           "bits": [ 27 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:237.12-237.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:434.12-434.18"
           }
         },
         "ADDR2": {
           "hide_name": 0,
           "bits": [ 10 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:220.12-220.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:417.12-417.17"
           }
         },
         "ADDR20": {
           "hide_name": 0,
           "bits": [ 28 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:238.12-238.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:435.12-435.18"
           }
         },
         "ADDR21": {
           "hide_name": 0,
           "bits": [ 29 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:239.12-239.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:436.12-436.18"
           }
         },
         "ADDR22": {
           "hide_name": 0,
           "bits": [ 30 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:240.12-240.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:437.12-437.18"
           }
         },
         "ADDR23": {
           "hide_name": 0,
           "bits": [ 31 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:241.12-241.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:438.12-438.18"
           }
         },
         "ADDR3": {
           "hide_name": 0,
           "bits": [ 11 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:221.12-221.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:418.12-418.17"
           }
         },
         "ADDR4": {
           "hide_name": 0,
           "bits": [ 12 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:222.12-222.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:419.12-419.17"
           }
         },
         "ADDR5": {
           "hide_name": 0,
           "bits": [ 13 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:223.12-223.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:420.12-420.17"
           }
         },
         "ADDR6": {
           "hide_name": 0,
           "bits": [ 14 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:224.12-224.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:421.12-421.17"
           }
         },
         "ADDR7": {
           "hide_name": 0,
           "bits": [ 15 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:225.12-225.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:422.12-422.17"
           }
         },
         "ADDR8": {
           "hide_name": 0,
           "bits": [ 16 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:226.12-226.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:423.12-423.17"
           }
         },
         "ADDR9": {
           "hide_name": 0,
           "bits": [ 17 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:227.12-227.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:424.12-424.17"
           }
         },
         "BE0": {
           "hide_name": 0,
           "bits": [ 4 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:213.12-213.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:410.12-410.15"
           }
         },
         "BE1": {
           "hide_name": 0,
           "bits": [ 5 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:214.12-214.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:411.12-411.15"
           }
         },
         "BE2": {
           "hide_name": 0,
           "bits": [ 6 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:215.12-215.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:412.12-412.15"
           }
         },
         "BE3": {
           "hide_name": 0,
           "bits": [ 7 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:216.12-216.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:413.12-413.15"
           }
         },
         "GNT": {
           "hide_name": 0,
           "bits": [ 64 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:276.12-276.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:473.12-473.15"
           }
         },
         "RDATA0": {
           "hide_name": 0,
           "bits": [ 66 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:279.12-279.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:476.12-476.18"
           }
         },
         "RDATA1": {
           "hide_name": 0,
           "bits": [ 67 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:280.12-280.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:477.12-477.18"
           }
         },
         "RDATA10": {
           "hide_name": 0,
           "bits": [ 76 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:289.12-289.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:486.12-486.19"
           }
         },
         "RDATA11": {
           "hide_name": 0,
           "bits": [ 77 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:290.12-290.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:487.12-487.19"
           }
         },
         "RDATA12": {
           "hide_name": 0,
           "bits": [ 78 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:291.12-291.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:488.12-488.19"
           }
         },
         "RDATA13": {
           "hide_name": 0,
           "bits": [ 79 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:292.12-292.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:489.12-489.19"
           }
         },
         "RDATA14": {
           "hide_name": 0,
           "bits": [ 80 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:293.12-293.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:490.12-490.19"
           }
         },
         "RDATA15": {
           "hide_name": 0,
           "bits": [ 81 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:294.12-294.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:491.12-491.19"
           }
         },
         "RDATA16": {
           "hide_name": 0,
           "bits": [ 82 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:295.12-295.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:492.12-492.19"
           }
         },
         "RDATA17": {
           "hide_name": 0,
           "bits": [ 83 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:296.12-296.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:493.12-493.19"
           }
         },
         "RDATA18": {
           "hide_name": 0,
           "bits": [ 84 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:297.12-297.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:494.12-494.19"
           }
         },
         "RDATA19": {
           "hide_name": 0,
           "bits": [ 85 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:298.12-298.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:495.12-495.19"
           }
         },
         "RDATA2": {
           "hide_name": 0,
           "bits": [ 68 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:281.12-281.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:478.12-478.18"
           }
         },
         "RDATA20": {
           "hide_name": 0,
           "bits": [ 86 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:299.12-299.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:496.12-496.19"
           }
         },
         "RDATA21": {
           "hide_name": 0,
           "bits": [ 87 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:300.12-300.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:497.12-497.19"
           }
         },
         "RDATA22": {
           "hide_name": 0,
           "bits": [ 88 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:301.12-301.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:498.12-498.19"
           }
         },
         "RDATA23": {
           "hide_name": 0,
           "bits": [ 89 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:302.12-302.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:499.12-499.19"
           }
         },
         "RDATA24": {
           "hide_name": 0,
           "bits": [ 90 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:303.12-303.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:500.12-500.19"
           }
         },
         "RDATA25": {
           "hide_name": 0,
           "bits": [ 91 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:304.12-304.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:501.12-501.19"
           }
         },
         "RDATA26": {
           "hide_name": 0,
           "bits": [ 92 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:305.12-305.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:502.12-502.19"
           }
         },
         "RDATA27": {
           "hide_name": 0,
           "bits": [ 93 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:306.12-306.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:503.12-503.19"
           }
         },
         "RDATA28": {
           "hide_name": 0,
           "bits": [ 94 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:307.12-307.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:504.12-504.19"
           }
         },
         "RDATA29": {
           "hide_name": 0,
           "bits": [ 95 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:308.12-308.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:505.12-505.19"
           }
         },
         "RDATA3": {
           "hide_name": 0,
           "bits": [ 69 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:282.12-282.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:479.12-479.18"
           }
         },
         "RDATA30": {
           "hide_name": 0,
           "bits": [ 96 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:309.12-309.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:506.12-506.19"
           }
         },
         "RDATA31": {
           "hide_name": 0,
           "bits": [ 97 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:310.12-310.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:507.12-507.19"
           }
         },
         "RDATA4": {
           "hide_name": 0,
           "bits": [ 70 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:283.12-283.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:480.12-480.18"
           }
         },
         "RDATA5": {
           "hide_name": 0,
           "bits": [ 71 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:284.12-284.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:481.12-481.18"
           }
         },
         "RDATA6": {
           "hide_name": 0,
           "bits": [ 72 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:285.12-285.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:482.12-482.18"
           }
         },
         "RDATA7": {
           "hide_name": 0,
           "bits": [ 73 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:286.12-286.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:483.12-483.18"
           }
         },
         "RDATA8": {
           "hide_name": 0,
           "bits": [ 74 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:287.12-287.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:484.12-484.18"
           }
         },
         "RDATA9": {
           "hide_name": 0,
           "bits": [ 75 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:288.12-288.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:485.12-485.18"
           }
         },
         "REQ": {
           "hide_name": 0,
           "bits": [ 2 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:210.12-210.15"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:407.12-407.15"
           }
         },
         "RVALID": {
           "hide_name": 0,
           "bits": [ 65 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:277.12-277.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:474.12-474.18"
           }
         },
         "WDATA0": {
           "hide_name": 0,
           "bits": [ 32 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:243.12-243.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:440.12-440.18"
           }
         },
         "WDATA1": {
           "hide_name": 0,
           "bits": [ 33 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:244.12-244.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:441.12-441.18"
           }
         },
         "WDATA10": {
           "hide_name": 0,
           "bits": [ 42 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:253.12-253.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:450.12-450.19"
           }
         },
         "WDATA11": {
           "hide_name": 0,
           "bits": [ 43 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:254.12-254.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:451.12-451.19"
           }
         },
         "WDATA12": {
           "hide_name": 0,
           "bits": [ 44 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:255.12-255.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:452.12-452.19"
           }
         },
         "WDATA13": {
           "hide_name": 0,
           "bits": [ 45 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:256.12-256.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:453.12-453.19"
           }
         },
         "WDATA14": {
           "hide_name": 0,
           "bits": [ 46 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:257.12-257.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:454.12-454.19"
           }
         },
         "WDATA15": {
           "hide_name": 0,
           "bits": [ 47 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:258.12-258.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:455.12-455.19"
           }
         },
         "WDATA16": {
           "hide_name": 0,
           "bits": [ 48 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:259.12-259.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:456.12-456.19"
           }
         },
         "WDATA17": {
           "hide_name": 0,
           "bits": [ 49 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:260.12-260.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:457.12-457.19"
           }
         },
         "WDATA18": {
           "hide_name": 0,
           "bits": [ 50 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:261.12-261.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:458.12-458.19"
           }
         },
         "WDATA19": {
           "hide_name": 0,
           "bits": [ 51 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:262.12-262.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:459.12-459.19"
           }
         },
         "WDATA2": {
           "hide_name": 0,
           "bits": [ 34 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:245.12-245.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:442.12-442.18"
           }
         },
         "WDATA20": {
           "hide_name": 0,
           "bits": [ 52 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:263.12-263.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:460.12-460.19"
           }
         },
         "WDATA21": {
           "hide_name": 0,
           "bits": [ 53 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:264.12-264.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:461.12-461.19"
           }
         },
         "WDATA22": {
           "hide_name": 0,
           "bits": [ 54 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:265.12-265.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:462.12-462.19"
           }
         },
         "WDATA23": {
           "hide_name": 0,
           "bits": [ 55 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:266.12-266.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:463.12-463.19"
           }
         },
         "WDATA24": {
           "hide_name": 0,
           "bits": [ 56 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:267.12-267.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:464.12-464.19"
           }
         },
         "WDATA25": {
           "hide_name": 0,
           "bits": [ 57 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:268.12-268.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:465.12-465.19"
           }
         },
         "WDATA26": {
           "hide_name": 0,
           "bits": [ 58 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:269.12-269.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:466.12-466.19"
           }
         },
         "WDATA27": {
           "hide_name": 0,
           "bits": [ 59 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:270.12-270.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:467.12-467.19"
           }
         },
         "WDATA28": {
           "hide_name": 0,
           "bits": [ 60 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:271.12-271.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:468.12-468.19"
           }
         },
         "WDATA29": {
           "hide_name": 0,
           "bits": [ 61 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:272.12-272.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:469.12-469.19"
           }
         },
         "WDATA3": {
           "hide_name": 0,
           "bits": [ 35 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:246.12-246.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:443.12-443.18"
           }
         },
         "WDATA30": {
           "hide_name": 0,
           "bits": [ 62 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:273.12-273.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:470.12-470.19"
           }
         },
         "WDATA31": {
           "hide_name": 0,
           "bits": [ 63 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:274.12-274.19"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:471.12-471.19"
           }
         },
         "WDATA4": {
           "hide_name": 0,
           "bits": [ 36 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:247.12-247.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:444.12-444.18"
           }
         },
         "WDATA5": {
           "hide_name": 0,
           "bits": [ 37 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:248.12-248.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:445.12-445.18"
           }
         },
         "WDATA6": {
           "hide_name": 0,
           "bits": [ 38 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:249.12-249.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:446.12-446.18"
           }
         },
         "WDATA7": {
           "hide_name": 0,
           "bits": [ 39 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:250.12-250.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:447.12-447.18"
           }
         },
         "WDATA8": {
           "hide_name": 0,
           "bits": [ 40 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:251.12-251.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:448.12-448.18"
           }
         },
         "WDATA9": {
           "hide_name": 0,
           "bits": [ 41 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:252.12-252.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:449.12-449.18"
           }
         },
         "WE": {
           "hide_name": 0,
           "bits": [ 3 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:211.12-211.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:408.12-408.14"
           }
         }
       }
@@ -6403,86 +6345,6 @@
           "bits": [ 11 ],
           "attributes": {
             "src": "/nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/prims.v:315.9-315.13"
-          }
-        }
-      }
-    },
-    "WARMBOOT": {
-      "attributes": {
-        "keep": "00000000000000000000000000000001",
-        "blackbox": "00000000000000000000000000000001",
-        "cells_not_processed": "00000000000000000000000000000001",
-        "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:594.1-603.10"
-      },
-      "ports": {
-        "SLOT0": {
-          "direction": "input",
-          "bits": [ 2 ]
-        },
-        "SLOT1": {
-          "direction": "input",
-          "bits": [ 3 ]
-        },
-        "SLOT2": {
-          "direction": "input",
-          "bits": [ 4 ]
-        },
-        "SLOT3": {
-          "direction": "input",
-          "bits": [ 5 ]
-        },
-        "BOOT": {
-          "direction": "input",
-          "bits": [ 6 ]
-        },
-        "RESET": {
-          "direction": "output",
-          "bits": [ 7 ]
-        }
-      },
-      "cells": {
-      },
-      "netnames": {
-        "BOOT": {
-          "hide_name": 0,
-          "bits": [ 6 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:599.12-599.16"
-          }
-        },
-        "RESET": {
-          "hide_name": 0,
-          "bits": [ 7 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:600.12-600.17"
-          }
-        },
-        "SLOT0": {
-          "hide_name": 0,
-          "bits": [ 2 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:595.12-595.17"
-          }
-        },
-        "SLOT1": {
-          "hide_name": 0,
-          "bits": [ 3 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:596.12-596.17"
-          }
-        },
-        "SLOT2": {
-          "hide_name": 0,
-          "bits": [ 4 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:597.12-597.17"
-          }
-        },
-        "SLOT3": {
-          "hide_name": 0,
-          "bits": [ 5 ],
-          "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/extra_primitives.v:598.12-598.17"
           }
         }
       }

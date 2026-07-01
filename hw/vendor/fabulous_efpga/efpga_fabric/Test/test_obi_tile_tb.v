@@ -163,13 +163,17 @@ module test_obi_tile_tb;
         end
 
         // jtag_program();
+        SelfWriteStrobe <= 1'b0;
         for (i = 0; i < MAX_BITBYTES; i = i + 4) begin
+            // SelfWriteData <= {bitstream[i], bitstream[i+1], bitstream[i+2], bitstream[i+3]};
+            // repeat (2) @(posedge CLK);
+            // SelfWriteStrobe <= 1'b1;
+            // @(posedge CLK);
+            // SelfWriteStrobe <= 1'b0;
+            // repeat (2) @(posedge CLK);
+            @(negedge CLK);
             SelfWriteData <= {bitstream[i], bitstream[i+1], bitstream[i+2], bitstream[i+3]};
-            repeat (2) @(posedge CLK);
             SelfWriteStrobe <= 1'b1;
-            @(posedge CLK);
-            SelfWriteStrobe <= 1'b0;
-            repeat (2) @(posedge CLK);
         end
 `endif
         O_top = 28'b1111_1111_1111_1111_1111_1111_1111;

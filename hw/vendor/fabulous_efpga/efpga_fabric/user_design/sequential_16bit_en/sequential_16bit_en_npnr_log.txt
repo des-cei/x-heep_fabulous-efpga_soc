@@ -3,7 +3,7 @@ Info: Reading BELs file: /.FABulous/bel.v2.txt
 Info: Reading PIPs file: /.FABulous/pips.txt
 
 Info: No PCF file specified, skipping constraints application.
-Info: Checksum: 0xadd97c93
+Info: Checksum: 0x79e8658c
 
 Info: Device utilisation:
 Info: 	         FABULOUS_LC:      53/   1008     5%
@@ -20,6 +20,7 @@ Info: 	      OBI_PERIPHERAL:       0/      1     0%
 Info: 	         CVXIF_ISSUE:       0/      1     0%
 Info: 	     CVXIF_REGISTER2:       0/      1     0%
 Info: 	 CVXIF_COMMIT_RESULT:       0/      1     0%
+Info: 	             WIRE_IF:       0/      3     0%
 
 Info: Placed 28 cells based on constraints.
 Info: Creating initial analytic placement for 30 cells, random placement wirelen = 670.
@@ -100,17 +101,17 @@ Info: [ 68809,  70820) |
 Info: [ 70820,  72831) | 
 Info: [ 72831,  74842) | 
 Info: [ 74842,  76853) |************************** 
-Info: Checksum: 0x0aacaef1
+Info: Checksum: 0x27166789
 
 Info: Routing..
 Info: Setting up routing queue.
 Info: Routing 264 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:        532 |      258        274 |  258   274 |         0|       0.05       0.05|
+Info:        603 |      309        294 |  309   294 |         0|       0.05       0.05|
 Info: Routing complete.
 Info: Router1 time 0.05s
-Info: Checksum: 0x27905099
+Info: Checksum: 0xc88c1bbb
 
 Info: Critical path report for clock 'clk' (posedge -> posedge):
 Info:       type curr  total name
@@ -123,157 +124,157 @@ Info:      logic  1.00  5.90 Source $auto$alumacc.cc:512:replace_alu$49.slice[0]
 Info:    routing  0.40  6.30 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[1] (1,7) -> (1,7)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[1].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  6.50 Source $auto$alumacc.cc:512:replace_alu$49.slice[1].lut_i.Co
 Info:    routing  0.40  6.90 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[2] (1,7) -> (1,7)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[2].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  7.10 Source $auto$alumacc.cc:512:replace_alu$49.slice[2].lut_i.Co
 Info:    routing  0.40  7.50 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[3] (1,7) -> (1,7)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[3].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  7.70 Source $auto$alumacc.cc:512:replace_alu$49.slice[3].lut_i.Co
 Info:    routing  0.40  8.10 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[4] (1,7) -> (1,7)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[4].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  8.30 Source $auto$alumacc.cc:512:replace_alu$49.slice[4].lut_i.Co
 Info:    routing  0.40  8.70 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[5] (1,7) -> (1,7)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[5].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  8.90 Source $auto$alumacc.cc:512:replace_alu$49.slice[5].lut_i.Co
 Info:    routing  0.40  9.30 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[6] (1,7) -> (1,7)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[6].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  9.50 Source $auto$alumacc.cc:512:replace_alu$49.slice[6].lut_i.Co
 Info:    routing  1.20  10.70 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[7] (1,7) -> (1,6)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[7].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  10.90 Source $auto$alumacc.cc:512:replace_alu$49.slice[7].lut_i.Co
 Info:    routing  0.40  11.30 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[8] (1,6) -> (1,6)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[8].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  11.50 Source $auto$alumacc.cc:512:replace_alu$49.slice[8].lut_i.Co
 Info:    routing  0.40  11.90 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[9] (1,6) -> (1,6)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[9].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  12.10 Source $auto$alumacc.cc:512:replace_alu$49.slice[9].lut_i.Co
 Info:    routing  0.40  12.50 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[10] (1,6) -> (1,6)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[10].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  12.70 Source $auto$alumacc.cc:512:replace_alu$49.slice[10].lut_i.Co
 Info:    routing  0.40  13.10 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[11] (1,6) -> (1,6)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[11].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  13.30 Source $auto$alumacc.cc:512:replace_alu$49.slice[11].lut_i.Co
 Info:    routing  0.40  13.70 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[12] (1,6) -> (1,6)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[12].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  13.90 Source $auto$alumacc.cc:512:replace_alu$49.slice[12].lut_i.Co
 Info:    routing  0.40  14.30 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[13] (1,6) -> (1,6)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[13].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  14.50 Source $auto$alumacc.cc:512:replace_alu$49.slice[13].lut_i.Co
 Info:    routing  0.40  14.90 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[14] (1,6) -> (1,6)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[14].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  15.10 Source $auto$alumacc.cc:512:replace_alu$49.slice[14].lut_i.Co
 Info:    routing  1.20  16.30 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[15] (1,6) -> (1,5)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[15].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  16.50 Source $auto$alumacc.cc:512:replace_alu$49.slice[15].lut_i.Co
 Info:    routing  0.40  16.90 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[16] (1,5) -> (1,5)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[16].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  17.10 Source $auto$alumacc.cc:512:replace_alu$49.slice[16].lut_i.Co
 Info:    routing  0.40  17.50 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[17] (1,5) -> (1,5)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[17].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  17.70 Source $auto$alumacc.cc:512:replace_alu$49.slice[17].lut_i.Co
 Info:    routing  0.40  18.10 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[18] (1,5) -> (1,5)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[18].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  18.30 Source $auto$alumacc.cc:512:replace_alu$49.slice[18].lut_i.Co
 Info:    routing  0.40  18.70 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[19] (1,5) -> (1,5)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[19].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  18.90 Source $auto$alumacc.cc:512:replace_alu$49.slice[19].lut_i.Co
 Info:    routing  0.40  19.30 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[20] (1,5) -> (1,5)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[20].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  19.50 Source $auto$alumacc.cc:512:replace_alu$49.slice[20].lut_i.Co
 Info:    routing  0.40  19.90 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[21] (1,5) -> (1,5)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[21].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  20.10 Source $auto$alumacc.cc:512:replace_alu$49.slice[21].lut_i.Co
 Info:    routing  0.40  20.50 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[22] (1,5) -> (1,5)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[22].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  20.70 Source $auto$alumacc.cc:512:replace_alu$49.slice[22].lut_i.Co
 Info:    routing  1.20  21.90 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[23] (1,5) -> (1,4)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[23].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  22.10 Source $auto$alumacc.cc:512:replace_alu$49.slice[23].lut_i.Co
 Info:    routing  0.40  22.50 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[24] (1,4) -> (1,4)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[24].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  0.20  22.70 Source $auto$alumacc.cc:512:replace_alu$49.slice[24].lut_i.Co
 Info:    routing  0.40  23.10 Net $auto$alumacc.cc:512:replace_alu$49.CARRY[25] (1,4) -> (1,4)
 Info:                          Sink $auto$alumacc.cc:512:replace_alu$49.slice[25].lut_i.Ci
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
 Info:      logic  3.00  26.10 Source $auto$alumacc.cc:512:replace_alu$49.slice[25].lut_i.O
 Info:    routing  2.10  28.20 Net $auto$alumacc.cc:512:replace_alu$49.Y[25] (1,4) -> (1,4)
 Info:                          Sink $abc$724$auto$blifparse.cc:557:parse_blif$750.I1
 Info:                          Defined in:
-Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:11.24-11.34
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/sequential_16bit_en/sequential_16bit_en.v:9.25-9.35
 Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:22.25-22.26
 Info:      setup  2.50  30.70 Source $abc$724$auto$blifparse.cc:557:parse_blif$750.I1
 Info: 12.30 ns logic, 18.40 ns routing
@@ -300,8 +301,8 @@ Info: [ 68311,  69517) |*
 Info: [ 69517,  70723) |* 
 Info: [ 70723,  71929) | 
 Info: [ 71929,  73135) | 
-Info: [ 73135,  74341) |* 
-Info: [ 74341,  75547) |* 
-Info: [ 75547,  76753) |************************ 
+Info: [ 73135,  74341) | 
+Info: [ 74341,  75547) | 
+Info: [ 75547,  76753) |************************** 
 
 Info: Program finished normally.

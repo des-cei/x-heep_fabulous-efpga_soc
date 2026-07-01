@@ -125,7 +125,9 @@ tasks:
       - find {{.FAB_PROJ_ROOT}}/Tile/ -name '*.v' -type f -exec cp -n {} {{.FABRIC_FILES_DIR}}/ \;
       - find {{.FAB_PROJ_ROOT}}/Fabric/ -name '*.v' -type f -exec cp -n {} {{.FABRIC_FILES_DIR}}/ \;
       - find {{.FAB_PROJ_ROOT}}/Fabric/ -name '*.sv' -type f -exec cp -n {} {{.FABRIC_FILES_DIR}}/ \;
-      - sv2v --write=adjacent ./build/fabric_files/jtag_pkg.sv ./build/fabric_files/boundary_scan_reg.sv ./build/fabric_files/data_regs.sv ./build/fabric_files/instr_reg_dec.sv ./build/fabric_files/tap_controller.sv ./build/fabric_files/eFPGA_jtag.sv 
+      # - sv2v --write=adjacent ./build/fabric_files/jtag_pkg.sv ./build/fabric_files/boundary_scan_reg.sv ./build/fabric_files/data_regs.sv ./build/fabric_files/instr_reg_dec.sv ./build/fabric_files/tap_controller.sv ./build/fabric_files/eFPGA_jtag.sv 
+      # - rm -f ./build/fabric_files/jtag_pkg.sv ./build/fabric_files/boundary_scan_reg.sv ./build/fabric_files/data_regs.sv ./build/fabric_files/instr_reg_dec.sv ./build/fabric_files/tap_controller.sv ./build/fabric_files/eFPGA_jtag.sv 
+      - sv2v --write=adjacent ./build/fabric_files/*.sv
       - rm -f ./build/fabric_files/*.sv
       - rm -f ./build/fabric_files/*.pnl.v
       - rm -f ./build/fabric_files/*.nl.v

@@ -3,7 +3,7 @@ Info: Reading BELs file: /.FABulous/bel.v2.txt
 Info: Reading PIPs file: /.FABulous/pips.txt
 
 Info: No PCF file specified, skipping constraints application.
-Info: Checksum: 0x4aba6c35
+Info: Checksum: 0x434969cd
 
 Info: Device utilisation:
 Info: 	         FABULOUS_LC:      70/   1008     6%
@@ -20,6 +20,7 @@ Info: 	      OBI_PERIPHERAL:       1/      1   100%
 Info: 	         CVXIF_ISSUE:       0/      1     0%
 Info: 	     CVXIF_REGISTER2:       0/      1     0%
 Info: 	 CVXIF_COMMIT_RESULT:       0/      1     0%
+Info: 	             WIRE_IF:       0/      3     0%
 
 Info: Placed 28 cells based on constraints.
 Info: Creating initial analytic placement for 82 cells, random placement wirelen = 1532.
@@ -134,55 +135,55 @@ Info: [ 69649,  69950) |
 Info: [ 69950,  70251) | 
 Info: [ 70251,  70552) | 
 Info: [ 70552,  70853) |********************* 
-Info: Checksum: 0x73308b43
+Info: Checksum: 0x8689b553
 
 Info: Routing..
 Info: Setting up routing queue.
 Info: Routing 395 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:        593 |      160        433 |  160   433 |         0|       0.11       0.11|
+Info:        707 |      219        488 |  219   488 |         0|       0.13       0.13|
 Info: Routing complete.
-Info: Router1 time 0.11s
-Info: Checksum: 0x69059a22
+Info: Router1 time 0.13s
+Info: Checksum: 0xb312c90b
 
 Info: Critical path report for clock 'clk' (posedge -> posedge):
 Info:       type curr  total name
 Info:   clk-to-q  1.00  1.00 Source $abc$612$auto$blifparse.cc:557:parse_blif$617.Q
-Info:    routing  9.50  10.50 Net $abc$612$auto$mem.cc:1397:emulate_rden$386 (2,10) -> (3,14)
-Info:                          Sink $abc$612$auto$blifparse.cc:557:parse_blif$631.I2
-Info:      logic  3.00  13.50 Source $abc$612$auto$blifparse.cc:557:parse_blif$631.O
-Info:    routing  2.10  15.60 Net top_i.RDATA[13] (3,14) -> (3,14)
-Info:                          Sink $auto$ff.cc:337:slice$543.I0
+Info:    routing  11.10  12.10 Net $abc$612$auto$mem.cc:1397:emulate_rden$386 (2,10) -> (2,14)
+Info:                          Sink $abc$612$auto$blifparse.cc:557:parse_blif$628.I2
+Info:      logic  3.00  15.10 Source $abc$612$auto$blifparse.cc:557:parse_blif$628.O
+Info:    routing  2.10  17.20 Net top_i.RDATA[10] (2,14) -> (2,14)
+Info:                          Sink $auto$ff.cc:337:slice$540.I0
 Info:                          Defined in:
 Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/primitive_wrappers.v:253.19-253.24
-Info:      setup  2.50  18.10 Source $auto$ff.cc:337:slice$543.I0
-Info: 6.50 ns logic, 11.60 ns routing
+Info:      setup  2.50  19.70 Source $auto$ff.cc:337:slice$540.I0
+Info: 6.50 ns logic, 13.20 ns routing
 
-Info: Max frequency for clock 'clk': 55.25 MHz (PASS at 12.00 MHz)
+Info: Max frequency for clock 'clk': 50.76 MHz (PASS at 12.00 MHz)
 
 Info: Slack histogram:
 Info:  legend: * represents 1 endpoint(s)
 Info:          + represents [1,1) endpoint(s)
-Info: [ 65233,  65554) |* 
-Info: [ 65554,  65875) | 
-Info: [ 65875,  66196) |** 
-Info: [ 66196,  66517) | 
-Info: [ 66517,  66838) | 
-Info: [ 66838,  67159) | 
-Info: [ 67159,  67480) | 
-Info: [ 67480,  67801) |******** 
-Info: [ 67801,  68122) | 
-Info: [ 68122,  68443) |** 
-Info: [ 68443,  68764) | 
-Info: [ 68764,  69085) | 
-Info: [ 69085,  69406) |*** 
-Info: [ 69406,  69727) | 
-Info: [ 69727,  70048) |****** 
-Info: [ 70048,  70369) | 
-Info: [ 70369,  70690) | 
-Info: [ 70690,  71011) |******* 
-Info: [ 71011,  71332) | 
-Info: [ 71332,  71653) |*** 
+Info: [ 63633,  64034) |* 
+Info: [ 64034,  64435) |* 
+Info: [ 64435,  64836) | 
+Info: [ 64836,  65237) |* 
+Info: [ 65237,  65638) | 
+Info: [ 65638,  66039) |* 
+Info: [ 66039,  66440) | 
+Info: [ 66440,  66841) | 
+Info: [ 66841,  67242) | 
+Info: [ 67242,  67643) |********* 
+Info: [ 67643,  68044) | 
+Info: [ 68044,  68445) |** 
+Info: [ 68445,  68846) | 
+Info: [ 68846,  69247) |* 
+Info: [ 69247,  69648) | 
+Info: [ 69648,  70049) |****** 
+Info: [ 70049,  70450) | 
+Info: [ 70450,  70851) |******* 
+Info: [ 70851,  71252) | 
+Info: [ 71252,  71653) |*** 
 
 Info: Program finished normally.

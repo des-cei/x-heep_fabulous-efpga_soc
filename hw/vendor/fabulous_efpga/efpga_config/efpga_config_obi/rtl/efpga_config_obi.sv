@@ -28,21 +28,24 @@ module efpga_config_obi #(
     assign obi_rsp_o.rvalid = obi_rsp_o.gnt;
     assign obi_rsp_o.rdata  = '0;
 
-    // Assigning the outputs
-    always_ff @(posedge clk_i, negedge rst_ni) begin
-        if (!rst_ni) begin
-            cfg_strobe <= 1'b0;
-            fifo_pop   <= 1'b0;
-        end else begin
-            if (!fifo_empty && !cfg_strobe) begin
-                cfg_strobe <= 1'b1;
-                fifo_pop   <= 1'b1;
-            end else begin
-                cfg_strobe <= 1'b0;
-                fifo_pop   <= 1'b0;
-            end
-        end
-    end
+    // Pop whenever the fifo is not empty
+    assign cfg_strobe = !fifo_empty;
+    assign fifo_pop   = !fifo_empty;
+    // // Assigning the outputs
+    // always_ff @(posedge clk_i, negedge rst_ni) begin
+    //     if (!rst_ni) begin
+    //         cfg_strobe <= 1'b0;
+    //         fifo_pop   <= 1'b0;
+    //     end else begin
+    //         if (!fifo_empty && !cfg_strobe) begin
+    //             cfg_strobe <= 1'b1;
+    //             fifo_pop   <= 1'b1;
+    //         end else begin
+    //             cfg_strobe <= 1'b0;
+    //             fifo_pop   <= 1'b0;
+    //         end
+    //     end
+    // end
 
     // FIFO
     fifo_v3 #(

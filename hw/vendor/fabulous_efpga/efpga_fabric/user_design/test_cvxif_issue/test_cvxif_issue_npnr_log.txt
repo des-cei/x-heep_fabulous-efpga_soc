@@ -3,7 +3,7 @@ Info: Reading BELs file: /.FABulous/bel.v2.txt
 Info: Reading PIPs file: /.FABulous/pips.txt
 
 Info: No PCF file specified, skipping constraints application.
-Info: Checksum: 0xbc96176a
+Info: Checksum: 0xe7486683
 
 Info: Device utilisation:
 Info: 	         FABULOUS_LC:       7/   1008     0%
@@ -20,6 +20,7 @@ Info: 	      OBI_PERIPHERAL:       0/      1     0%
 Info: 	         CVXIF_ISSUE:       1/      1   100%
 Info: 	     CVXIF_REGISTER2:       0/      1     0%
 Info: 	 CVXIF_COMMIT_RESULT:       0/      1     0%
+Info: 	             WIRE_IF:       0/      3     0%
 
 Info: Placed 28 cells based on constraints.
 Info: Creating initial analytic placement for 8 cells, random placement wirelen = 439.
@@ -99,17 +100,17 @@ Info: [ 69349,  69725) |
 Info: [ 69725,  70101) | 
 Info: [ 70101,  70477) | 
 Info: [ 70477,  70853) |* 
-Info: Checksum: 0x94718bc0
+Info: Checksum: 0x8a354e92
 
 Info: Routing..
 Info: Setting up routing queue.
 Info: Routing 82 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:         84 |        2         82 |    2    82 |         0|       0.01       0.01|
+Info:         90 |        8         82 |    8    82 |         0|       0.01       0.01|
 Info: Routing complete.
 Info: Router1 time 0.01s
-Info: Checksum: 0x3f0ace8b
+Info: Checksum: 0xf0bf138e
 
 Info: Critical path report for clock 'clk' (posedge -> posedge):
 Info:       type curr  total name

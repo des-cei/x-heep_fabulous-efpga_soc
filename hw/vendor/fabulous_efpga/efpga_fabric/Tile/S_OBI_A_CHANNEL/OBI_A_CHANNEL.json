@@ -1,0 +1,164 @@
+{
+  "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+  "modules": {
+    "OBI_A_CHANNEL": {
+      "attributes": {
+        "top": 1,
+        "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:1.1-25.10"
+      },
+      "parameter_default_values": {
+        "NoConfigBits": 0
+      },
+      "ports": {
+        "REQ": {
+          "direction": "output",
+          "bits": [ 2 ]
+        },
+        "GNT": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "ADDR": {
+          "direction": "output",
+          "bits": [ 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 ]
+        },
+        "WE": {
+          "direction": "output",
+          "bits": [ 36 ]
+        },
+        "BE": {
+          "direction": "output",
+          "bits": [ 37, 38, 39, 40 ]
+        },
+        "WDATA": {
+          "direction": "output",
+          "bits": [ 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72 ]
+        },
+        "REQ_top": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "GNT_top": {
+          "direction": "output",
+          "bits": [ 3 ]
+        },
+        "ADDR_top": {
+          "direction": "input",
+          "bits": [ 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 ]
+        },
+        "WE_top": {
+          "direction": "input",
+          "bits": [ 36 ]
+        },
+        "BE_top": {
+          "direction": "input",
+          "bits": [ 37, 38, 39, 40 ]
+        },
+        "WDATA_top": {
+          "direction": "input",
+          "bits": [ 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72 ]
+        }
+      },
+      "cells": {
+      },
+      "netnames": {
+        "ADDR": {
+          "hide_name": 0,
+          "bits": [ 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 ],
+          "attributes": {
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:4.19-4.23"
+          }
+        },
+        "ADDR_top": {
+          "hide_name": 0,
+          "bits": [ 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35 ],
+          "attributes": {
+            "EXTERNAL": 1,
+            "FABulous": 1,
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:12.43-12.51"
+          }
+        },
+        "BE": {
+          "hide_name": 0,
+          "bits": [ 37, 38, 39, 40 ],
+          "attributes": {
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:6.19-6.21"
+          }
+        },
+        "BE_top": {
+          "hide_name": 0,
+          "bits": [ 37, 38, 39, 40 ],
+          "attributes": {
+            "EXTERNAL": 1,
+            "FABulous": 1,
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:14.43-14.49"
+          }
+        },
+        "GNT": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:3.19-3.22"
+          }
+        },
+        "GNT_top": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "EXTERNAL": 1,
+            "FABulous": 1,
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:11.43-11.50"
+          }
+        },
+        "REQ": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:2.19-2.22"
+          }
+        },
+        "REQ_top": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "EXTERNAL": 1,
+            "FABulous": 1,
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:10.43-10.50"
+          }
+        },
+        "WDATA": {
+          "hide_name": 0,
+          "bits": [ 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72 ],
+          "attributes": {
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:7.19-7.24"
+          }
+        },
+        "WDATA_top": {
+          "hide_name": 0,
+          "bits": [ 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72 ],
+          "attributes": {
+            "EXTERNAL": 1,
+            "FABulous": 1,
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:15.43-15.52"
+          }
+        },
+        "WE": {
+          "hide_name": 0,
+          "bits": [ 36 ],
+          "attributes": {
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:5.19-5.21"
+          }
+        },
+        "WE_top": {
+          "hide_name": 0,
+          "bits": [ 36 ],
+          "attributes": {
+            "EXTERNAL": 1,
+            "FABulous": 1,
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/S_OBI_A_CHANNEL/S_OBI_A_CHANNEL_left/../OBI_A_CHANNEL.v:13.43-13.49"
+          }
+        }
+      }
+    }
+  }
+}

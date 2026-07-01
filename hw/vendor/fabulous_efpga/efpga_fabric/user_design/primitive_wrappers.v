@@ -247,7 +247,7 @@ module OBI_PERIPHERAL_wrapper (
     output [3: 0] BE,
     output [23:0] ADDR,
     output [31:0] WDATA,
-    
+
     input         GNT,
     input         RVALID,
     input  [31:0] RDATA
@@ -286,7 +286,7 @@ module OBI_PERIPHERAL_wrapper (
         .ADDR21    (ADDR[21]),
         .ADDR22    (ADDR[22]),
         .ADDR23    (ADDR[23]),
-        
+
         .WDATA0    (WDATA[0]),
         .WDATA1    (WDATA[1]),
         .WDATA2    (WDATA[2]),
@@ -355,6 +355,128 @@ module OBI_PERIPHERAL_wrapper (
         .RDATA29    (RDATA[29]),
         .RDATA30    (RDATA[30]),
         .RDATA31    (RDATA[31])
+    );
+
+endmodule
+
+module WIRE_IF_wrapper (
+    output [31:0] INA,
+    output [ 7:0] INB,
+    output [ 7:0] INC,
+    output [ 3:0] IND,
+
+    input  [31:0] OUTA,
+    input  [ 7:0] OUTB,
+    input  [ 7:0] OUTC,
+    input  [ 3:0] OUTD
+);
+
+    WIRE_IF WIRE_IF_inst (
+        .INA0(INA[0]),
+        .INA1(INA[1]),
+        .INA2(INA[2]),
+        .INA3(INA[3]),
+        .INA4(INA[4]),
+        .INA5(INA[5]),
+        .INA6(INA[6]),
+        .INA7(INA[7]),
+        .INA8(INA[8]),
+        .INA9(INA[9]),
+        .INA10(INA[10]),
+        .INA11(INA[11]),
+        .INA12(INA[12]),
+        .INA13(INA[13]),
+        .INA14(INA[14]),
+        .INA15(INA[15]),
+        .INA16(INA[16]),
+        .INA17(INA[17]),
+        .INA18(INA[18]),
+        .INA19(INA[19]),
+        .INA20(INA[20]),
+        .INA21(INA[21]),
+        .INA22(INA[22]),
+        .INA23(INA[23]),
+        .INA24(INA[24]),
+        .INA25(INA[25]),
+        .INA26(INA[26]),
+        .INA27(INA[27]),
+        .INA28(INA[28]),
+        .INA29(INA[29]),
+        .INA30(INA[30]),
+        .INA31(INA[31]),
+        .INB0(INB[0]),
+        .INB1(INB[1]),
+        .INB2(INB[2]),
+        .INB3(INB[3]),
+        .INB4(INB[4]),
+        .INB5(INB[5]),
+        .INB6(INB[6]),
+        .INB7(INB[7]),
+        .INC0(INC[0]),
+        .INC1(INC[1]),
+        .INC2(INC[2]),
+        .INC3(INC[3]),
+        .INC4(INC[4]),
+        .INC5(INC[5]),
+        .INC6(INC[6]),
+        .INC7(INC[7]),
+        .IND0(IND[0]),
+        .IND1(IND[1]),
+        .IND2(IND[2]),
+        .IND3(IND[3]),
+
+        .OUTA0(OUTA[0]),
+        .OUTA1(OUTA[1]),
+        .OUTA2(OUTA[2]),
+        .OUTA3(OUTA[3]),
+        .OUTA4(OUTA[4]),
+        .OUTA5(OUTA[5]),
+        .OUTA6(OUTA[6]),
+        .OUTA7(OUTA[7]),
+        .OUTA8(OUTA[8]),
+        .OUTA9(OUTA[9]),
+        .OUTA10(OUTA[10]),
+        .OUTA11(OUTA[11]),
+        .OUTA12(OUTA[12]),
+        .OUTA13(OUTA[13]),
+        .OUTA14(OUTA[14]),
+        .OUTA15(OUTA[15]),
+        .OUTA16(OUTA[16]),
+        .OUTA17(OUTA[17]),
+        .OUTA18(OUTA[18]),
+        .OUTA19(OUTA[19]),
+        .OUTA20(OUTA[20]),
+        .OUTA21(OUTA[21]),
+        .OUTA22(OUTA[22]),
+        .OUTA23(OUTA[23]),
+        .OUTA24(OUTA[24]),
+        .OUTA25(OUTA[25]),
+        .OUTA26(OUTA[26]),
+        .OUTA27(OUTA[27]),
+        .OUTA28(OUTA[28]),
+        .OUTA29(OUTA[29]),
+        .OUTA30(OUTA[30]),
+        .OUTA31(OUTA[31]),
+        .OUTB0(OUTB[0]),
+        .OUTB1(OUTB[1]),
+        .OUTB2(OUTB[2]),
+        .OUTB3(OUTB[3]),
+        .OUTB4(OUTB[4]),
+        .OUTB5(OUTB[5]),
+        .OUTB6(OUTB[6]),
+        .OUTB7(OUTB[7]),
+        .OUTC0(OUTC[0]),
+        .OUTC1(OUTC[1]),
+        .OUTC2(OUTC[2]),
+        .OUTC3(OUTC[3]),
+        .OUTC4(OUTC[4]),
+        .OUTC5(OUTC[5]),
+        .OUTC6(OUTC[6]),
+        .OUTC7(OUTC[7]),
+        .OUTD0(OUTD[0]),
+        .OUTD1(OUTD[1]),
+        .OUTD2(OUTD[2]),
+        .OUTD3(OUTD[3])
     );
 
 endmodule
@@ -701,7 +823,7 @@ module MULADD_wrapper #(
     input [7:0] B,
     input [19:0] C,
     input clr,
-    
+
     output [19:0] Q
 );
 
@@ -709,7 +831,7 @@ module MULADD_wrapper #(
         .A_reg  (A_reg),
         .B_reg  (B_reg),
         .C_reg  (C_reg),
-        
+
         .signExtension  (signExtension),
         .ACC            (ACC),
         .ACCout         (ACCout)
@@ -731,7 +853,7 @@ module MULADD_wrapper #(
         .B5 (B[5]),
         .B6 (B[6]),
         .B7 (B[7]),
-        
+
         .C0 (C[0]),
         .C1 (C[1]),
         .C2 (C[2]),
@@ -752,9 +874,9 @@ module MULADD_wrapper #(
         .C17 (C[17]),
         .C18 (C[18]),
         .C19 (C[19]),
-        
+
         .clr (clr),
-        
+
         .Q0 (Q[0]),
         .Q1 (Q[1]),
         .Q2 (Q[2]),
@@ -778,3 +900,138 @@ module MULADD_wrapper #(
     );
 
 endmodule
+
+
+// module OBI_A_CHANNEL_wrapper (
+//     output        REQ,
+//     output        WE,
+//     output [ 3:0] BE,
+//     output [31:0] ADDR,
+//     output [31:0] WDATA,
+//     input         GNT
+// );
+//
+//     OBI_A_CHANNEL OBI_A_CHANNEL_inst (
+//         .REQ(REQ),
+//         .WE(WE),
+//
+//         .BE0(BE[0]),
+//         .BE1(BE[1]),
+//         .BE2(BE[2]),
+//         .BE3(BE[3]),
+//
+//         .ADDR0(ADDR[0]),
+//         .ADDR1(ADDR[1]),
+//         .ADDR2(ADDR[2]),
+//         .ADDR3(ADDR[3]),
+//         .ADDR4(ADDR[4]),
+//         .ADDR5(ADDR[5]),
+//         .ADDR6(ADDR[6]),
+//         .ADDR7(ADDR[7]),
+//         .ADDR8(ADDR[8]),
+//         .ADDR9(ADDR[9]),
+//         .ADDR10(ADDR[10]),
+//         .ADDR11(ADDR[11]),
+//         .ADDR12(ADDR[12]),
+//         .ADDR13(ADDR[13]),
+//         .ADDR14(ADDR[14]),
+//         .ADDR15(ADDR[15]),
+//         .ADDR16(ADDR[16]),
+//         .ADDR17(ADDR[17]),
+//         .ADDR18(ADDR[18]),
+//         .ADDR19(ADDR[19]),
+//         .ADDR20(ADDR[20]),
+//         .ADDR21(ADDR[21]),
+//         .ADDR22(ADDR[22]),
+//         .ADDR23(ADDR[23]),
+//         .ADDR24(ADDR[24]),
+//         .ADDR25(ADDR[25]),
+//         .ADDR26(ADDR[26]),
+//         .ADDR27(ADDR[27]),
+//         .ADDR28(ADDR[28]),
+//         .ADDR29(ADDR[29]),
+//         .ADDR30(ADDR[30]),
+//         .ADDR31(ADDR[31]),
+//
+//         .WDATA0(WDATA[0]),
+//         .WDATA1(WDATA[1]),
+//         .WDATA2(WDATA[2]),
+//         .WDATA3(WDATA[3]),
+//         .WDATA4(WDATA[4]),
+//         .WDATA5(WDATA[5]),
+//         .WDATA6(WDATA[6]),
+//         .WDATA7(WDATA[7]),
+//         .WDATA8(WDATA[8]),
+//         .WDATA9(WDATA[9]),
+//         .WDATA10(WDATA[10]),
+//         .WDATA11(WDATA[11]),
+//         .WDATA12(WDATA[12]),
+//         .WDATA13(WDATA[13]),
+//         .WDATA14(WDATA[14]),
+//         .WDATA15(WDATA[15]),
+//         .WDATA16(WDATA[16]),
+//         .WDATA17(WDATA[17]),
+//         .WDATA18(WDATA[18]),
+//         .WDATA19(WDATA[19]),
+//         .WDATA20(WDATA[20]),
+//         .WDATA21(WDATA[21]),
+//         .WDATA22(WDATA[22]),
+//         .WDATA23(WDATA[23]),
+//         .WDATA24(WDATA[24]),
+//         .WDATA25(WDATA[25]),
+//         .WDATA26(WDATA[26]),
+//         .WDATA27(WDATA[27]),
+//         .WDATA28(WDATA[28]),
+//         .WDATA29(WDATA[29]),
+//         .WDATA30(WDATA[30]),
+//         .WDATA31(WDATA[31]),
+//
+//         .GNT(GNT)
+//     );
+//
+// endmodule
+//
+// module OBI_R_CHANNEL_wrapper (
+//     input  RVALID,
+//     input [31:0] RDATA
+// );
+//
+//     OBI_R_CHANNEL OBI_R_CHANNEL_inst (
+//         .RVALID(RVALID),
+//
+//         .RDATA0(RDATA[0]),
+//         .RDATA1(RDATA[1]),
+//         .RDATA2(RDATA[2]),
+//         .RDATA3(RDATA[3]),
+//         .RDATA4(RDATA[4]),
+//         .RDATA5(RDATA[5]),
+//         .RDATA6(RDATA[6]),
+//         .RDATA7(RDATA[7]),
+//         .RDATA8(RDATA[8]),
+//         .RDATA9(RDATA[9]),
+//         .RDATA10(RDATA[10]),
+//         .RDATA11(RDATA[11]),
+//         .RDATA12(RDATA[12]),
+//         .RDATA13(RDATA[13]),
+//         .RDATA14(RDATA[14]),
+//         .RDATA15(RDATA[15]),
+//         .RDATA16(RDATA[16]),
+//         .RDATA17(RDATA[17]),
+//         .RDATA18(RDATA[18]),
+//         .RDATA19(RDATA[19]),
+//         .RDATA20(RDATA[20]),
+//         .RDATA21(RDATA[21]),
+//         .RDATA22(RDATA[22]),
+//         .RDATA23(RDATA[23]),
+//         .RDATA24(RDATA[24]),
+//         .RDATA25(RDATA[25]),
+//         .RDATA26(RDATA[26]),
+//         .RDATA27(RDATA[27]),
+//         .RDATA28(RDATA[28]),
+//         .RDATA29(RDATA[29]),
+//         .RDATA30(RDATA[30]),
+//         .RDATA31(RDATA[31])
+//     );
+//
+// endmodule
+//
