@@ -1,0 +1,338 @@
+Info: Detected FABulous 2.0 format project.
+Info: Reading BELs file: /.FABulous/bel.v2.txt
+Info: Reading PIPs file: /.FABulous/pips.txt
+
+Info: No PCF file specified, skipping constraints application.
+Info: Checksum: 0xb511cdc2
+
+Info: Device utilisation:
+Info: 	         FABULOUS_LC:      65/   1120     5%
+Info: 	IO_1_bidirectional_frame_config_pass:      28/     28   100%
+Info: 	        RegFile_32x4:       0/     14     0%
+Info: 	              MULADD:       0/      7     0%
+Info: 	        Global_Clock:       1/      1   100%
+Info: 	       FABULOUS_MUX2:       0/    560     0%
+Info: 	       FABULOUS_MUX4:       0/    280     0%
+Info: 	       FABULOUS_MUX8:       0/    140     0%
+Info: 	       Config_access:       0/     28     0%
+Info: 	    IHP_SRAM_1024x32:       0/      7     0%
+Info: 	           OBI_SLAVE:       1/      1   100%
+Info: 	         CVXIF_ISSUE:       0/      1     0%
+Info: 	     CVXIF_REGISTER2:       0/      1     0%
+Info: 	 CVXIF_COMMIT_RESULT:       0/      1     0%
+Info: 	          OBI_MASTER:       0/      1     0%
+
+Info: Placed 28 cells based on constraints.
+Info: Creating initial analytic placement for 37 cells, random placement wirelen = 1058.
+Info:     at initial placer iter 0, wirelen = 146
+Info:     at initial placer iter 1, wirelen = 146
+Info:     at initial placer iter 2, wirelen = 146
+Info:     at initial placer iter 3, wirelen = 146
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type _CONST1_DRV: wirelen solved = 146, spread = 146, legal = 146; time = 0.00s
+Info:     at iteration #1, type OBI_SLAVE: wirelen solved = 170, spread = 170, legal = 620; time = 0.00s
+Info:     at iteration #1, type Global_Clock: wirelen solved = 620, spread = 620, legal = 620; time = 0.00s
+Info:     at iteration #1, type _CONST0_DRV: wirelen solved = 620, spread = 620, legal = 620; time = 0.00s
+Info:     at iteration #1, type FABULOUS_LC: wirelen solved = 386, spread = 386, legal = 467; time = 0.00s
+Info:     at iteration #1, type ALL: wirelen solved = 146, spread = 322, legal = 695; time = 0.00s
+Info:     at iteration #2, type _CONST1_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #2, type OBI_SLAVE: wirelen solved = 336, spread = 336, legal = 695; time = 0.00s
+Info:     at iteration #2, type Global_Clock: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #2, type _CONST0_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #2, type FABULOUS_LC: wirelen solved = 384, spread = 384, legal = 491; time = 0.00s
+Info:     at iteration #2, type ALL: wirelen solved = 149, spread = 322, legal = 695; time = 0.00s
+Info:     at iteration #3, type _CONST1_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #3, type OBI_SLAVE: wirelen solved = 336, spread = 336, legal = 695; time = 0.00s
+Info:     at iteration #3, type Global_Clock: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #3, type _CONST0_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #3, type FABULOUS_LC: wirelen solved = 383, spread = 383, legal = 485; time = 0.00s
+Info:     at iteration #3, type ALL: wirelen solved = 152, spread = 322, legal = 695; time = 0.00s
+Info:     at iteration #4, type _CONST1_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #4, type OBI_SLAVE: wirelen solved = 336, spread = 336, legal = 695; time = 0.00s
+Info:     at iteration #4, type Global_Clock: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #4, type _CONST0_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #4, type FABULOUS_LC: wirelen solved = 375, spread = 375, legal = 475; time = 0.00s
+Info:     at iteration #4, type ALL: wirelen solved = 158, spread = 322, legal = 695; time = 0.00s
+Info:     at iteration #5, type _CONST1_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #5, type OBI_SLAVE: wirelen solved = 336, spread = 336, legal = 695; time = 0.00s
+Info:     at iteration #5, type Global_Clock: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #5, type _CONST0_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #5, type FABULOUS_LC: wirelen solved = 361, spread = 361, legal = 477; time = 0.00s
+Info:     at iteration #5, type ALL: wirelen solved = 157, spread = 321, legal = 695; time = 0.00s
+Info:     at iteration #6, type _CONST1_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #6, type OBI_SLAVE: wirelen solved = 336, spread = 336, legal = 695; time = 0.00s
+Info:     at iteration #6, type Global_Clock: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #6, type _CONST0_DRV: wirelen solved = 695, spread = 695, legal = 695; time = 0.00s
+Info:     at iteration #6, type FABULOUS_LC: wirelen solved = 365, spread = 365, legal = 461; time = 0.00s
+Info:     at iteration #6, type ALL: wirelen solved = 151, spread = 327, legal = 728; time = 0.00s
+Info: HeAP Placer Time: 0.01s
+Info:   of which solving equations: 0.01s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 162, wirelen = 695
+Info:   at iteration #5: temp = 0.000000, timing cost = 109, wirelen = 628
+Info:   at iteration #7: temp = 0.000000, timing cost = 108, wirelen = 626 
+Info: SA placement time 0.00s
+
+Info: Max frequency for clock 'clk': 18.87 MHz (PASS at 12.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 30333,  32059) |* 
+Info: [ 32059,  33785) |* 
+Info: [ 33785,  35511) |*** 
+Info: [ 35511,  37237) |** 
+Info: [ 37237,  38963) |** 
+Info: [ 38963,  40689) | 
+Info: [ 40689,  42415) | 
+Info: [ 42415,  44141) |*** 
+Info: [ 44141,  45867) |** 
+Info: [ 45867,  47593) |*** 
+Info: [ 47593,  49319) | 
+Info: [ 49319,  51045) | 
+Info: [ 51045,  52771) |*** 
+Info: [ 52771,  54497) |** 
+Info: [ 54497,  56223) |*** 
+Info: [ 56223,  57949) | 
+Info: [ 57949,  59675) | 
+Info: [ 59675,  61401) |*** 
+Info: [ 61401,  63127) |** 
+Info: [ 63127,  64853) |** 
+Info: Checksum: 0x69355587
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 256 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:        402 |      126        276 |  126   276 |         0|       0.06       0.06|
+Info: Routing complete.
+Info: Router1 time 0.06s
+Info: Checksum: 0xd30de131
+
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  1.00  1.00 Source $abc$751$auto$blifparse.cc:557:parse_blif$753.Q
+Info:    routing  4.70  5.70 Net top_i.RDATA[1] (2,8) -> (1,8)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[1].lut_i.I2
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/primitive_wrappers.v:371.19-371.24
+Info:      logic  1.00  6.70 Source $auto$alumacc.cc:512:replace_alu$46.slice[1].lut_i.Co
+Info:    routing  0.40  7.10 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[2] (1,8) -> (1,8)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[2].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  7.30 Source $auto$alumacc.cc:512:replace_alu$46.slice[2].lut_i.Co
+Info:    routing  0.40  7.70 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[3] (1,8) -> (1,8)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[3].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  7.90 Source $auto$alumacc.cc:512:replace_alu$46.slice[3].lut_i.Co
+Info:    routing  0.40  8.30 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[4] (1,8) -> (1,8)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[4].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  8.50 Source $auto$alumacc.cc:512:replace_alu$46.slice[4].lut_i.Co
+Info:    routing  0.40  8.90 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[5] (1,8) -> (1,8)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[5].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  9.10 Source $auto$alumacc.cc:512:replace_alu$46.slice[5].lut_i.Co
+Info:    routing  0.40  9.50 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[6] (1,8) -> (1,8)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[6].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  9.70 Source $auto$alumacc.cc:512:replace_alu$46.slice[6].lut_i.Co
+Info:    routing  1.20  10.90 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[7] (1,8) -> (1,7)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[7].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  11.10 Source $auto$alumacc.cc:512:replace_alu$46.slice[7].lut_i.Co
+Info:    routing  0.40  11.50 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[8] (1,7) -> (1,7)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[8].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  11.70 Source $auto$alumacc.cc:512:replace_alu$46.slice[8].lut_i.Co
+Info:    routing  0.40  12.10 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[9] (1,7) -> (1,7)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[9].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  12.30 Source $auto$alumacc.cc:512:replace_alu$46.slice[9].lut_i.Co
+Info:    routing  0.40  12.70 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[10] (1,7) -> (1,7)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[10].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  12.90 Source $auto$alumacc.cc:512:replace_alu$46.slice[10].lut_i.Co
+Info:    routing  0.40  13.30 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[11] (1,7) -> (1,7)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[11].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  13.50 Source $auto$alumacc.cc:512:replace_alu$46.slice[11].lut_i.Co
+Info:    routing  0.40  13.90 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[12] (1,7) -> (1,7)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[12].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  14.10 Source $auto$alumacc.cc:512:replace_alu$46.slice[12].lut_i.Co
+Info:    routing  0.40  14.50 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[13] (1,7) -> (1,7)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[13].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  14.70 Source $auto$alumacc.cc:512:replace_alu$46.slice[13].lut_i.Co
+Info:    routing  0.40  15.10 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[14] (1,7) -> (1,7)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[14].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  15.30 Source $auto$alumacc.cc:512:replace_alu$46.slice[14].lut_i.Co
+Info:    routing  1.20  16.50 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[15] (1,7) -> (1,6)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[15].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  16.70 Source $auto$alumacc.cc:512:replace_alu$46.slice[15].lut_i.Co
+Info:    routing  0.40  17.10 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[16] (1,6) -> (1,6)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[16].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  17.30 Source $auto$alumacc.cc:512:replace_alu$46.slice[16].lut_i.Co
+Info:    routing  0.40  17.70 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[17] (1,6) -> (1,6)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[17].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  17.90 Source $auto$alumacc.cc:512:replace_alu$46.slice[17].lut_i.Co
+Info:    routing  0.40  18.30 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[18] (1,6) -> (1,6)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[18].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  18.50 Source $auto$alumacc.cc:512:replace_alu$46.slice[18].lut_i.Co
+Info:    routing  0.40  18.90 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[19] (1,6) -> (1,6)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[19].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  19.10 Source $auto$alumacc.cc:512:replace_alu$46.slice[19].lut_i.Co
+Info:    routing  0.40  19.50 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[20] (1,6) -> (1,6)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[20].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  19.70 Source $auto$alumacc.cc:512:replace_alu$46.slice[20].lut_i.Co
+Info:    routing  0.40  20.10 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[21] (1,6) -> (1,6)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[21].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  20.30 Source $auto$alumacc.cc:512:replace_alu$46.slice[21].lut_i.Co
+Info:    routing  0.40  20.70 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[22] (1,6) -> (1,6)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[22].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  20.90 Source $auto$alumacc.cc:512:replace_alu$46.slice[22].lut_i.Co
+Info:    routing  1.20  22.10 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[23] (1,6) -> (1,5)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[23].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  22.30 Source $auto$alumacc.cc:512:replace_alu$46.slice[23].lut_i.Co
+Info:    routing  0.40  22.70 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[24] (1,5) -> (1,5)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[24].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  22.90 Source $auto$alumacc.cc:512:replace_alu$46.slice[24].lut_i.Co
+Info:    routing  0.40  23.30 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[25] (1,5) -> (1,5)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[25].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  23.50 Source $auto$alumacc.cc:512:replace_alu$46.slice[25].lut_i.Co
+Info:    routing  0.40  23.90 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[26] (1,5) -> (1,5)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[26].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  24.10 Source $auto$alumacc.cc:512:replace_alu$46.slice[26].lut_i.Co
+Info:    routing  0.40  24.50 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[27] (1,5) -> (1,5)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[27].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  24.70 Source $auto$alumacc.cc:512:replace_alu$46.slice[27].lut_i.Co
+Info:    routing  0.40  25.10 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[28] (1,5) -> (1,5)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[28].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  25.30 Source $auto$alumacc.cc:512:replace_alu$46.slice[28].lut_i.Co
+Info:    routing  0.40  25.70 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[29] (1,5) -> (1,5)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[29].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  25.90 Source $auto$alumacc.cc:512:replace_alu$46.slice[29].lut_i.Co
+Info:    routing  0.40  26.30 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[30] (1,5) -> (1,5)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[30].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  0.20  26.50 Source $auto$alumacc.cc:512:replace_alu$46.slice[30].lut_i.Co
+Info:    routing  1.20  27.70 Net $auto$alumacc.cc:512:replace_alu$46.CARRY[31] (1,5) -> (1,4)
+Info:                          Sink $auto$alumacc.cc:512:replace_alu$46.slice[31].lut_i.Ci
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:33.18-33.23
+Info:      logic  3.00  30.70 Source $auto$alumacc.cc:512:replace_alu$46.slice[31].lut_i.O
+Info:    routing  2.10  32.80 Net $auto$alumacc.cc:512:replace_alu$46.Y[31] (1,4) -> (1,4)
+Info:                          Sink $abc$751$auto$blifparse.cc:557:parse_blif$783.I1
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/test_obi_slave_tile/test_obi_slave_tile.v:13.25-13.39
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/fabulous/arith_map.v:22.25-22.26
+Info:      setup  2.50  35.30 Source $abc$751$auto$blifparse.cc:557:parse_blif$783.I1
+Info: 13.30 ns logic, 22.00 ns routing
+
+Info: Max frequency for clock 'clk': 28.33 MHz (PASS at 12.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 48033,  49134) |** 
+Info: [ 49134,  50235) |** 
+Info: [ 50235,  51336) |** 
+Info: [ 51336,  52437) |** 
+Info: [ 52437,  53538) |* 
+Info: [ 53538,  54639) |* 
+Info: [ 54639,  55740) |*** 
+Info: [ 55740,  56841) |*** 
+Info: [ 56841,  57942) |* 
+Info: [ 57942,  59043) |* 
+Info: [ 59043,  60144) |* 
+Info: [ 60144,  61245) |* 
+Info: [ 61245,  62346) |** 
+Info: [ 62346,  63447) |** 
+Info: [ 63447,  64548) |* 
+Info: [ 64548,  65649) |* 
+Info: [ 65649,  66750) |** 
+Info: [ 66750,  67851) |** 
+Info: [ 67851,  68952) |* 
+Info: [ 68952,  70053) |* 
+
+Info: Program finished normally.

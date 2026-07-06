@@ -24,7 +24,7 @@ module top(
     reg         RVALID;
     wire [31:0] RDATA;
 
-    OBI_PERIPHERAL_wrapper i_OBI_PERIPHERAL_wrapper (
+    OBI_SLAVE_wrapper i_OBI_SLAVE_wrapper (
         .REQ(REQ),
         .WE(WE),
         .BE(BE),

@@ -27,14 +27,14 @@ module test_cvxif_issue_tb;
     wire        RESULT_VALID_top;
     wire        RESULT_WE_top;
     // OBI interface
-    reg  [0:0]  REQ_top;
-    reg  [0:0]  WE_top;
-    reg  [3:0]  BE_top;
-    reg  [23:0] ADDR_top;
-    reg  [31:0] WDATA_top;
-    wire [0:0]  GNT_top;
-    wire [0:0]  RVALID_top;
-    wire [31:0] RDATA_top;
+    reg  [0:0]  SLAVE_REQ_top;
+    reg  [0:0]  SLAVE_WE_top;
+    reg  [3:0]  SLAVE_BE_top;
+    reg  [23:0] SLAVE_ADDR_top;
+    reg  [31:0] SLAVE_WDATA_top;
+    wire [0:0]  SLAVE_GNT_top;
+    wire [0:0]  SLAVE_RVALID_top;
+    wire [31:0] SLAVE_RDATA_top;
 
     reg CLK = 1'b0;
     reg resetn = 1'b1;
@@ -83,14 +83,14 @@ module test_cvxif_issue_tb;
         .RESULT_VALID_top(RESULT_VALID_top),
         .RESULT_WE_top(RESULT_WE_top),
         // OBI interface
-        .REQ_top(REQ_top),
-        .WE_top(WE_top),
-        .BE_top(BE_top),
-        .ADDR_top(ADDR_top),
-        .WDATA_top(WDATA_top),
-        .GNT_top(GNT_top),
-        .RVALID_top(RVALID_top),
-        .RDATA_top(RDATA_top),
+        .SLAVE_REQ_top(SLAVE_REQ_top),
+        .SLAVE_WE_top(SLAVE_WE_top),
+        .SLAVE_BE_top(SLAVE_BE_top),
+        .SLAVE_ADDR_top(SLAVE_ADDR_top),
+        .SLAVE_WDATA_top(SLAVE_WDATA_top),
+        .SLAVE_GNT_top(SLAVE_GNT_top),
+        .SLAVE_RVALID_top(SLAVE_RVALID_top),
+        .SLAVE_RDATA_top(SLAVE_RDATA_top),
 
         .CLK(CLK),
         .resetn(resetn),

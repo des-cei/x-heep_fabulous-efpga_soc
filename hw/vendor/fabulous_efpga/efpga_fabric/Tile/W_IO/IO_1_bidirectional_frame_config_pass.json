@@ -102,7 +102,7 @@
           "hide_name": 0,
           "bits": [ 2 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:19.16-19.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:19.11-19.12"
           }
         },
         "I_top": {
@@ -111,14 +111,14 @@
           "attributes": {
             "EXTERNAL": 1,
             "FABulous": 1,
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:25.42-25.47"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:25.37-25.42"
           }
         },
         "O": {
           "hide_name": 0,
           "bits": [ 4 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:21.17-21.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:21.12-21.13"
           }
         },
         "O_top": {
@@ -127,7 +127,7 @@
           "attributes": {
             "EXTERNAL": 1,
             "FABulous": 1,
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:27.41-27.46"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:27.36-27.41"
           }
         },
         "Q": {
@@ -141,7 +141,7 @@
           "hide_name": 0,
           "bits": [ 3 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:20.16-20.17"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:20.11-20.12"
           }
         },
         "T_top": {
@@ -150,7 +150,7 @@
           "attributes": {
             "EXTERNAL": 1,
             "FABulous": 1,
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:26.42-26.47"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:26.37-26.42"
           }
         },
         "UserCLK": {
@@ -160,7 +160,7 @@
             "EXTERNAL": 1,
             "FABulous": 1,
             "SHARED_PORT": 1,
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:31.54-31.61"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v:31.49-31.56"
           }
         }
       }

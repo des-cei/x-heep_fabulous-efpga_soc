@@ -241,7 +241,125 @@ module CVXIF_COMMIT_RESULT_WRAPPER (
 
 endmodule
 
-module OBI_PERIPHERAL_wrapper (
+module OBI_MASTER_wrapper (
+    input         REQ,
+    input         WE,
+    input  [3: 0] BE,
+    input  [23:0] ADDR,
+    input  [31:0] WDATA,
+
+    output        GNT,
+    output        RVALID,
+    output [31:0] RDATA
+);
+
+    OBI_MASTER i_OBI_MASTER (
+        .REQ    (REQ),
+        .WE     (WE),
+
+        .BE0    (BE[0]),
+        .BE1    (BE[1]),
+        .BE2    (BE[2]),
+        .BE3    (BE[3]),
+
+        .ADDR0    (ADDR[0]),
+        .ADDR1    (ADDR[1]),
+        .ADDR2    (ADDR[2]),
+        .ADDR3    (ADDR[3]),
+        .ADDR4    (ADDR[4]),
+        .ADDR5    (ADDR[5]),
+        .ADDR6    (ADDR[6]),
+        .ADDR7    (ADDR[7]),
+        .ADDR8    (ADDR[8]),
+        .ADDR9    (ADDR[9]),
+        .ADDR10    (ADDR[10]),
+        .ADDR11    (ADDR[11]),
+        .ADDR12    (ADDR[12]),
+        .ADDR13    (ADDR[13]),
+        .ADDR14    (ADDR[14]),
+        .ADDR15    (ADDR[15]),
+        .ADDR16    (ADDR[16]),
+        .ADDR17    (ADDR[17]),
+        .ADDR18    (ADDR[18]),
+        .ADDR19    (ADDR[19]),
+        .ADDR20    (ADDR[20]),
+        .ADDR21    (ADDR[21]),
+        .ADDR22    (ADDR[22]),
+        .ADDR23    (ADDR[23]),
+
+        .WDATA0    (WDATA[0]),
+        .WDATA1    (WDATA[1]),
+        .WDATA2    (WDATA[2]),
+        .WDATA3    (WDATA[3]),
+        .WDATA4    (WDATA[4]),
+        .WDATA5    (WDATA[5]),
+        .WDATA6    (WDATA[6]),
+        .WDATA7    (WDATA[7]),
+        .WDATA8    (WDATA[8]),
+        .WDATA9    (WDATA[9]),
+        .WDATA10    (WDATA[10]),
+        .WDATA11    (WDATA[11]),
+        .WDATA12    (WDATA[12]),
+        .WDATA13    (WDATA[13]),
+        .WDATA14    (WDATA[14]),
+        .WDATA15    (WDATA[15]),
+        .WDATA16    (WDATA[16]),
+        .WDATA17    (WDATA[17]),
+        .WDATA18    (WDATA[18]),
+        .WDATA19    (WDATA[19]),
+        .WDATA20    (WDATA[20]),
+        .WDATA21    (WDATA[21]),
+        .WDATA22    (WDATA[22]),
+        .WDATA23    (WDATA[23]),
+        .WDATA24    (WDATA[24]),
+        .WDATA25    (WDATA[25]),
+        .WDATA26    (WDATA[26]),
+        .WDATA27    (WDATA[27]),
+        .WDATA28    (WDATA[28]),
+        .WDATA29    (WDATA[29]),
+        .WDATA30    (WDATA[30]),
+        .WDATA31    (WDATA[31]),
+
+        .GNT        (GNT),
+        .RVALID     (RVALID),
+
+        .RDATA0    (RDATA[0]),
+        .RDATA1    (RDATA[1]),
+        .RDATA2    (RDATA[2]),
+        .RDATA3    (RDATA[3]),
+        .RDATA4    (RDATA[4]),
+        .RDATA5    (RDATA[5]),
+        .RDATA6    (RDATA[6]),
+        .RDATA7    (RDATA[7]),
+        .RDATA8    (RDATA[8]),
+        .RDATA9    (RDATA[9]),
+        .RDATA10    (RDATA[10]),
+        .RDATA11    (RDATA[11]),
+        .RDATA12    (RDATA[12]),
+        .RDATA13    (RDATA[13]),
+        .RDATA14    (RDATA[14]),
+        .RDATA15    (RDATA[15]),
+        .RDATA16    (RDATA[16]),
+        .RDATA17    (RDATA[17]),
+        .RDATA18    (RDATA[18]),
+        .RDATA19    (RDATA[19]),
+        .RDATA20    (RDATA[20]),
+        .RDATA21    (RDATA[21]),
+        .RDATA22    (RDATA[22]),
+        .RDATA23    (RDATA[23]),
+        .RDATA24    (RDATA[24]),
+        .RDATA25    (RDATA[25]),
+        .RDATA26    (RDATA[26]),
+        .RDATA27    (RDATA[27]),
+        .RDATA28    (RDATA[28]),
+        .RDATA29    (RDATA[29]),
+        .RDATA30    (RDATA[30]),
+        .RDATA31    (RDATA[31])
+    );
+
+endmodule
+
+module OBI_SLAVE_wrapper (
     output        REQ,
     output        WE,
     output [3: 0] BE,
@@ -253,7 +371,7 @@ module OBI_PERIPHERAL_wrapper (
     input  [31:0] RDATA
 );
 
-    OBI_PERIPHERAL i_OBI_PERIPHERAL (
+    OBI_SLAVE i_OBI_SLAVE (
         .REQ    (REQ),
         .WE     (WE),
 

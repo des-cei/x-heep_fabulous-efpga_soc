@@ -1,0 +1,176 @@
+Info: Detected FABulous 2.0 format project.
+Info: Reading BELs file: /.FABulous/bel.v2.txt
+Info: Reading PIPs file: /.FABulous/pips.txt
+
+Info: No PCF file specified, skipping constraints application.
+Info: Checksum: 0x2a80a9a3
+
+Info: Device utilisation:
+Info: 	         FABULOUS_LC:      35/   1120     3%
+Info: 	IO_1_bidirectional_frame_config_pass:      28/     28   100%
+Info: 	        RegFile_32x4:       0/     14     0%
+Info: 	              MULADD:       0/      7     0%
+Info: 	        Global_Clock:       1/      1   100%
+Info: 	       FABULOUS_MUX2:       0/    560     0%
+Info: 	       FABULOUS_MUX4:       0/    280     0%
+Info: 	       FABULOUS_MUX8:       0/    140     0%
+Info: 	       Config_access:       0/     28     0%
+Info: 	    IHP_SRAM_1024x32:       0/      7     0%
+Info: 	           OBI_SLAVE:       0/      1     0%
+Info: 	         CVXIF_ISSUE:       0/      1     0%
+Info: 	     CVXIF_REGISTER2:       0/      1     0%
+Info: 	 CVXIF_COMMIT_RESULT:       0/      1     0%
+Info: 	          OBI_MASTER:       1/      1   100%
+
+Info: Placed 28 cells based on constraints.
+Info: Creating initial analytic placement for 39 cells, random placement wirelen = 1085.
+Info:     at initial placer iter 0, wirelen = 166
+Info:     at initial placer iter 1, wirelen = 167
+Info:     at initial placer iter 2, wirelen = 166
+Info:     at initial placer iter 3, wirelen = 167
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type _CONST0_DRV: wirelen solved = 167, spread = 167, legal = 167; time = 0.00s
+Info:     at iteration #1, type Global_Clock: wirelen solved = 167, spread = 167, legal = 167; time = 0.00s
+Info:     at iteration #1, type FABULOUS_LC: wirelen solved = 167, spread = 233, legal = 291; time = 0.00s
+Info:     at iteration #1, type _CONST1_DRV: wirelen solved = 291, spread = 291, legal = 291; time = 0.00s
+Info:     at iteration #1, type OBI_MASTER: wirelen solved = 277, spread = 277, legal = 754; time = 0.00s
+Info:     at iteration #1, type ALL: wirelen solved = 172, spread = 230, legal = 751; time = 0.00s
+Info:     at iteration #2, type _CONST0_DRV: wirelen solved = 751, spread = 751, legal = 751; time = 0.00s
+Info:     at iteration #2, type Global_Clock: wirelen solved = 751, spread = 751, legal = 751; time = 0.00s
+Info:     at iteration #2, type FABULOUS_LC: wirelen solved = 614, spread = 650, legal = 678; time = 0.00s
+Info:     at iteration #2, type _CONST1_DRV: wirelen solved = 678, spread = 678, legal = 678; time = 0.00s
+Info:     at iteration #2, type OBI_MASTER: wirelen solved = 261, spread = 261, legal = 678; time = 0.00s
+Info:     at iteration #2, type ALL: wirelen solved = 167, spread = 206, legal = 739; time = 0.00s
+Info:     at iteration #3, type _CONST0_DRV: wirelen solved = 739, spread = 739, legal = 739; time = 0.00s
+Info:     at iteration #3, type Global_Clock: wirelen solved = 739, spread = 739, legal = 739; time = 0.00s
+Info:     at iteration #3, type FABULOUS_LC: wirelen solved = 615, spread = 670, legal = 699; time = 0.00s
+Info:     at iteration #3, type _CONST1_DRV: wirelen solved = 699, spread = 699, legal = 699; time = 0.00s
+Info:     at iteration #3, type OBI_MASTER: wirelen solved = 266, spread = 266, legal = 699; time = 0.00s
+Info:     at iteration #3, type ALL: wirelen solved = 168, spread = 201, legal = 733; time = 0.00s
+Info:     at iteration #4, type _CONST0_DRV: wirelen solved = 733, spread = 733, legal = 733; time = 0.00s
+Info:     at iteration #4, type Global_Clock: wirelen solved = 733, spread = 733, legal = 733; time = 0.00s
+Info:     at iteration #4, type FABULOUS_LC: wirelen solved = 614, spread = 670, legal = 708; time = 0.00s
+Info:     at iteration #4, type _CONST1_DRV: wirelen solved = 708, spread = 708, legal = 708; time = 0.00s
+Info:     at iteration #4, type OBI_MASTER: wirelen solved = 272, spread = 272, legal = 708; time = 0.00s
+Info:     at iteration #4, type ALL: wirelen solved = 169, spread = 217, legal = 730; time = 0.00s
+Info:     at iteration #5, type _CONST0_DRV: wirelen solved = 730, spread = 730, legal = 730; time = 0.00s
+Info:     at iteration #5, type Global_Clock: wirelen solved = 730, spread = 730, legal = 730; time = 0.00s
+Info:     at iteration #5, type FABULOUS_LC: wirelen solved = 616, spread = 665, legal = 694; time = 0.00s
+Info:     at iteration #5, type _CONST1_DRV: wirelen solved = 694, spread = 694, legal = 694; time = 0.00s
+Info:     at iteration #5, type OBI_MASTER: wirelen solved = 262, spread = 262, legal = 694; time = 0.00s
+Info:     at iteration #5, type ALL: wirelen solved = 165, spread = 197, legal = 738; time = 0.00s
+Info:     at iteration #6, type _CONST0_DRV: wirelen solved = 738, spread = 738, legal = 738; time = 0.00s
+Info:     at iteration #6, type Global_Clock: wirelen solved = 738, spread = 738, legal = 738; time = 0.00s
+Info:     at iteration #6, type FABULOUS_LC: wirelen solved = 620, spread = 667, legal = 696; time = 0.00s
+Info:     at iteration #6, type _CONST1_DRV: wirelen solved = 696, spread = 696, legal = 696; time = 0.00s
+Info:     at iteration #6, type OBI_MASTER: wirelen solved = 265, spread = 265, legal = 696; time = 0.00s
+Info:     at iteration #6, type ALL: wirelen solved = 169, spread = 196, legal = 730; time = 0.00s
+Info:     at iteration #7, type _CONST0_DRV: wirelen solved = 730, spread = 730, legal = 730; time = 0.00s
+Info:     at iteration #7, type Global_Clock: wirelen solved = 730, spread = 730, legal = 730; time = 0.00s
+Info:     at iteration #7, type FABULOUS_LC: wirelen solved = 626, spread = 706, legal = 723; time = 0.00s
+Info:     at iteration #7, type _CONST1_DRV: wirelen solved = 723, spread = 723, legal = 723; time = 0.00s
+Info:     at iteration #7, type OBI_MASTER: wirelen solved = 285, spread = 285, legal = 723; time = 0.00s
+Info:     at iteration #7, type ALL: wirelen solved = 167, spread = 228, legal = 759; time = 0.00s
+Info:     at iteration #8, type _CONST0_DRV: wirelen solved = 759, spread = 759, legal = 759; time = 0.00s
+Info:     at iteration #8, type Global_Clock: wirelen solved = 759, spread = 759, legal = 759; time = 0.00s
+Info:     at iteration #8, type FABULOUS_LC: wirelen solved = 628, spread = 698, legal = 708; time = 0.00s
+Info:     at iteration #8, type _CONST1_DRV: wirelen solved = 708, spread = 708, legal = 708; time = 0.00s
+Info:     at iteration #8, type OBI_MASTER: wirelen solved = 265, spread = 265, legal = 708; time = 0.00s
+Info:     at iteration #8, type ALL: wirelen solved = 173, spread = 223, legal = 761; time = 0.00s
+Info:     at iteration #9, type _CONST0_DRV: wirelen solved = 761, spread = 761, legal = 761; time = 0.00s
+Info:     at iteration #9, type Global_Clock: wirelen solved = 761, spread = 761, legal = 761; time = 0.00s
+Info:     at iteration #9, type FABULOUS_LC: wirelen solved = 642, spread = 687, legal = 711; time = 0.00s
+Info:     at iteration #9, type _CONST1_DRV: wirelen solved = 711, spread = 711, legal = 711; time = 0.00s
+Info:     at iteration #9, type OBI_MASTER: wirelen solved = 268, spread = 268, legal = 711; time = 0.00s
+Info:     at iteration #9, type ALL: wirelen solved = 172, spread = 219, legal = 755; time = 0.00s
+Info: HeAP Placer Time: 0.01s
+Info:   of which solving equations: 0.01s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 119, wirelen = 730
+Info:   at iteration #2: temp = 0.000000, timing cost = 51, wirelen = 709 
+Info: SA placement time 0.00s
+
+Info: Max frequency for clock 'clk': 18.35 MHz (PASS at 12.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 28833,  31234) |* 
+Info: [ 31234,  33635) | 
+Info: [ 33635,  36036) |* 
+Info: [ 36036,  38437) | 
+Info: [ 38437,  40838) |** 
+Info: [ 40838,  43239) | 
+Info: [ 43239,  45640) | 
+Info: [ 45640,  48041) |***** 
+Info: [ 48041,  50442) | 
+Info: [ 50442,  52843) |** 
+Info: [ 52843,  55244) | 
+Info: [ 55244,  57645) | 
+Info: [ 57645,  60046) |*** 
+Info: [ 60046,  62447) | 
+Info: [ 62447,  64848) |************** 
+Info: [ 64848,  67249) | 
+Info: [ 67249,  69650) | 
+Info: [ 69650,  72051) |** 
+Info: [ 72051,  74452) | 
+Info: [ 74452,  76853) |*************************** 
+Info: Checksum: 0xc9f95d8b
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 275 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:        435 |      148        287 |  148   287 |         0|       0.08       0.08|
+Info: Routing complete.
+Info: Router1 time 0.08s
+Info: Checksum: 0xf0dca978
+
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  1.00  1.00 Source $abc$484$auto$blifparse.cc:557:parse_blif$518.Q
+Info:    routing  8.70  9.70 Net io_out[0] (2,6) -> (1,9)
+Info:                          Sink $abc$484$auto$blifparse.cc:557:parse_blif$485.I0
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/obi_master/obi_master.v:34.15-34.22
+Info:      logic  3.00  12.70 Source $abc$484$auto$blifparse.cc:557:parse_blif$485.O
+Info:    routing  9.30  22.00 Net $abc$484$techmap$flatten\top_i.$procmux$85.$reduce_or$/nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v:605$272_Y_new_inv (1,9) -> (1,3)
+Info:                          Sink $abc$484$auto$blifparse.cc:557:parse_blif$493.I3
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/obi_master/obi_master.v:79.16-79.16
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/obi_master/obi_master.v:67.9-83.16
+Info:                               /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v:605.13-605.15
+Info:      setup  2.50  24.50 Source $abc$484$auto$blifparse.cc:557:parse_blif$493.I3
+Info: 6.50 ns logic, 18.00 ns routing
+
+Info: Max frequency for clock 'clk': 40.82 MHz (PASS at 12.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 58833,  59729) |* 
+Info: [ 59729,  60625) | 
+Info: [ 60625,  61521) |** 
+Info: [ 61521,  62417) |* 
+Info: [ 62417,  63313) |*** 
+Info: [ 63313,  64209) |** 
+Info: [ 64209,  65105) |*** 
+Info: [ 65105,  66001) |*********** 
+Info: [ 66001,  66897) |***** 
+Info: [ 66897,  67793) |* 
+Info: [ 67793,  68689) | 
+Info: [ 68689,  69585) | 
+Info: [ 69585,  70481) | 
+Info: [ 70481,  71377) | 
+Info: [ 71377,  72273) |* 
+Info: [ 72273,  73169) |* 
+Info: [ 73169,  74065) | 
+Info: [ 74065,  74961) | 
+Info: [ 74961,  75857) | 
+Info: [ 75857,  76753) |************************** 
+
+Info: Program finished normally.

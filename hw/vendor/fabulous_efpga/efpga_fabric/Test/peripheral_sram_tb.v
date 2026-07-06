@@ -27,14 +27,14 @@ module peripheral_sram_tb;
     wire        RESULT_VALID_top;
     wire        RESULT_WE_top;
     // OBI interface
-    reg  [0:0]  REQ_top;
-    reg  [0:0]  WE_top;
-    reg  [3:0]  BE_top;
-    reg  [23:0] ADDR_top;
-    reg  [31:0] WDATA_top;
-    wire [0:0]  GNT_top;
-    wire [0:0]  RVALID_top;
-    wire [31:0] RDATA_top;
+    reg  [0:0]  SLAVE_REQ_top;
+    reg  [0:0]  SLAVE_WE_top;
+    reg  [3:0]  SLAVE_BE_top;
+    reg  [23:0] SLAVE_ADDR_top;
+    reg  [31:0] SLAVE_WDATA_top;
+    wire [0:0]  SLAVE_GNT_top;
+    wire [0:0]  SLAVE_RVALID_top;
+    wire [31:0] SLAVE_RDATA_top;
 
     reg CLK = 1'b0;
     reg resetn = 1'b1;
@@ -83,14 +83,14 @@ module peripheral_sram_tb;
         .RESULT_VALID_top(RESULT_VALID_top),
         .RESULT_WE_top(RESULT_WE_top),
         // OBI interface
-        .REQ_top(REQ_top),
-        .WE_top(WE_top),
-        .BE_top(BE_top),
-        .ADDR_top(ADDR_top),
-        .WDATA_top(WDATA_top),
-        .GNT_top(GNT_top),
-        .RVALID_top(RVALID_top),
-        .RDATA_top(RDATA_top),
+        .SLAVE_REQ_top(SLAVE_REQ_top),
+        .SLAVE_WE_top(SLAVE_WE_top),
+        .SLAVE_BE_top(SLAVE_BE_top),
+        .SLAVE_ADDR_top(SLAVE_ADDR_top),
+        .SLAVE_WDATA_top(SLAVE_WDATA_top),
+        .SLAVE_GNT_top(SLAVE_GNT_top),
+        .SLAVE_RVALID_top(SLAVE_RVALID_top),
+        .SLAVE_RDATA_top(SLAVE_RDATA_top),
 
         .CLK(CLK),
         .resetn(resetn),
@@ -173,11 +173,11 @@ module peripheral_sram_tb;
 
         jtag_tms = 1'b1;
         O_top = 28'b0;
-        REQ_top   = 1'b0;
-        WE_top    = 1'b0;
-        BE_top    = 4'b0;
-        ADDR_top  = 24'b0;
-        WDATA_top = 32'b0;
+        SLAVE_REQ_top   = 1'b0;
+        SLAVE_WE_top    = 1'b0;
+        SLAVE_BE_top    = 4'b0;
+        SLAVE_ADDR_top  = 24'b0;
+        SLAVE_WDATA_top = 32'b0;
         repeat (100) @(negedge jtag_tck);
 
         // Generate random values
@@ -234,23 +234,23 @@ module peripheral_sram_tb;
     );
         begin
             // --- START ADDRESS PHASE ---
-            REQ_top   = 1'b1;
-            WE_top    = 1'b1; // 1 = Write
-            BE_top    = be;
-            ADDR_top  = addr;
-            WDATA_top = data;
+            SLAVE_REQ_top   = 1'b1;
+            SLAVE_WE_top    = 1'b1; // 1 = Write
+            SLAVE_BE_top    = be;
+            SLAVE_ADDR_top  = addr;
+            SLAVE_WDATA_top = data;
 
             // Wait for the slave to grant the transaction
             do begin
                 @(posedge CLK);
-            end while (!GNT_top);
+            end while (!SLAVE_GNT_top);
 
             // Clear request signals after the cycle it is granted
             #1; // Brief delay to avoid race conditions in simulation
-            REQ_top   = 1'b0;
-            WE_top    = 1'b0;
-            BE_top    = 4'b0;
-            WDATA_top = 32'b0;
+            SLAVE_REQ_top   = 1'b0;
+            SLAVE_WE_top    = 1'b0;
+            SLAVE_BE_top    = 4'b0;
+            SLAVE_WDATA_top = 32'b0;
         end
     endtask
 
@@ -260,30 +260,30 @@ module peripheral_sram_tb;
     );
         begin
             // --- START ADDRESS PHASE ---
-            REQ_top   = 1'b1;
-            WE_top    = 1'b0; // 0 = Read
-            BE_top    = 4'b1111; // Read all bytes
-            ADDR_top  = addr;
+            SLAVE_REQ_top   = 1'b1;
+            SLAVE_WE_top    = 1'b0; // 0 = Read
+            SLAVE_BE_top    = 4'b1111; // Read all bytes
+            SLAVE_ADDR_top  = addr;
 
             // Wait for the slave to grant the address phase
             do begin
                 @(posedge CLK);
-            end while (!GNT_top);
+            end while (!SLAVE_GNT_top);
 
             // Address phase is over, clear the request lines
             #1;
-            REQ_top   = 1'b0;
-            ADDR_top  = 24'b0;
+            SLAVE_REQ_top   = 1'b0;
+            SLAVE_ADDR_top  = 24'b0;
 
             // --- START DATA PHASE ---
             // Wait for RVALID to assert, signaling data is ready on RDATA_top
-            while (!RVALID_top) begin
+            while (!SLAVE_RVALID_top) begin
                 @(posedge CLK);
             end
             
             // Capture the data
             #1;
-            rd_data = RDATA_top;
+            rd_data = SLAVE_RDATA_top;
         end
     endtask
 

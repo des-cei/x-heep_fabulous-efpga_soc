@@ -4,37 +4,37 @@ module peripheral_reg_tb;
     wire [27:0] T_top;
     reg [27:0] O_top = 0;
     // XIF interface
-    reg         ISSUE_VALID_top;
+    reg         ISSUE_VALID_top               = 1'b0;
     wire        ISSUE_READY_top;
-    reg  [31:0] ISSUE_REQ_INSTR_top;
-    reg  [3:0]  ISSUE_REQ_ID_top;
+    reg  [31:0] ISSUE_REQ_INSTR_top           = 32'd0;
+    reg  [3:0]  ISSUE_REQ_ID_top              = 4'd0;
     wire        ISSUE_RESP_ACCEPT_top;
     wire        ISSUE_RESP_WRITEBACK_top;
     wire [2:0]  ISSUE_RESP_REGISTER_READ_top;
-    reg  [3:0]  REGISTER_ID_top;
+    reg  [3:0]  REGISTER_ID_top               = 4'd0;
     wire        REGISTER_READY_top;
-    reg  [31:0] REGISTER_RSA_top;
-    reg  [31:0] REGISTER_RSB_top;
-    reg  [1:0]  REGISTER_RS_VALID_top;
-    reg         REGISTER_VALID_top;
-    reg  [3:0]  COMMIT_ID_top;
-    reg         COMMIT_KILL_top;
-    reg         COMMIT_VALID_top;
+    reg  [31:0] REGISTER_RSA_top              = 32'd0;
+    reg  [31:0] REGISTER_RSB_top              = 32'd0;
+    reg  [1:0]  REGISTER_RS_VALID_top         = 2'd0;
+    reg         REGISTER_VALID_top            = 1'd0;
+    reg  [3:0]  COMMIT_ID_top                 = 4'd0;
+    reg         COMMIT_KILL_top               = 1'd0;
+    reg         COMMIT_VALID_top              = 1'd0;
     wire [31:0] RESULT_DATA_top;
     wire [3:0]  RESULT_ID_top;
     wire [4:0]  RESULT_RD_top;
-    reg         RESULT_READY_top;
+    reg         RESULT_READY_top              = 1'd0;
     wire        RESULT_VALID_top;
     wire        RESULT_WE_top;
     // OBI interface
-    reg  [0:0]  REQ_top;
-    reg  [0:0]  WE_top;
-    reg  [3:0]  BE_top;
-    reg  [23:0] ADDR_top;
-    reg  [31:0] WDATA_top;
-    wire [0:0]  GNT_top;
-    wire [0:0]  RVALID_top;
-    wire [31:0] RDATA_top;
+    reg         SLAVE_REQ_top;
+    reg         SLAVE_WE_top;
+    reg  [3:0]  SLAVE_BE_top;
+    reg  [23:0] SLAVE_ADDR_top;
+    reg  [31:0] SLAVE_WDATA_top;
+    wire        SLAVE_GNT_top;
+    wire        SLAVE_RVALID_top;
+    wire [31:0] SLAVE_RDATA_top;
 
     reg CLK = 1'b0;
     reg resetn = 1'b1;
@@ -83,14 +83,14 @@ module peripheral_reg_tb;
         .RESULT_VALID_top(RESULT_VALID_top),
         .RESULT_WE_top(RESULT_WE_top),
         // OBI interface
-        .REQ_top(REQ_top),
-        .WE_top(WE_top),
-        .BE_top(BE_top),
-        .ADDR_top(ADDR_top),
-        .WDATA_top(WDATA_top),
-        .GNT_top(GNT_top),
-        .RVALID_top(RVALID_top),
-        .RDATA_top(RDATA_top),
+        .SLAVE_REQ_top(SLAVE_REQ_top),
+        .SLAVE_WE_top(SLAVE_WE_top),
+        .SLAVE_BE_top(SLAVE_BE_top),
+        .SLAVE_ADDR_top(SLAVE_ADDR_top),
+        .SLAVE_WDATA_top(SLAVE_WDATA_top),
+        .SLAVE_GNT_top(SLAVE_GNT_top),
+        .SLAVE_RVALID_top(SLAVE_RVALID_top),
+        .SLAVE_RDATA_top(SLAVE_RDATA_top),
 
         .CLK(CLK),
         .resetn(resetn),
@@ -209,23 +209,23 @@ module peripheral_reg_tb;
     );
         begin
             // --- START ADDRESS PHASE ---
-            REQ_top   = 1'b1;
-            WE_top    = 1'b1; // 1 = Write
-            BE_top    = be;
-            ADDR_top  = addr;
-            WDATA_top = data;
+            SLAVE_REQ_top   = 1'b1;
+            SLAVE_WE_top    = 1'b1; // 1 = Write
+            SLAVE_BE_top    = be;
+            SLAVE_ADDR_top  = addr;
+            SLAVE_WDATA_top = data;
 
             // Wait for the slave to grant the transaction
             do begin
                 @(posedge CLK);
-            end while (!GNT_top);
+            end while (!SLAVE_GNT_top);
 
             // Clear request signals after the cycle it is granted
             #1; // Brief delay to avoid race conditions in simulation
-            REQ_top   = 1'b0;
-            WE_top    = 1'b0;
-            BE_top    = 4'b0;
-            WDATA_top = 32'b0;
+            SLAVE_REQ_top   = 1'b0;
+            SLAVE_WE_top    = 1'b0;
+            SLAVE_BE_top    = 4'b0;
+            SLAVE_WDATA_top = 32'b0;
         end
     endtask
 
@@ -235,29 +235,29 @@ module peripheral_reg_tb;
     );
         begin
             // --- START ADDRESS PHASE ---
-            REQ_top   = 1'b1;
-            WE_top    = 1'b0; // 0 = Read
-            BE_top    = 4'b1111; // Read all bytes
-            ADDR_top  = addr;
+            SLAVE_REQ_top   = 1'b1;
+            SLAVE_WE_top    = 1'b0; // 0 = Read
+            SLAVE_BE_top    = 4'b1111; // Read all bytes
+            SLAVE_ADDR_top  = addr;
 
             // Wait for the slave to grant the address phase
             do begin
                 @(posedge CLK);
-            end while (!GNT_top);
+            end while (!SLAVE_GNT_top);
 
             // Address phase is over, clear the request lines
             #1;
-            REQ_top   = 1'b0;
-            ADDR_top  = 24'b0;
+            SLAVE_REQ_top   = 1'b0;
+            SLAVE_ADDR_top  = 24'b0;
 
             // --- START DATA PHASE ---
             // Wait for RVALID to assert, signaling data is ready on RDATA_top
-            while (!RVALID_top) begin
+            while (!SLAVE_RVALID_top) begin
                 @(posedge CLK);
             end
             
             // Capture the data
-            rd_data = RDATA_top;
+            rd_data = SLAVE_RDATA_top;
         end
     endtask
 

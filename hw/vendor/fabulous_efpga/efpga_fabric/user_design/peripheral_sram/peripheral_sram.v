@@ -59,7 +59,7 @@ module top(
     assign RDATA = DOUT;
     assign GNT = 1'b1;
 
-    OBI_PERIPHERAL_wrapper i_OBI_PERIPHERAL_wrapper (
+    OBI_SLAVE_wrapper i_OBI_SLAVE_wrapper (
         .REQ(REQ),
         .WE(WE),
         .BE(BE),
