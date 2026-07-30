@@ -185,7 +185,7 @@ module custom_instruction_tb;
         // Writing
         $display("--- Starting Write Operations ---");
         for (i = 0; i < NUM_TESTS; i = i + 1) begin
-            instruction = {7'b0000000, i[5:0], i[5:0] + 1'b1, 3'b000, i[5:0] + 2'd2, 7'h5B};
+            instruction = {7'b0000000, i[4:0], i[4:0] + 5'd1, 3'b000, i[4:0] + 5'd2, 7'h5B};
             custom_instruction(instruction, data_opA[i], data_opB[i], i % 16, 1'b0, data_opA[i][3:0]);
             repeat (10) @(posedge CLK);
         end

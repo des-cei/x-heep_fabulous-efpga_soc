@@ -99,7 +99,7 @@ Info:     at iteration #10, type _CONST1_DRV: wirelen solved = 851, spread = 851
 Info:     at iteration #10, type Global_Clock: wirelen solved = 851, spread = 851, legal = 851; time = 0.00s
 Info:     at iteration #10, type FABULOUS_LC: wirelen solved = 720, spread = 778, legal = 778; time = 0.00s
 Info:     at iteration #10, type ALL: wirelen solved = 68, spread = 308, legal = 943; time = 0.00s
-Info: HeAP Placer Time: 0.02s
+Info: HeAP Placer Time: 0.03s
 Info:   of which solving equations: 0.02s
 Info:   of which spreading cells: 0.00s
 Info:   of which strict legalisation: 0.00s
@@ -142,9 +142,9 @@ Info: Setting up routing queue.
 Info: Routing 395 arcs.
 Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
 Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
-Info:        694 |      205        489 |  205   489 |         0|       0.11       0.11|
+Info:        694 |      205        489 |  205   489 |         0|       0.12       0.12|
 Info: Routing complete.
-Info: Router1 time 0.11s
+Info: Router1 time 0.12s
 Info: Checksum: 0xb200cd6f
 
 Info: Critical path report for clock 'clk' (posedge -> posedge):

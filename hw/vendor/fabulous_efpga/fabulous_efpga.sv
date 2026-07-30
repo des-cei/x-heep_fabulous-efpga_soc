@@ -28,9 +28,12 @@ module fabulous_efpga #(
     input  reg_req_t reg_req_i,
     output reg_rsp_t reg_rsp_o,
 
-    // Fabric OBI interface
-    input  obi_req_t  obi_fabric_req_i,
-    output obi_resp_t obi_fabric_rsp_o,
+    // Fabric OBI slave interface
+    input  obi_req_t  obi_fabric_slave_req_i,
+    output obi_resp_t obi_fabric_slave_rsp_o,
+    // Fabric OBI master interface
+    output obi_req_t  obi_fabric_master_req_o,
+    input  obi_resp_t obi_fabric_master_rsp_i,
 
     // Fabric CVXIF Interface
     // Issue
@@ -62,14 +65,8 @@ module fabulous_efpga #(
     output tdo_o,
     input trst_ni
 );
-// // Tie-off unused CVXIF signals
-// assign x_issue_resp_o.writeback = 1'b1;             // Always writeback
-// assign x_issue_resp_o.register_read = 3'b011;       // Read only rs1 and rs2
-// // Register
-// assign x_register_ready_o = 1'b1;                   // Always ready
-// Result
+// Tie-off unused CVXIF signals
 assign x_result_o.hartid = x_issue_req_i.hartid;    // Same as input: FIXME: Not true is several clk cycles to perform the instruction and other instructions are offloaded in the meantime. Should be ok if the user_design unassert correctly issue_ready and if the processor does not change this value when the coprocessor is not ready.
-// assign x_result_o.we = 1'b1;                        // Always writeback
 
 // Config signals
 logic [31:0] SelfWriteData;
@@ -123,15 +120,24 @@ eFPGA_top #() eFPGA_top_inst (
     .RESULT_DATA_top              (x_result_o.data),
     .RESULT_RD_top                (x_result_o.rd),
     .RESULT_WE_top                (x_result_o.we),
-    // OBI interface
-    .REQ_top    (obi_fabric_req_i.req),
-    .WE_top     (obi_fabric_req_i.we),
-    .BE_top     (obi_fabric_req_i.be),
-    .ADDR_top   (obi_fabric_req_i.addr),
-    .WDATA_top  (obi_fabric_req_i.wdata),
-    .GNT_top    (obi_fabric_rsp_o.gnt),
-    .RVALID_top (obi_fabric_rsp_o.rvalid),
-    .RDATA_top  (obi_fabric_rsp_o.rdata),
+    // OBI master interface
+    .MASTER_REQ_top    (obi_fabric_master_req_o.req),
+    .MASTER_WE_top     (obi_fabric_master_req_o.we),
+    .MASTER_BE_top     (obi_fabric_master_req_o.be),
+    .MASTER_ADDR_top   (obi_fabric_master_req_o.addr),
+    .MASTER_WDATA_top  (obi_fabric_master_req_o.wdata),
+    .MASTER_GNT_top    (obi_fabric_master_rsp_i.gnt),
+    .MASTER_RVALID_top (obi_fabric_master_rsp_i.rvalid),
+    .MASTER_RDATA_top  (obi_fabric_master_rsp_i.rdata),
+    // OBI slave interface
+    .SLAVE_REQ_top    (obi_fabric_slave_req_i.req),
+    .SLAVE_WE_top     (obi_fabric_slave_req_i.we),
+    .SLAVE_BE_top     (obi_fabric_slave_req_i.be),
+    .SLAVE_ADDR_top   (obi_fabric_slave_req_i.addr),
+    .SLAVE_WDATA_top  (obi_fabric_slave_req_i.wdata),
+    .SLAVE_GNT_top    (obi_fabric_slave_rsp_o.gnt),
+    .SLAVE_RVALID_top (obi_fabric_slave_rsp_o.rvalid),
+    .SLAVE_RDATA_top  (obi_fabric_slave_rsp_o.rdata),
     //Config related ports
     .CLK    (clk_i),
     .resetn (rst_ni), ////////////// TODO: Modify so that there is a bit register for that

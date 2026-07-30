@@ -142,7 +142,6 @@ tasks:
         -s {{.TESTBENCH}}
         -o {{.BUILD_DIR}}/{{.DESIGN}}.vvp
         {{.FABRIC_FILES_DIR}}/*.v
-        {{.USER_DESIGN_DIR}}/{{.DESIGN}}/{{.DESIGN}}.v
         {{.TESTBENCH}}.v
       - >-
         vvp {{.BUILD_DIR}}/{{.DESIGN}}.vvp

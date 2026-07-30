@@ -33,6 +33,7 @@ tasks:
   compile-yosys:
     desc: Run Yosys synthesis with full argument support
     cmds:
+      - echo {{.JSON_FILE}}
       - >-
         {{.YOSYS_PATH}} {{.YOSYS_GHDL}} {{.YOSYS_EXTRA_ARGS}}
         -p "{{.SYNTH_CMD}}"

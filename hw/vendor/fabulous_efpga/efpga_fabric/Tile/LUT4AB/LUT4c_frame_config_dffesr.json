@@ -501,14 +501,14 @@
           "hide_name": 0,
           "bits": [ 7 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:45.11-45.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:45.17-45.19"
           }
         },
         "Co": {
           "hide_name": 0,
           "bits": [ 8 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:46.12-46.14"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:46.17-46.19"
           }
         },
         "ConfigBits": {
@@ -517,21 +517,21 @@
           "attributes": {
             "FABulous": 1,
             "GLOBAL": 1,
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:50.53-50.63"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:50.58-50.68"
           }
         },
         "EN": {
           "hide_name": 0,
           "bits": [ 10 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:48.11-48.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:48.17-48.19"
           }
         },
         "I": {
           "hide_name": 0,
           "bits": [ 2, 3, 4, 5 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:43.17-43.18"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:43.23-43.24"
           }
         },
         "I0mux": {
@@ -573,14 +573,14 @@
           "hide_name": 0,
           "bits": [ 6 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:44.12-44.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:44.17-44.18"
           }
         },
         "SR": {
           "hide_name": 0,
           "bits": [ 9 ],
           "attributes": {
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:47.11-47.13"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:47.17-47.19"
           }
         },
         "UserCLK": {
@@ -590,7 +590,7 @@
             "EXTERNAL": 1,
             "FABulous": 1,
             "SHARED_PORT": 1,
-            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:49.49-49.56"
+            "src": "/home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v:49.54-49.61"
           }
         },
         "c_I0mux": {

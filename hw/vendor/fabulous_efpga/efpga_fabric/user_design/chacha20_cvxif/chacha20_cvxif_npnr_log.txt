@@ -1,0 +1,191 @@
+Info: Detected FABulous 2.0 format project.
+Info: Reading BELs file: /.FABulous/bel.v2.txt
+Info: Reading PIPs file: /.FABulous/pips.txt
+
+Info: No PCF file specified, skipping constraints application.
+Info: Checksum: 0x47075c91
+
+Info: Device utilisation:
+Info: 	         FABULOUS_LC:      41/   1120     3%
+Info: 	IO_1_bidirectional_frame_config_pass:      28/     28   100%
+Info: 	        RegFile_32x4:       0/     14     0%
+Info: 	              MULADD:       0/      7     0%
+Info: 	        Global_Clock:       1/      1   100%
+Info: 	       FABULOUS_MUX2:       0/    560     0%
+Info: 	       FABULOUS_MUX4:       0/    280     0%
+Info: 	       FABULOUS_MUX8:       0/    140     0%
+Info: 	       Config_access:       0/     28     0%
+Info: 	    IHP_SRAM_1024x32:       0/      7     0%
+Info: 	           OBI_SLAVE:       0/      1     0%
+Info: 	         CVXIF_ISSUE:       1/      1   100%
+Info: 	     CVXIF_REGISTER2:       1/      1   100%
+Info: 	 CVXIF_COMMIT_RESULT:       1/      1   100%
+Info: 	          OBI_MASTER:       1/      1   100%
+
+Info: Placed 28 cells based on constraints.
+Info: Creating initial analytic placement for 48 cells, random placement wirelen = 1246.
+Info:     at initial placer iter 0, wirelen = 0
+Info:     at initial placer iter 1, wirelen = 0
+Info:     at initial placer iter 2, wirelen = 0
+Info:     at initial placer iter 3, wirelen = 0
+Info: Running main analytical placer, max placement attempts per cell = 10000.
+Info:     at iteration #1, type _CONST0_DRV: wirelen solved = 0, spread = 0, legal = 0; time = 0.00s
+Info:     at iteration #1, type Global_Clock: wirelen solved = 0, spread = 0, legal = 0; time = 0.00s
+Info:     at iteration #1, type _CONST1_DRV: wirelen solved = 0, spread = 0, legal = 0; time = 0.00s
+Info:     at iteration #1, type CVXIF_COMMIT_RESULT: wirelen solved = 0, spread = 0, legal = 54; time = 0.00s
+Info:     at iteration #1, type CVXIF_ISSUE: wirelen solved = 54, spread = 54, legal = 276; time = 0.00s
+Info:     at iteration #1, type CVXIF_REGISTER2: wirelen solved = 276, spread = 276, legal = 486; time = 0.00s
+Info:     at iteration #1, type OBI_MASTER: wirelen solved = 486, spread = 486, legal = 774; time = 0.00s
+Info:     at iteration #1, type FABULOUS_LC: wirelen solved = 229, spread = 371, legal = 371; time = 0.00s
+Info:     at iteration #1, type ALL: wirelen solved = 64, spread = 293, legal = 813; time = 0.00s
+Info:     at iteration #2, type _CONST0_DRV: wirelen solved = 813, spread = 813, legal = 813; time = 0.00s
+Info:     at iteration #2, type Global_Clock: wirelen solved = 813, spread = 813, legal = 813; time = 0.00s
+Info:     at iteration #2, type _CONST1_DRV: wirelen solved = 813, spread = 813, legal = 813; time = 0.00s
+Info:     at iteration #2, type CVXIF_COMMIT_RESULT: wirelen solved = 769, spread = 769, legal = 813; time = 0.00s
+Info:     at iteration #2, type CVXIF_ISSUE: wirelen solved = 626, spread = 626, legal = 813; time = 0.00s
+Info:     at iteration #2, type CVXIF_REGISTER2: wirelen solved = 649, spread = 649, legal = 813; time = 0.00s
+Info:     at iteration #2, type OBI_MASTER: wirelen solved = 557, spread = 557, legal = 813; time = 0.00s
+Info:     at iteration #2, type FABULOUS_LC: wirelen solved = 256, spread = 312, legal = 312; time = 0.00s
+Info:     at iteration #2, type ALL: wirelen solved = 2, spread = 122, legal = 752; time = 0.00s
+Info:     at iteration #3, type _CONST0_DRV: wirelen solved = 752, spread = 752, legal = 752; time = 0.00s
+Info:     at iteration #3, type Global_Clock: wirelen solved = 752, spread = 752, legal = 752; time = 0.00s
+Info:     at iteration #3, type _CONST1_DRV: wirelen solved = 752, spread = 752, legal = 752; time = 0.00s
+Info:     at iteration #3, type CVXIF_COMMIT_RESULT: wirelen solved = 710, spread = 710, legal = 752; time = 0.00s
+Info:     at iteration #3, type CVXIF_ISSUE: wirelen solved = 566, spread = 566, legal = 752; time = 0.00s
+Info:     at iteration #3, type CVXIF_REGISTER2: wirelen solved = 600, spread = 600, legal = 752; time = 0.00s
+Info:     at iteration #3, type OBI_MASTER: wirelen solved = 504, spread = 504, legal = 752; time = 0.00s
+Info:     at iteration #3, type FABULOUS_LC: wirelen solved = 276, spread = 371, legal = 371; time = 0.00s
+Info:     at iteration #3, type ALL: wirelen solved = 2, spread = 116, legal = 750; time = 0.00s
+Info:     at iteration #4, type _CONST0_DRV: wirelen solved = 750, spread = 750, legal = 750; time = 0.00s
+Info:     at iteration #4, type Global_Clock: wirelen solved = 750, spread = 750, legal = 750; time = 0.00s
+Info:     at iteration #4, type _CONST1_DRV: wirelen solved = 750, spread = 750, legal = 750; time = 0.00s
+Info:     at iteration #4, type CVXIF_COMMIT_RESULT: wirelen solved = 708, spread = 708, legal = 750; time = 0.00s
+Info:     at iteration #4, type CVXIF_ISSUE: wirelen solved = 564, spread = 564, legal = 750; time = 0.00s
+Info:     at iteration #4, type CVXIF_REGISTER2: wirelen solved = 594, spread = 594, legal = 750; time = 0.00s
+Info:     at iteration #4, type OBI_MASTER: wirelen solved = 498, spread = 498, legal = 750; time = 0.00s
+Info:     at iteration #4, type FABULOUS_LC: wirelen solved = 291, spread = 371, legal = 371; time = 0.00s
+Info:     at iteration #4, type ALL: wirelen solved = 2, spread = 120, legal = 750; time = 0.00s
+Info:     at iteration #5, type _CONST0_DRV: wirelen solved = 750, spread = 750, legal = 750; time = 0.00s
+Info:     at iteration #5, type Global_Clock: wirelen solved = 750, spread = 750, legal = 750; time = 0.00s
+Info:     at iteration #5, type _CONST1_DRV: wirelen solved = 750, spread = 750, legal = 750; time = 0.00s
+Info:     at iteration #5, type CVXIF_COMMIT_RESULT: wirelen solved = 702, spread = 702, legal = 750; time = 0.00s
+Info:     at iteration #5, type CVXIF_ISSUE: wirelen solved = 580, spread = 580, legal = 750; time = 0.00s
+Info:     at iteration #5, type CVXIF_REGISTER2: wirelen solved = 588, spread = 588, legal = 750; time = 0.00s
+Info:     at iteration #5, type OBI_MASTER: wirelen solved = 498, spread = 498, legal = 750; time = 0.00s
+Info:     at iteration #5, type FABULOUS_LC: wirelen solved = 288, spread = 369, legal = 369; time = 0.00s
+Info:     at iteration #5, type ALL: wirelen solved = 28, spread = 136, legal = 852; time = 0.00s
+Info:     at iteration #6, type _CONST0_DRV: wirelen solved = 852, spread = 852, legal = 852; time = 0.00s
+Info:     at iteration #6, type Global_Clock: wirelen solved = 852, spread = 852, legal = 852; time = 0.00s
+Info:     at iteration #6, type _CONST1_DRV: wirelen solved = 852, spread = 852, legal = 852; time = 0.00s
+Info:     at iteration #6, type CVXIF_COMMIT_RESULT: wirelen solved = 796, spread = 796, legal = 852; time = 0.00s
+Info:     at iteration #6, type CVXIF_ISSUE: wirelen solved = 641, spread = 641, legal = 852; time = 0.00s
+Info:     at iteration #6, type CVXIF_REGISTER2: wirelen solved = 658, spread = 658, legal = 852; time = 0.00s
+Info:     at iteration #6, type OBI_MASTER: wirelen solved = 576, spread = 576, legal = 852; time = 0.00s
+Info:     at iteration #6, type FABULOUS_LC: wirelen solved = 286, spread = 352, legal = 360; time = 0.00s
+Info:     at iteration #6, type ALL: wirelen solved = 33, spread = 155, legal = 950; time = 0.00s
+Info:     at iteration #7, type _CONST0_DRV: wirelen solved = 950, spread = 950, legal = 950; time = 0.00s
+Info:     at iteration #7, type Global_Clock: wirelen solved = 950, spread = 950, legal = 950; time = 0.00s
+Info:     at iteration #7, type _CONST1_DRV: wirelen solved = 950, spread = 950, legal = 950; time = 0.00s
+Info:     at iteration #7, type CVXIF_COMMIT_RESULT: wirelen solved = 888, spread = 888, legal = 950; time = 0.00s
+Info:     at iteration #7, type CVXIF_ISSUE: wirelen solved = 702, spread = 702, legal = 950; time = 0.00s
+Info:     at iteration #7, type CVXIF_REGISTER2: wirelen solved = 726, spread = 726, legal = 950; time = 0.00s
+Info:     at iteration #7, type OBI_MASTER: wirelen solved = 650, spread = 650, legal = 950; time = 0.00s
+Info:     at iteration #7, type FABULOUS_LC: wirelen solved = 286, spread = 352, legal = 362; time = 0.00s
+Info:     at iteration #7, type ALL: wirelen solved = 32, spread = 116, legal = 1048; time = 0.00s
+Info:     at iteration #8, type _CONST0_DRV: wirelen solved = 1048, spread = 1048, legal = 1048; time = 0.00s
+Info:     at iteration #8, type Global_Clock: wirelen solved = 1048, spread = 1048, legal = 1048; time = 0.00s
+Info:     at iteration #8, type _CONST1_DRV: wirelen solved = 1048, spread = 1048, legal = 1048; time = 0.00s
+Info:     at iteration #8, type CVXIF_COMMIT_RESULT: wirelen solved = 980, spread = 980, legal = 1048; time = 0.00s
+Info:     at iteration #8, type CVXIF_ISSUE: wirelen solved = 763, spread = 763, legal = 1048; time = 0.00s
+Info:     at iteration #8, type CVXIF_REGISTER2: wirelen solved = 794, spread = 794, legal = 1048; time = 0.00s
+Info:     at iteration #8, type OBI_MASTER: wirelen solved = 724, spread = 724, legal = 1048; time = 0.00s
+Info:     at iteration #8, type FABULOUS_LC: wirelen solved = 281, spread = 380, legal = 368; time = 0.00s
+Info:     at iteration #8, type ALL: wirelen solved = 19, spread = 117, legal = 1146; time = 0.00s
+Info: HeAP Placer Time: 0.02s
+Info:   of which solving equations: 0.01s
+Info:   of which spreading cells: 0.00s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 72, wirelen = 750
+Info:   at iteration #5: temp = 0.000000, timing cost = 72, wirelen = 277
+Info:   at iteration #10: temp = 0.000000, timing cost = 72, wirelen = 267
+Info:   at iteration #15: temp = 0.000000, timing cost = 72, wirelen = 266
+Info:   at iteration #19: temp = 0.000000, timing cost = 72, wirelen = 264 
+Info: SA placement time 0.01s
+
+Info: Max frequency for clock 'clk': 153.85 MHz (PASS at 12.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 76833,  76834) |************************ 
+Info: [ 76834,  76835) | 
+Info: [ 76835,  76836) | 
+Info: [ 76836,  76837) | 
+Info: [ 76837,  76838) | 
+Info: [ 76838,  76839) | 
+Info: [ 76839,  76840) | 
+Info: [ 76840,  76841) | 
+Info: [ 76841,  76842) | 
+Info: [ 76842,  76843) | 
+Info: [ 76843,  76844) | 
+Info: [ 76844,  76845) | 
+Info: [ 76845,  76846) | 
+Info: [ 76846,  76847) | 
+Info: [ 76847,  76848) | 
+Info: [ 76848,  76849) | 
+Info: [ 76849,  76850) | 
+Info: [ 76850,  76851) | 
+Info: [ 76851,  76852) | 
+Info: [ 76852,  76853) | 
+Info: Checksum: 0xe8faa1a5
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 302 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |      619        380 |  619   380 |         3|       0.15       0.15|
+Info:       1010 |      627        383 |    8     3 |         0|       0.00       0.15|
+Info: Routing complete.
+Info: Router1 time 0.15s
+Info: Checksum: 0x79128c22
+
+Info: Critical path report for clock 'clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  1.00  1.00 Source $abc$497$auto$blifparse.cc:557:parse_blif$534.Q
+Info:    routing  3.10  4.10 Net top_i.addr_curr_out_value[23] (11,14) -> (11,14)
+Info:                          Sink $abc$497$auto$blifparse.cc:557:parse_blif$534.I0
+Info:                          Defined in:
+Info:                               /home/antonio/Documents/gr-heep_fabulous_fpga/hw/vendor/fabulous_efpga/efpga_fabric/user_design/chacha20_cvxif/chacha20_cvxif.sv:50.18-50.25
+Info:      setup  2.50  6.60 Source $abc$497$auto$blifparse.cc:557:parse_blif$534.I0
+Info: 3.50 ns logic, 3.10 ns routing
+
+Info: Max frequency for clock 'clk': 151.52 MHz (PASS at 12.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ 76733,  76734) |************************ 
+Info: [ 76734,  76735) | 
+Info: [ 76735,  76736) | 
+Info: [ 76736,  76737) | 
+Info: [ 76737,  76738) | 
+Info: [ 76738,  76739) | 
+Info: [ 76739,  76740) | 
+Info: [ 76740,  76741) | 
+Info: [ 76741,  76742) | 
+Info: [ 76742,  76743) | 
+Info: [ 76743,  76744) | 
+Info: [ 76744,  76745) | 
+Info: [ 76745,  76746) | 
+Info: [ 76746,  76747) | 
+Info: [ 76747,  76748) | 
+Info: [ 76748,  76749) | 
+Info: [ 76749,  76750) | 
+Info: [ 76750,  76751) | 
+Info: [ 76751,  76752) | 
+Info: [ 76752,  76753) | 
+
+Info: Program finished normally.

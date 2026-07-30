@@ -358,9 +358,12 @@ module gr_heep_peripherals (
       .reg_req_i          (gr_heep_peripheral_req[gr_heep_pkg::FabulousEfpgaConfigRegsPeriphIdx]),
       .reg_rsp_o          (gr_heep_peripheral_rsp[gr_heep_pkg::FabulousEfpgaConfigRegsPeriphIdx]),
 
-      // Fabric OBI
-      .obi_fabric_req_i(gr_heep_slave_req_i[gr_heep_pkg::FabulousEfpgaFabricObiIdx]),
-      .obi_fabric_rsp_o(gr_heep_slave_resp_o[gr_heep_pkg::FabulousEfpgaFabricObiIdx]),
+      // Fabric slave OBI
+      .obi_fabric_slave_req_i(gr_heep_slave_req_i[gr_heep_pkg::FabulousEfpgaFabricObiIdx]),
+      .obi_fabric_slave_rsp_o(gr_heep_slave_resp_o[gr_heep_pkg::FabulousEfpgaFabricObiIdx]),
+      // Fabric master OBI
+      .obi_fabric_master_req_o(gr_heep_master_req_o[0]),
+      .obi_fabric_master_rsp_i(gr_heep_master_resp_i[0]),
 
       // eFPGA IO Pins
       .I_top              (peripheral_ios_out),
