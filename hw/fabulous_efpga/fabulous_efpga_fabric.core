@@ -1,0 +1,133 @@
+CAPI=2:
+
+name: "ceimm_upm:ip:efpga_fabric"
+
+filesets:
+  rtl_jtag:
+    files:
+    - efpga_fabric/Fabric/jtag_pkg.sv
+    - efpga_fabric/Fabric/boundary_scan_reg.sv
+    - efpga_fabric/Fabric/data_regs.sv
+    - efpga_fabric/Fabric/instr_reg_dec.sv
+    - efpga_fabric/Fabric/tap_controller.sv
+    - efpga_fabric/Fabric/eFPGA_jtag.sv
+    file_type: systemVerilogSource
+  rtl_fabric:
+    files:
+    - efpga_fabric/Fabric/models_pack.v
+#    - efpga_fabric/Fabric/ConfigFSM.v
+#    - efpga_fabric/Fabric/eFPGA_Config.v
+    - efpga_fabric/Fabric/eFPGA_Config.sv
+    - efpga_fabric/Fabric/eFPGA.v
+#    - efpga_fabric/Fabric/Frame_Data_Reg.v
+#    - efpga_fabric/Fabric/Frame_Select.v
+    - efpga_fabric/Fabric/RM_IHPSG13_1P_1024x32_c2_bm_bist.v
+    - efpga_fabric/Fabric/RM_IHPSG13_1P_core_behavioral_bm_bist.v
+    - efpga_fabric/Fabric/eFPGA_top.v
+    file_type: verilogSource
+  rtl_tiles:
+    files:
+    - efpga_fabric/Tile/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top.v
+    - efpga_fabric/Tile/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top_ConfigMem.v
+    - efpga_fabric/Tile/IHP_SRAM/IHP_SRAM_top/IHP_SRAM_top_switch_matrix.v
+    - efpga_fabric/Tile/IHP_SRAM/IHP_SRAM.v
+    - efpga_fabric/Tile/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot_switch_matrix.v
+    - efpga_fabric/Tile/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot_ConfigMem.v
+    - efpga_fabric/Tile/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_1024x32.v
+    - efpga_fabric/Tile/IHP_SRAM/IHP_SRAM_bot/IHP_SRAM_bot.v
+    - efpga_fabric/Tile/S_term_DSP/S_term_DSP_switch_matrix.v
+    - efpga_fabric/Tile/S_term_DSP/S_term_DSP.v
+    - efpga_fabric/Tile/N_term_DSP/N_term_DSP.v
+    - efpga_fabric/Tile/N_term_DSP/N_term_DSP_switch_matrix.v
+    - efpga_fabric/Tile/DSP/DSP_top/DSP_top_ConfigMem.v
+    - efpga_fabric/Tile/DSP/DSP_top/DSP_top_switch_matrix.v
+    - efpga_fabric/Tile/DSP/DSP_top/DSP_top.v
+    - efpga_fabric/Tile/DSP/DSP.v
+    - efpga_fabric/Tile/DSP/DSP_bot/DSP_bot_ConfigMem.v
+    - efpga_fabric/Tile/DSP/DSP_bot/MULADD.v
+    - efpga_fabric/Tile/DSP/DSP_bot/DSP_bot_switch_matrix.v
+    - efpga_fabric/Tile/DSP/DSP_bot/DSP_bot.v
+    - efpga_fabric/Tile/S_term_single/S_term_single.v
+    - efpga_fabric/Tile/S_term_single/S_term_single_switch_matrix.v
+    - efpga_fabric/Tile/RegFile/RegFile_32x4.v
+    - efpga_fabric/Tile/RegFile/RegFile_switch_matrix.v
+    - efpga_fabric/Tile/RegFile/RegFile.v
+    - efpga_fabric/Tile/RegFile/RegFile_ConfigMem.v
+    - efpga_fabric/Tile/N_term_single2/N_term_single2_switch_matrix.v
+    - efpga_fabric/Tile/N_term_single2/N_term_single2.v
+    - efpga_fabric/Tile/LUT4AB/LUT4c_frame_config_dffesr.v
+    - efpga_fabric/Tile/LUT4AB/LUT4AB_switch_matrix.v
+    - efpga_fabric/Tile/LUT4AB/LUT4AB_ConfigMem.v
+    - efpga_fabric/Tile/LUT4AB/MUX8LUT_frame_config_mux.v
+    - efpga_fabric/Tile/LUT4AB/LUT4AB.v
+    - efpga_fabric/Tile/N_term_single/N_term_single.v
+    - efpga_fabric/Tile/N_term_single/N_term_single_switch_matrix.v
+    - efpga_fabric/Tile/S_term_single2/S_term_single2_switch_matrix.v
+    - efpga_fabric/Tile/S_term_single2/S_term_single2.v
+    - efpga_fabric/Tile/N_term_IHP_SRAM/N_term_IHP_SRAM_ConfigMem.v
+    - efpga_fabric/Tile/N_term_IHP_SRAM/N_term_IHP_SRAM_switch_matrix.v
+    - efpga_fabric/Tile/N_term_IHP_SRAM/N_term_IHP_SRAM.v
+    - efpga_fabric/Tile/S_term_IHP_SRAM/S_term_IHP_SRAM_ConfigMem.v
+    - efpga_fabric/Tile/S_term_IHP_SRAM/S_term_IHP_SRAM.v
+    - efpga_fabric/Tile/S_term_IHP_SRAM/S_term_IHP_SRAM_switch_matrix.v
+    - efpga_fabric/Tile/W_IO/W_IO_ConfigMem.v
+    - efpga_fabric/Tile/W_IO/W_IO.v
+    - efpga_fabric/Tile/W_IO/W_IO_switch_matrix.v
+    - efpga_fabric/Tile/W_IO/Config_access.v
+    - efpga_fabric/Tile/W_IO/IO_1_bidirectional_frame_config_pass.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/OBI_SLAVE.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE_left/S_OBI_SLAVE_left.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE_left/S_OBI_SLAVE_left_switch_matrix.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE_left/S_OBI_SLAVE_left_ConfigMem.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE_middle/S_OBI_SLAVE_middle.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE_middle/S_OBI_SLAVE_middle_switch_matrix.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE_middle/S_OBI_SLAVE_middle_ConfigMem.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE_right/S_OBI_SLAVE_right.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE_right/S_OBI_SLAVE_right_switch_matrix.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE_right/S_OBI_SLAVE_right_ConfigMem.v
+    - efpga_fabric/Tile/S_OBI_SLAVE/S_OBI_SLAVE.v
+    - efpga_fabric/Tile/S_CVXIF_ISSUE/CVXIF_ISSUE.v
+    - efpga_fabric/Tile/S_CVXIF_ISSUE/S_CVXIF_ISSUE.v
+    - efpga_fabric/Tile/S_CVXIF_ISSUE/S_CVXIF_ISSUE_switch_matrix.v
+    - efpga_fabric/Tile/S_CVXIF_ISSUE/S_CVXIF_ISSUE_ConfigMem.v
+    - efpga_fabric/Tile/S_CVXIF_REGISTER2/CVXIF_REGISTER2.v
+    - efpga_fabric/Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_left/S_CVXIF_REGISTER2_left.v
+    - efpga_fabric/Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_left/S_CVXIF_REGISTER2_left_switch_matrix.v
+    - efpga_fabric/Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_left/S_CVXIF_REGISTER2_left_ConfigMem.v
+    - efpga_fabric/Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_right/S_CVXIF_REGISTER2_right.v
+    - efpga_fabric/Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_right/S_CVXIF_REGISTER2_right_switch_matrix.v
+    - efpga_fabric/Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2_right/S_CVXIF_REGISTER2_right_ConfigMem.v
+    - efpga_fabric/Tile/S_CVXIF_REGISTER2/S_CVXIF_REGISTER2.v
+    - efpga_fabric/Tile/S_CVXIF_COMMIT_RESULT/CVXIF_COMMIT_RESULT.v
+    - efpga_fabric/Tile/S_CVXIF_COMMIT_RESULT/S_CVXIF_COMMIT_RESULT.v
+    - efpga_fabric/Tile/S_CVXIF_COMMIT_RESULT/S_CVXIF_COMMIT_RESULT_switch_matrix.v
+    - efpga_fabric/Tile/S_CVXIF_COMMIT_RESULT/S_CVXIF_COMMIT_RESULT_ConfigMem.v
+    - efpga_fabric/Tile/S_OBI_MASTER/OBI_MASTER.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER_left/S_OBI_MASTER_left.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER_left/S_OBI_MASTER_left_switch_matrix.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER_left/S_OBI_MASTER_left_ConfigMem.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER_middle/S_OBI_MASTER_middle.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER_middle/S_OBI_MASTER_middle_switch_matrix.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER_middle/S_OBI_MASTER_middle_ConfigMem.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER_right/S_OBI_MASTER_right.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER_right/S_OBI_MASTER_right_switch_matrix.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER_right/S_OBI_MASTER_right_ConfigMem.v
+    - efpga_fabric/Tile/S_OBI_MASTER/S_OBI_MASTER.v
+    file_type: verilogSource
+
+  files_verilator_waiver:
+    depend:
+    - openhwgroup.org:ip:verilator_waiver
+    files:
+    - fabulous_efpga_fabric.vlt
+    file_type: vlt
+
+# TODO: Add something for gl synthesis
+targets:
+  default:
+    filesets:
+    - rtl_jtag
+    - rtl_fabric
+    - rtl_tiles
+    - "tool_verilator ? (files_verilator_waiver)"
+  # TODO: add something for asic and gl synthesis ?????

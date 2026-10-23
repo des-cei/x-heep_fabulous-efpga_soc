@@ -209,6 +209,7 @@ vendor-update:
 vendor-update-all:
 	@echo "Updating all vendored modules..."
 	find hw/vendor -maxdepth 1 -type f -name "*.vendor.hjson" -exec ./util/vendor.py -vU {} \;
+	./util/vendor.py -vU hw/fabulous_efpga/FABulous_FPGA_fabric.vendor.hjson 					# Add the fabulous efpga fabric
 
 ## Create directories
 %/:
