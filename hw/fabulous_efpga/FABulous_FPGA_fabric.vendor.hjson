@@ -4,6 +4,6 @@
 
   upstream: {
     url: "https://github.com/nathanchandanson/FABulous_FPGA_fabric.git"
-    rev: "77a33a05b2181dea27c4e2beb263bd100e5f9a6d"
+    rev: "13c21f83ba504bf964214bd92cb465ba6200eb0e"
   }
 }
