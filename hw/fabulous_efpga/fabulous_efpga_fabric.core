@@ -47,8 +47,8 @@ filesets:
     - efpga_fabric/Tile/DSP/DSP_bot/MULADD.v
     - efpga_fabric/Tile/DSP/DSP_bot/DSP_bot_switch_matrix.v
     - efpga_fabric/Tile/DSP/DSP_bot/DSP_bot.v
-    - efpga_fabric/Tile/S_term_single/S_term_single.v
-    - efpga_fabric/Tile/S_term_single/S_term_single_switch_matrix.v
+    # - efpga_fabric/Tile/S_term_single/S_term_single.v
+    # - efpga_fabric/Tile/S_term_single/S_term_single_switch_matrix.v
     - efpga_fabric/Tile/RegFile/RegFile_32x4.v
     - efpga_fabric/Tile/RegFile/RegFile_switch_matrix.v
     - efpga_fabric/Tile/RegFile/RegFile.v

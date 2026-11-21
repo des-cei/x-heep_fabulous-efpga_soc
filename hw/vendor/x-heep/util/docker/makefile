@@ -14,7 +14,7 @@ docker-pull:
 # Spawn a Docker container and mount the X-HEEP directory in `/workspace/x-heep`
 .PHONY: docker-run
 docker-run:
-	docker run -it --rm -v $(ROOT_DIR):/workspace/x-heep:z $(IMAGE_ID):$(TAG) || docker run -it --rm -v $(ROOT_DIR):/workspace/x-heep:z $(IMAGE_ID):latest
+	docker run -it --rm -v $(ROOT_DIR):/workspace/x-heep $(IMAGE_ID):$(TAG)
 
 # Build the image locally
 .PHONY: docker-build
