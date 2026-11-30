@@ -168,7 +168,8 @@ module top(
     );
 
     assign io_oeb = '0;
-    assign io_out = {24'd0, instr_accepted, input_a_ack, input_b_ack, output_z_stb};
+    assign io_out = '0;
+    // assign io_out = {24'd0, instr_accepted, input_a_ack, input_b_ack, output_z_stb};
     // assign io_out = { res_d[23:0], 2'd0, unknown_instr_o, instr_killed };
     // assign io_out = { opa_q[11:0], opb_q[11:0], 1'd0, unknown_instr_d, instr_accepted, instr_killed };
     // assign io_out = { 1'b0, instr_q[31:25], 1'b0, instr_q[14:12], 1'b0, instr_q[6:0], 3'd0, unknown_instr_o, 3'd0, instr_killed };

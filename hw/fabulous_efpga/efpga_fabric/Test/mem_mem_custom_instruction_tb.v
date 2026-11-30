@@ -142,6 +142,7 @@ module mem_mem_custom_instruction_tb;
     reg [31:0] instruction;
     integer i;
     reg [31:0] data_storage [(1<<24)];    // 24 bits addresses
+    reg [31:0] result;
 
     initial begin
         if ($value$plusargs("output_waveform=%s", output_waveform_arg)) begin
@@ -245,7 +246,11 @@ module mem_mem_custom_instruction_tb;
             $display("Values at addr_a=0x%H is Ox%H", addr_a[i][23:0], data_storage[addr_a[i][23:0]]);
             $display("Values at addr_b=0x%H is Ox%H", addr_b[i][23:0], data_storage[addr_b[i][23:0]]);
             instruction = {7'b0000000, i[4:0], i[4:0] + 5'd1, 3'b000, i[4:0] + 5'd2, 7'h5B};
-            custom_instruction (instruction, addr_a[i], addr_b[i], i % 16, 1'b0, addr_a[i][3:0]);
+            custom_instruction (instruction, addr_a[i], addr_b[i], i % 16, 1'b0, addr_a[i][3:0], result);
+            if (result !== data_storage[addr_a[i][23:0]] + data_storage[addr_b[i][23:0]]) begin
+                $display("ERROR: %d != %d + %d", result, data_storage[addr_a[i][23:0]], data_storage[addr_b[i][23:0]]);
+                $fatal(1);
+            end
             repeat (10) @(negedge CLK);
         end
         repeat(10) @(posedge CLK);
@@ -263,6 +268,7 @@ module mem_mem_custom_instruction_tb;
         input  [3:0]  id;
         input         should_kill;
         input integer mem_delay_cycles;
+        output [31:0] result;
 
         begin
             $display("[XIF TX] Instruction {rs1_addr=%d, rs2_addr=%d, rd_addr=%d, opcode=7'h5B} with id=%d, rs1=%d, rs2=%d issued at %0t ns", instr[19:15], instr[24:20], instr[11:7], id, opa, opb, $time);
@@ -324,6 +330,11 @@ module mem_mem_custom_instruction_tb;
             do begin
                 @(posedge CLK);
             end while (!RESULT_VALID_top);
+            // #1;
+            // while (!RESULT_VALID_top) begin
+            //     @(posedge CLK);
+            // end
+            result = RESULT_DATA_top;
 
             $display("[XIF RX] Response received for ID %d. result.id=%d, result.data=%d, result.rd=%d, result.we=%b at %0t ns", 
                      id, RESULT_ID_top, RESULT_DATA_top, RESULT_RD_top, RESULT_WE_top, $time);

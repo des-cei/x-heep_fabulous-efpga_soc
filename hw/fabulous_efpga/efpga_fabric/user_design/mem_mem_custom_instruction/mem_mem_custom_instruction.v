@@ -76,7 +76,7 @@ module top(
     ///////////////////////
     localparam StWaiting  = 0,
                StLoadData = 1,
-               StExecute  = 2,
+               // StExecute  = 2,
                StResult   = 3;
     reg  [1:0] state_d, state_q;
 
@@ -87,6 +87,8 @@ module top(
             is_resetting <= 1'b1;
             state_q <= StWaiting;
             instr_killed <= 1'b0;
+            addr1_q             <= 32'd0;
+            addr2_q             <= 32'd0;
         end else begin
             is_resetting <= 1'b0;
             state_q <= state_d;
@@ -94,7 +96,7 @@ module top(
                 instr_q    <= issue_req_instr_i;
                 id_instr_q <= issue_req_id_i;
             end
-            if (state_q == StWaiting && register_valid_i && register_id_i == issue_req_id_i) begin
+            if (state_q == StWaiting && register_valid_i /* && register_id_i == issue_req_id_i*/) begin // CVE2 does not update register ID
                 if (register_rs_valid_i[0]) addr1_q <= register_rsa_i;
                 if (register_rs_valid_i[1]) addr2_q <= register_rsb_i;
             end
@@ -114,13 +116,14 @@ module top(
                 if (!is_resetting && issue_valid_i) state_d = StLoadData;
             end
             StLoadData: begin
-                if (obi_current_request == 1'b1 && obi_rvalid_i && obi_granted) state_d = StExecute;
+                // if (obi_current_request == 1'b1 && obi_rvalid_i && obi_granted) state_d = StExecute;
+                if (obi_current_request == 1'b1 && obi_rvalid_i && obi_granted) state_d = StResult;
             end
-            StExecute: begin
-                // NOTE: Single cycle instruction: no computing to wait for
-                if (!instr_killed) state_d = StResult;
-                else               state_d = StWaiting;
-            end
+            // StExecute: begin
+            //     // NOTE: Single cycle instruction: no computing to wait for
+            //     if (!instr_killed) state_d = StResult;
+            //     else               state_d = StWaiting;
+            // end
             StResult: begin
                 if (result_ready_i) state_d = StWaiting;
             end
@@ -134,7 +137,7 @@ module top(
         issue_ready_o              = (!is_resetting && state_q == StWaiting);
         issue_resp_accept_o        = (!is_resetting && state_q == StWaiting
                                         && issue_req_instr_i[6:0] == OPCODE_XIF);
-        issue_resp_writeback_o     = 1'b0;          // No writeback here
+        issue_resp_writeback_o     = 1'b1;          // No writeback here
         issue_resp_register_read_o = 3'b111;        // Read both registers
         register_ready_o           = issue_ready_o; // For CVE2, issue and register are done at the same pipeline stage
         // CVXIF Result interface
@@ -171,10 +174,12 @@ module top(
     // Combinational assignment
     always @(*) begin
         // OBI
-        obi_req_o   = (state_q == StLoadData && !obi_granted);
+        obi_req_o   = ((state_q == StLoadData || (state_q == StWaiting && issue_valid_i && issue_req_instr_i[6:0] == OPCODE_XIF)) && !obi_granted);
         obi_we_o    = 1'b0;                         // Never write to memory
-        obi_be_o    = 4'b1;                         // Read whole word
-        obi_addr_o  = (obi_current_request) ? addr1_q : addr2_q;
+        obi_be_o    = 4'b1111;                         // Read whole word
+        obi_addr_o  = (obi_current_request == 1'd0)
+                      ? (issue_valid_i ? register_rsa_i : addr1_q)
+                      : addr2_q;    // Note: need to give the issue and register at the same time
         obi_wdata_o = 32'b0;                        // Never write to memory
     end
 
@@ -228,6 +233,6 @@ module top(
     );
 
     assign io_oeb = '0;
-    // assign io_out = { op2_d[11:0], op2_q[11:0], is_instr_killed, 1'd0, state_q};
-    assign io_out = 28'hEADBEEF;
+    assign io_out = '0;
+    // assign io_out = { addr1_q[11:0], 4'd0, addr2_q[11:0] };
 endmodule

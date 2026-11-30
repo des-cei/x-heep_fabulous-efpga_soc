@@ -47,17 +47,17 @@ typedef struct
 	uint32_t idx;
 } ChaCha20_Ctx;
 #define CHACHA20_CONSTANT       "expand 32-byte k"
-// #define CHACHA20_ROTL(x, n)     (((x) << (n)) | ((x) >> (32 - (n))))
-#define CHACHA20_ROTL(x, n)                        \
-({                                                 \
-    uint32_t __r;                                  \
-    asm volatile (                                 \
-        "rori %0, %1, %2"                          \
-        : "=r"(__r)                                \
-        : "r"(x), "i"(32 - (n))                    \
-    );                                             \
-    __r;                                           \
-})
+#define CHACHA20_ROTL(x, n)     (((x) << (n)) | ((x) >> (32 - (n))))
+// #define CHACHA20_ROTL(x, n)                        \
+// ({                                                 \
+//     uint32_t __r;                                  \
+//     asm volatile (                                 \
+//         "rori %0, %1, %2"                          \
+//         : "=r"(__r)                                \
+//         : "r"(x), "i"(32 - (n))                    \
+//     );                                             \
+//     __r;                                           \
+// })
 #define CHACHA20_QR(a, b, c, d)               \
 	a += b; d ^= a; d = CHACHA20_ROTL(d, 16); \
 	c += d; b ^= c; b = CHACHA20_ROTL(b, 12); \
@@ -389,4 +389,5 @@ int main(void) {
     gpio_write(GPIO_1, false);
 
     return EXIT_SUCCESS;
+}
 

@@ -212,50 +212,50 @@ module rv32_zbkb_cvxif_pipelined_tb;
             // ROL
             instruction = {7'b0110000, i[4:0], i[4:0] + 5'd1, 3'b001, i[4:0] + 5'd2, 7'b0110011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != (reg_a[i] << reg_b[i][4:0] | reg_a[i] >> (32-reg_b[i][4:0]))) $fatal(1,"Error in ROL");
+            if (result !== (reg_a[i] << reg_b[i][4:0] | reg_a[i] >> (32-reg_b[i][4:0]))) $fatal(1,"Error in ROL");
             // repeat (10) @(negedge CLK);
 
             // ROR
             instruction = {7'b0110000, i[4:0], i[4:0] + 5'd1, 3'b101, i[4:0] + 5'd2, 7'b0110011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != (reg_a[i] >> reg_b[i][4:0] | reg_a[i] << (32-reg_b[i][4:0]))) $fatal(1,"Error in ROR");
+            if (result !== (reg_a[i] >> reg_b[i][4:0] | reg_a[i] << (32-reg_b[i][4:0]))) $fatal(1,"Error in ROR");
             // repeat (10) @(negedge CLK);
 
             // ANDN
             instruction = {7'b0100000, i[4:0], i[4:0] + 5'd1, 3'b111, i[4:0] + 5'd2, 7'b0110011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != (reg_a[i] & ~reg_b[i])) $fatal(1,"Error in ANDN");
+            if (result !== (reg_a[i] & ~reg_b[i])) $fatal(1,"Error in ANDN");
 
             // ORN
             instruction = {7'b0100000, i[4:0], i[4:0] + 5'd1, 3'b110, i[4:0] + 5'd2, 7'b0110011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != (reg_a[i] | ~reg_b[i])) $fatal(1,"Error in ORN");
+            if (result !== (reg_a[i] | ~reg_b[i])) $fatal(1,"Error in ORN");
 
             // XNOR
             instruction = {7'b0100000, i[4:0], i[4:0] + 5'd1, 3'b100, i[4:0] + 5'd2, 7'b0110011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != ~(reg_a[i] ^ reg_b[i])) $fatal(1,"Error in XNOR");
+            if (result !== ~(reg_a[i] ^ reg_b[i])) $fatal(1,"Error in XNOR");
 
             // PACKH
             instruction = {7'b0000100, i[4:0], i[4:0] + 5'd1, 3'b111, i[4:0] + 5'd2, 7'b0110011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != {16'd0, reg_b[i][7:0], reg_a[i][7:0]}) $fatal(1,"Error in PACKH");
+            if (result !== {16'd0, reg_b[i][7:0], reg_a[i][7:0]}) $fatal(1,"Error in PACKH");
 
             // PACK
             instruction = {7'b0000100, i[4:0], i[4:0] + 5'd1, 3'b100, i[4:0] + 5'd2, 7'b0110011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != {reg_b[i][15:0], reg_a[i][15:0]}) $fatal(1,"Error in PACK");
+            if (result !== {reg_b[i][15:0], reg_a[i][15:0]}) $fatal(1,"Error in PACK");
 
             // RORI
             // Treat reg_b random value as the immediate shamt
             instruction = {7'b0110000, reg_b[i][4:0], i[4:0] + 5'd1, 3'b101, i[4:0] + 5'd2, 7'b0010011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != (reg_a[i] >> reg_b[i][4:0] | reg_a[i] << (32-reg_b[i][4:0]))) $fatal(1,"Error in RORI");
+            if (result !== (reg_a[i] >> reg_b[i][4:0] | reg_a[i] << (32-reg_b[i][4:0]))) $fatal(1,"Error in RORI");
 
             // BREV8
             instruction = {12'b011010000111, i[4:0] + 5'd1, 3'b101, i[4:0] + 5'd2, 7'b0010011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != { reg_a[i][24], reg_a[i][25], reg_a[i][26], reg_a[i][27], reg_a[i][28], reg_a[i][29], reg_a[i][30], reg_a[i][31],
+            if (result !== { reg_a[i][24], reg_a[i][25], reg_a[i][26], reg_a[i][27], reg_a[i][28], reg_a[i][29], reg_a[i][30], reg_a[i][31],
                             reg_a[i][16], reg_a[i][17], reg_a[i][18], reg_a[i][19], reg_a[i][20], reg_a[i][21], reg_a[i][22], reg_a[i][23],
                             reg_a[i][ 8], reg_a[i][ 9], reg_a[i][10], reg_a[i][11], reg_a[i][12], reg_a[i][13], reg_a[i][14], reg_a[i][15],
                             reg_a[i][ 0], reg_a[i][ 1], reg_a[i][ 2], reg_a[i][ 3], reg_a[i][ 4], reg_a[i][ 5], reg_a[i][ 6], reg_a[i][ 7]  }) $fatal(1,"Error in BREV8");
@@ -263,12 +263,12 @@ module rv32_zbkb_cvxif_pipelined_tb;
             // REV8
             instruction = {12'b011010011000, i[4:0] + 5'd1, 3'b101, i[4:0] + 5'd2, 7'b0010011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != {reg_a[i][7:0],reg_a[i][15:8],reg_a[i][23:16],reg_a[i][31:24]}) $fatal(1,"Error in REV8");
+            if (result !== {reg_a[i][7:0],reg_a[i][15:8],reg_a[i][23:16],reg_a[i][31:24]}) $fatal(1,"Error in REV8");
 
             // ZIP
             instruction = {12'b000010001111, i[4:0] + 5'd1, 3'b001, i[4:0] + 5'd2, 7'b0010011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != { reg_a[i][31], reg_a[i][15],
+            if (result !== { reg_a[i][31], reg_a[i][15],
                             reg_a[i][30], reg_a[i][14],
                             reg_a[i][29], reg_a[i][13],
                             reg_a[i][28], reg_a[i][12],
@@ -288,7 +288,7 @@ module rv32_zbkb_cvxif_pipelined_tb;
             // UNZIP
             instruction = {12'b000010001111, i[4:0] + 5'd1, 3'b101, i[4:0] + 5'd2, 7'b0010011};
             custom_instruction (instruction, reg_a[i], reg_b[i], i % 16, 1'b0, 0, result);
-            if (result != { reg_a[i][31], reg_a[i][29], reg_a[i][27], reg_a[i][25],
+            if (result !== { reg_a[i][31], reg_a[i][29], reg_a[i][27], reg_a[i][25],
                             reg_a[i][23], reg_a[i][21], reg_a[i][19], reg_a[i][17],
                             reg_a[i][15], reg_a[i][13], reg_a[i][11], reg_a[i][ 9],
                             reg_a[i][ 7], reg_a[i][ 5], reg_a[i][ 3], reg_a[i][ 1],

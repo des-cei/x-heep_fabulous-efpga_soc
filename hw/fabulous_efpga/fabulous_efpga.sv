@@ -68,6 +68,12 @@ module fabulous_efpga #(
 // Tie-off unused CVXIF signals
 assign x_result_o.hartid = x_issue_req_i.hartid;    // Same as input: FIXME: Not true is several clk cycles to perform the instruction and other instructions are offloaded in the meantime. Should be ok if the user_design unassert correctly issue_ready and if the processor does not change this value when the coprocessor is not ready.
 
+// Tie-off the OBI top bits (eFPGA has 24bits adresses on the master)
+// This gives the efpga only access to SRAMs, not peripheral (see address map)
+logic [23:0] obi_master_address_truncated;
+assign obi_fabric_master_req_o.addr[23:0]  = obi_master_address_truncated;
+assign obi_fabric_master_req_o.addr[31:24] = '0;
+
 // Config signals
 logic [31:0] SelfWriteData;
 logic SelfWriteStrobe, efpga_config_fsm_sync;
@@ -124,7 +130,7 @@ eFPGA_top #() eFPGA_top_inst (
     .MASTER_REQ_top    (obi_fabric_master_req_o.req),
     .MASTER_WE_top     (obi_fabric_master_req_o.we),
     .MASTER_BE_top     (obi_fabric_master_req_o.be),
-    .MASTER_ADDR_top   (obi_fabric_master_req_o.addr),
+    .MASTER_ADDR_top   (obi_master_address_truncated),
     .MASTER_WDATA_top  (obi_fabric_master_req_o.wdata),
     .MASTER_GNT_top    (obi_fabric_master_rsp_i.gnt),
     .MASTER_RVALID_top (obi_fabric_master_rsp_i.rvalid),
